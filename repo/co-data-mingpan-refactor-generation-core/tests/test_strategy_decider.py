@@ -62,6 +62,8 @@ def test_jackpot_window_rejects_unknown_lottery() -> None:
 def test_crowding_score_reproduces_committed_picks() -> None:
     """复算 Stage121 committed 5 注扎堆分,须与落盘值一致到 3 位小数。"""
     paths = decider.DeciderPaths()
+    if not paths.model_fit.exists() or not paths.shoupai.exists():
+        pytest.skip("Stage121 local experiment artifacts not materialized")
     model = ap.load_popularity_model(paths.model_fit)
     shoupai = json.loads(paths.shoupai.read_text(encoding="utf-8"))
     recs = shoupai["recommendations"]
@@ -76,6 +78,8 @@ def test_crowding_score_reproduces_committed_picks() -> None:
 
 def test_crowding_score_validates_input() -> None:
     paths = decider.DeciderPaths()
+    if not paths.model_fit.exists():
+        pytest.skip("Stage121 local model_fit.json not materialized")
     model = ap.load_popularity_model(paths.model_fit)
     with pytest.raises(ValueError):  # 红球重复 -> 不足 6 个
         ap.crowding_score([1, 1, 2, 3, 4, 5], 1, model)
@@ -84,6 +88,9 @@ def test_crowding_score_validates_input() -> None:
 
 
 def test_antipopularity_keno8_ev_is_strictly_zero() -> None:
+    paths = decider.DeciderPaths()
+    if not paths.model_fit.exists():
+        pytest.skip("Stage121 local model_fit.json not materialized")
     picks = decider.antipopularity_picks()
     assert picks["keno8_antipop_ev"] == 0.0  # 固定奖不分池 -> 反流行严格无效
     assert picks["oos_lift"] == pytest.approx(1.546, abs=1e-3)
@@ -140,6 +147,9 @@ def test_jackpot_single_period_prob_rejects_zero() -> None:
 
 
 def test_jackpot_structure_grid_bundle_uplifts_million() -> None:
+    paths = decider.DeciderPaths()
+    if not paths.structure.exists():
+        pytest.skip("Stage122 local structure_results.json not materialized")
     grid = decider.jackpot_structure_grid(years=50)
     assert grid["denominator"] == 17_721_088
     by_k = {r["k"]: r for r in grid["rows"]}

@@ -47,7 +47,11 @@ def test_codex_stage2_adapter_returns_empty_when_missing(tmp_path: Path) -> None
 
 
 def test_build_native_sources_without_codex_produces_data_line() -> None:
+    import pytest
+
     config = load_config(Path("config") / "keno8.sample.yaml")
+    if not config.paths.predict_data.exists():
+        pytest.skip(f"sample generated predict data not materialized: {config.paths.predict_data}")
     bundle = build_native_sources(config, current_codex=[], historical_codex=[])
     current_names = {source.name for source in bundle.current}
     assert {"mingpan_line", "data_line", "fusion_line", "residual_attention_reference"} <= current_names

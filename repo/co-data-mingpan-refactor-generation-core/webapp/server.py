@@ -77,9 +77,22 @@ app.include_router(ssq.router)
 
 @app.get("/", include_in_schema=False)
 def root() -> RedirectResponse:
-    if (ROOT / "docs" / "index.html").exists():
-        return RedirectResponse("/telemetry/", status_code=303)
     return RedirectResponse("/analysis", status_code=303)
+
+
+@app.post("/api/telemetry/refresh")
+def telemetry_refresh() -> dict[str, object]:
+    """Run the pure-data OneMaster daily telemetry pipeline on demand from the local UI."""
+    import subprocess
+    import sys
+
+    script = ROOT / "scripts" / "daily_telemetry_pipeline.py"
+    proc = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=90)
+    return {
+        "ok": proc.returncode == 0,
+        "stdout": proc.stdout.strip(),
+        "stderr": proc.stderr.strip(),
+    }
 
 
 def _inprocess_worker_loop() -> None:

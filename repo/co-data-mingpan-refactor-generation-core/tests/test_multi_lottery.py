@@ -161,7 +161,10 @@ def test_threed_positional_in_catalog_backtest():
     """位置复式进了 3d 玩法目录且能跑回测（recency per-position 池）。"""
     from pathlib import Path
     from co_data_mingpan.multi_lottery import backtest
-    recs = history.load_existing(Path("data/raw/multi_lottery/3d_history.json"))
+    p = Path("data/raw/multi_lottery/3d_history.json")
+    if not p.exists():
+        pytest.skip("3d history not materialized")
+    recs = history.load_existing(p)
     if not recs:
         pytest.skip("3d history not materialized")
     cfg = next(c for c in plays.plays_for("3d") if c.mode == "zhixuan_pos" and c.params["pos_widths"] == [6, 6, 6])
@@ -212,7 +215,10 @@ def test_dlt_dual_zone_evaluation():
 def test_dlt_backtest_runs_negative():
     from pathlib import Path
     from co_data_mingpan.multi_lottery import backtest
-    recs = history.load_existing(Path("data/raw/multi_lottery/dlt_history.json"))
+    p = Path("data/raw/multi_lottery/dlt_history.json")
+    if not p.exists():
+        pytest.skip("dlt history not materialized")
+    recs = history.load_existing(p)
     if not recs:
         pytest.skip("dlt history not materialized")
     summary = backtest.backtest_config(
@@ -277,7 +283,10 @@ def test_sevenlc_backtest_roi_near_ev_anchor():
     """修复后 7lc 回测 ROI 不应远超随机 EV 锚点（曾因恒命中虚高 2.45×）。"""
     from pathlib import Path
     from co_data_mingpan.multi_lottery import backtest
-    recs = history.load_existing(Path("data/raw/multi_lottery/7lc_history.json"))
+    p = Path("data/raw/multi_lottery/7lc_history.json")
+    if not p.exists():
+        pytest.skip("7lc history not materialized")
+    recs = history.load_existing(p)
     if not recs:
         pytest.skip("7lc history not materialized")
     rep = backtest.run_lottery("7lc", recs, window=80, multiplier=1, null_top_n=2)
