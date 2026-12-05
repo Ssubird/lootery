@@ -428,6 +428,78 @@
     }
     .badge-pos { border-color: rgba(45,212,168,0.4); color: var(--emerald); background: var(--emerald-soft); }
     .badge-near { border-color: rgba(240,101,91,0.4); color: var(--vermilion); background: var(--vermilion-soft); }
+    .badge-cold { border-color: rgba(88,166,255,0.4); color: var(--cobalt); background: var(--cobalt-soft); }
+    .badge-amber { border-color: rgba(229,169,60,0.4); color: var(--amber); background: var(--amber-soft); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 980px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .rationale-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 13px 14px;
+    }
+    .rationale-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rationale-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 9px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .rationale-item:last-child { margin-bottom: 0; }
+    .line-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .line-box:last-child { margin-bottom: 0; }
+    .cold-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cold-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      background: rgba(7, 9, 13, 0.55);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .cold-chip.is-picked {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+      color: #dbeafe;
+    }
+    .cold-chip.is-core {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: #fde68a;
+    }
+    .r8-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1100px) { .r8-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .chart-box {
       width: 100%;
@@ -533,6 +605,61 @@
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
           <div class="panel-kicker" style="margin-bottom:8px;">±1 邻号映射明细（自动规避与核心6码重复）</div>
           <div id="neighbor-map" style="display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:11px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Current Method Recent 8 Periods Hit Performance -->
+    <section class="panel" style="margin-bottom:18px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">RECENT 8-DRAW PERFORMANCE · 当前方法最近 8 期命中实况</div>
+          <h2 class="panel-title">当前方法在最近 8 期的逐期命中、各槽贡献与返还对照</h2>
+        </div>
+        <div class="panel-meta" id="recent8-meta">—</div>
+      </div>
+      <div class="r8-kpi-grid" id="recent8-kpis"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>期号 / 日期</th>
+              <th>核心6码按槽着色（绿框=直中 · 虚框=±1邻中）</th>
+              <th>±1对冲3码</th>
+              <th>6码 / 9码池命中</th>
+              <th>分槽直中 (核3/冷2/残1/邻3)</th>
+              <th>各观察线命中 (5球 / 12球)</th>
+              <th>六码 ¥12</th>
+              <th>偶极子9码 ¥12</th>
+            </tr>
+          </thead>
+          <tbody id="recent8-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NEW: Selection Basis + Residual Line + Cold Numbers Transparency -->
+    <section class="panel" style="margin-bottom:18px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">SELECTION BASIS · 选号依据、残差线与三源冷号透明拆解</div>
+          <h2 class="panel-title">本期选号依据 · 残差线（邻号扩散+共现协同）与冷号三榜完整保留</h2>
+        </div>
+        <div class="panel-meta" id="basis-meta">—</div>
+      </div>
+
+      <div class="grid-3" id="basis-cards" style="margin-bottom:16px;"></div>
+
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <div class="panel-kicker" style="margin-bottom:8px;">多源观察线保留对照（5球精选 / 12球候选池 / 近8期均中）</div>
+          <div id="source-lines-panel"></div>
+        </div>
+        <div>
+          <div class="panel-kicker" style="margin-bottom:8px;">残差线 Top-8 未占用候选拆解（邻球扩散驱动 + 365期共现协同）</div>
+          <div id="residual-cands-panel" style="margin-bottom:14px;"></div>
+          <div class="panel-kicker" style="margin-bottom:8px;">三源冷号保留榜（Cold50低频+遗漏 · Cold80最大连漏 · Cold365年线冷号）</div>
+          <div id="cold-boards-panel"></div>
         </div>
       </div>
     </section>
@@ -686,6 +813,242 @@
         </svg>`;
     }
 
+    function renderRecent8(r8) {
+      if (!r8 || !r8.n_draws) return;
+      document.getElementById('recent8-meta').textContent =
+        `${r8.period_range} (${r8.date_range}) · 连续 ${r8.n_draws} 期因果冻结/实测`;
+
+      const w6 = r8.wheel6, d9 = r8.dipole9, sl = r8.slots, p34 = r8.pick3_pick4;
+      document.getElementById('recent8-kpis').innerHTML = `
+        <div class="kpi" style="padding:11px 13px;">
+          <div class="kpi-label">近 ${r8.n_draws} 期六码均中 / 最高</div>
+          <div class="kpi-val c-emerald" style="font-size:21px;">${w6.mean_hits.toFixed(3)} <span style="font-size:13px;color:var(--muted);">/ 中${w6.max_hits}</span></div>
+          <div class="kpi-sub">累计直中 ${w6.total_hits} 球 (随机基准 1.500) · ≥3中 ${w6.ge3_draws}/${r8.n_draws}期</div>
+        </div>
+        <div class="kpi" style="padding:11px 13px;">
+          <div class="kpi-label">近 ${r8.n_draws} 期传统六码复式</div>
+          <div class="kpi-val c-amber" style="font-size:21px;">${(w6.rtp*100).toFixed(1)}%</div>
+          <div class="kpi-sub">返 ¥${w6.payout_yuan} / 成本 ¥${w6.cost_yuan} · 有奖 ${w6.any_prize_draws}/${r8.n_draws}期</div>
+        </div>
+        <div class="kpi" style="padding:11px 13px;">
+          <div class="kpi-label">近 ${r8.n_draws} 期偶极子 9 码池</div>
+          <div class="kpi-val c-cobalt" style="font-size:21px;">${(d9.rtp*100).toFixed(1)}% <span style="font-size:13px;color:var(--muted);">/ 池高${d9.max_pool_hits}</span></div>
+          <div class="kpi-sub">返 ¥${d9.payout_yuan} / ¥${d9.cost_yuan} · 9码池累中 ${d9.total_pool_hits} 球 (均 ${d9.mean_pool_hits.toFixed(2)})</div>
+        </div>
+        <div class="kpi" style="padding:11px 13px;">
+          <div class="kpi-label">四槽 8 期直中拆解</div>
+          <div class="kpi-val" style="font-size:17px;padding-top:3px;">核${sl.core3_total} · 冷${sl.cold2_total} · 残${sl.res1_total} · 邻${sl.neighbor3_total}</div>
+          <div class="kpi-sub">均中：核${sl.core3_mean.toFixed(2)} / 冷${sl.cold2_mean.toFixed(2)} / 残${sl.res1_mean.toFixed(2)} / 邻${sl.neighbor3_mean.toFixed(2)}</div>
+        </div>
+        <div class="kpi" style="padding:11px 13px;">
+          <div class="kpi-label">失手球 ±1 邻中 / 选4表现</div>
+          <div class="kpi-val c-vermilion" style="font-size:21px;">${(sl.pm1_near_miss_rate*100).toFixed(1)}%</div>
+          <div class="kpi-sub">±1差一格共 ${sl.pm1_near_miss_total} 球 · 选4 RTP ${(p34.pick4_rtp*100).toFixed(1)}% (¥${p34.pick4_payout_yuan}/¥${p34.pick4_cost_yuan})</div>
+        </div>
+      `;
+
+      document.getElementById('recent8-tbody').innerHTML = (r8.rows || []).map(r => {
+        const w6Html = (r.tagged_wheel6 || []).map(item => {
+          const roleCls = item.role === 'core' ? 'ball-core' : item.role === 'cold' ? 'ball-cold' : 'ball-res';
+          const stCls = item.hit ? 'ball-hit' : item.near_pm1 ? 'ball-near' : roleCls;
+          const roleTag = item.role === 'core' ? '核心槽' : item.role === 'cold' ? '冷号槽' : '残差槽';
+          return `<span class="ball ball-sm ${stCls}" title="${roleTag}${item.hit?' · 直中':item.near_pm1?' · 差±1邻中':''}">${pad(item.ball)}</span>`;
+        }).join('');
+        const nbHtml = (r.tagged_neighbor3 || []).map(item => {
+          return `<span class="ball ball-sm ${item.hit ? 'ball-hit' : 'ball-nb'}">${pad(item.ball)}</span>`;
+        }).join('');
+        const h = r.hits, lh = r.line_hits || {}, pay = r.payouts;
+        return `<tr>
+          <td>
+            <strong>${r.period}</strong>
+            ${r.record_type === 'live_forecast' ? '<span class="badge badge-pos" style="margin-left:4px;font-size:10px;">事前冻结</span>' : ''}
+            <br/><span style="color:var(--muted);font-size:11px;">${r.date}</span>
+          </td>
+          <td><div class="ball-strip" style="gap:4px;">${w6Html}</div></td>
+          <td><div class="ball-strip" style="gap:4px;">${nbHtml}</div></td>
+          <td>
+            <span class="badge ${h.wheel6 >= 3 ? 'badge-pos' : h.wheel6 >= 2 ? 'badge-amber' : ''}">6码中 ${h.wheel6}</span>
+            <span class="badge ${h.dipole9_pool >= 3 ? 'badge-cold' : ''}" style="margin-left:4px;">9池中 ${h.dipole9_pool}</span>
+            ${h.pm1_near_miss > 0 ? `<span class="badge badge-near" style="margin-left:4px;">±1邻 ${h.pm1_near_miss}</span>` : ''}
+          </td>
+          <td style="color:var(--muted);">
+            核<strong class="c-amber">${h.core3}</strong> · 冷<strong class="c-cobalt">${h.cold2}</strong> · 残<strong>${h.res1}</strong> · 邻<strong class="c-vermilion">${h.neighbor3}</strong>
+          </td>
+          <td style="font-size:11px;color:var(--muted);">
+            融合 ${lh.core_fusion_5||0}/${lh.core_fusion_12||0} · 残差 <strong style="color:var(--text)">${lh.residual_5||0}/${lh.residual_12||0}</strong> · 冷号 <strong class="c-cobalt">${lh.cold_5||0}/${lh.cold_12||0}</strong>
+          </td>
+          <td class="${pay.wheel6_12y >= 12 ? 'c-emerald' : ''}"><strong>¥${pay.wheel6_12y}</strong></td>
+          <td class="${pay.dipole9_12y >= 12 ? 'c-emerald' : ''}"><strong>¥${pay.dipole9_12y}</strong></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderSelectionBasis(lt, r8) {
+      const sb = lt.selection_basis;
+      const sl = lt.source_lines;
+      if (!sb || !sl) return;
+
+      document.getElementById('basis-meta').textContent =
+        `期号 ${lt.period} · 核心权重 [${lt.weights.core_Data_BOCPD_Ridge.map(x => (x*100).toFixed(1)+'%').join(' / ')}] · 冷号权重 [${lt.weights.cold_C80_C50_C365.map(x => (x*100).toFixed(1)+'%').join(' / ')}]`;
+
+      const coreItems = (sb.core3_details || []).map(d => `
+        <div class="rationale-item">
+          <span class="ball ball-sm ball-core" style="flex-shrink:0;">${pad(d.ball)}</span>
+          <div>
+            <div><strong>融合总排 #${d.core_rank}</strong> · 动量#${d.data_rank} / BOCPD#${d.bocpd_rank} / Ridge#${d.ridge_rank}</div>
+            <div style="color:var(--muted);font-family:var(--mono);font-size:11px;">近24期 ${d.cnt24}次 · 近50期 ${d.cnt50}次 · 近120期 ${d.cnt120}次 · 当前遗漏 ${d.gap}期</div>
+          </div>
+        </div>
+      `).join('');
+
+      const skippedNote = (sb.cold_skipped_already_in_core && sb.cold_skipped_already_in_core.length)
+        ? `<div style="margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--amber);">顺延说明：号码 ${sb.cold_skipped_already_in_core.map(pad).join(', ')} 已入选核心槽，冷号槽自动顺延递补。</div>`
+        : '';
+
+      const coldItems = (sb.cold2_details || []).map(d => `
+        <div class="rationale-item">
+          <span class="ball ball-sm ball-cold" style="flex-shrink:0;">${pad(d.ball)}</span>
+          <div>
+            <div><strong>综合冷排 #${d.cold_rank}</strong> · Cold80#${d.c80_rank} / Cold50#${d.c50_rank} / Cold365#${d.c365_rank}</div>
+            <div style="color:var(--muted);font-family:var(--mono);font-size:11px;">连续遗漏 <strong class="c-cobalt">${d.gap}期</strong> · 近50期仅 ${d.cnt50}次 · 近365期 ${d.cnt365}次 · BOCPD回补#${d.bocpd_rank}</div>
+          </div>
+        </div>
+      `).join('') + skippedNote;
+
+      const rd = sb.residual1_detail || {};
+      const nbDrivers = (rd.top_neighbors || []).map(nb =>
+        `${pad(nb.ball)}(${nb.offset}, 核排#${nb.core_rank}, 贡献+${nb.contrib.toFixed(2)})`
+      ).join(' ＋ ');
+      const nbHedgeStr = (sb.neighbor3_details || []).map(p =>
+        `${pad(p.from_core)}${p.shift}→<strong>${pad(p.neighbor)}</strong>`
+      ).join(' · ');
+
+      document.getElementById('basis-cards').innerHTML = `
+        <div class="rationale-card">
+          <div class="rationale-head">
+            <span class="c-amber">① 核心融合 3 码（主趋势引擎）</span>
+            <span style="color:var(--muted);">Top-3 直取</span>
+          </div>
+          ${coreItems}
+        </div>
+        <div class="rationale-card">
+          <div class="rationale-head">
+            <span class="c-cobalt">② 三源冷号 2 码（极值遗漏+低频回补）</span>
+            <span style="color:var(--muted);">去重顺延 Top-2</span>
+          </div>
+          ${coldItems}
+        </div>
+        <div class="rationale-card">
+          <div class="rationale-head">
+            <span style="color:#fff;">③ 残差线 1 码 ＋ 定向 ±1 对冲 3 码</span>
+            <span style="color:var(--muted);">扩散 × 共现协同</span>
+          </div>
+          <div class="rationale-item">
+            <span class="ball ball-sm ball-res" style="flex-shrink:0;">${pad(rd.ball || 0)}</span>
+            <div>
+              <div><strong>残差综合 #1 入选</strong>（扩散排 #${rd.res_rank} · 核心排 #${rd.core_rank}）</div>
+              <div style="color:var(--muted);font-family:var(--mono);font-size:11px;">邻球扩散 ${rd.diffusion_score} · 365期共现协同 J=${rd.synergy_365 >= 0 ? '+' : ''}${rd.synergy_365}</div>
+              <div style="color:var(--muted);font-size:11px;margin-top:2px;">驱动邻球：${nbDrivers}</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-family:var(--mono);font-size:11px;color:var(--muted);">
+            <span class="c-vermilion">偶极子 ±1 邻号对冲：</span> ${nbHedgeStr}
+          </div>
+        </div>
+      `;
+
+      const w6Set = new Set(lt.tickets.wheel6);
+      const d9Set = new Set(lt.tickets.dipole9_pool);
+      const lm = (r8 && r8.line_means) ? r8.line_means : {};
+      const lineDefs = [
+        { key: 'core_fusion', mean5: lm.core_fusion_5, mean12: lm.core_fusion_12, color: 'var(--amber)' },
+        { key: 'residual_line', mean5: lm.residual_5, mean12: lm.residual_12, color: '#e2e8f0' },
+        { key: 'cold_line', mean5: lm.cold_5, mean12: lm.cold_12, color: 'var(--cobalt)' },
+        { key: 'data_momentum', mean5: lm.data_momentum_5, mean12: lm.data_momentum_12, color: 'var(--emerald)' },
+        { key: 'bocpd_regime', mean5: lm.bocpd_regime_5, mean12: lm.bocpd_regime_12, color: 'var(--vermilion)' },
+      ];
+
+      document.getElementById('source-lines-panel').innerHTML = lineDefs.map(ld => {
+        const obj = sl[ld.key];
+        if (!obj) return '';
+        const p5Set = new Set(obj.pick5);
+        const ballsHtml = obj.pool12.map(n => {
+          const in5 = p5Set.has(n);
+          const inW6 = w6Set.has(n);
+          const inD9 = d9Set.has(n);
+          const cls = inW6 ? 'ball-core' : inD9 ? 'ball-nb' : in5 ? 'ball-res' : '';
+          return `<span class="ball ball-sm ${cls}" style="${!in5 ? 'opacity:0.68;' : ''}" title="${in5?'前5精选':'6-12扩展候选'}${inW6?' · 已入母票6码':inD9?' · 已入偶极子9码':''}">${pad(n)}</span>`;
+        }).join('');
+        return `<div class="line-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong style="font-size:13px;color:${ld.color}">${obj.label}</strong>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">
+              近8期均中：5球 <strong>${(ld.mean5 ?? 0).toFixed(2)}</strong> / 12球 <strong>${(ld.mean12 ?? 0).toFixed(2)}</strong>
+            </span>
+          </div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:7px;">${obj.formula} · 前5球 [${obj.pick5.map(pad).join(' ')}]</div>
+          <div class="ball-strip" style="gap:5px;">${ballsHtml}</div>
+        </div>`;
+      }).join('');
+
+      const resCands = (sl.residual_line && sl.residual_line.candidates_top8) || [];
+      document.getElementById('residual-cands-panel').innerHTML = `
+        <div class="table-wrap" style="border:1px solid var(--border);background:var(--surface-2);">
+          <table>
+            <thead>
+              <tr>
+                <th>残差候选</th>
+                <th>扩散排</th>
+                <th>扩散分</th>
+                <th>365期协同 J</th>
+                <th>综合得分</th>
+                <th>主要邻球扩散来源</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${resCands.map(c => `
+                <tr style="${c.selected ? 'background:rgba(45,212,168,0.08);' : ''}">
+                  <td>
+                    <span class="ball ball-sm ${c.selected ? 'ball-hit' : 'ball-res'}">${pad(c.ball)}</span>
+                    ${c.selected ? '<span class="badge badge-pos" style="margin-left:4px;">入选残差槽</span>' : ''}
+                  </td>
+                  <td>#${c.res_rank}</td>
+                  <td>${c.diffusion_score.toFixed(3)}</td>
+                  <td class="${c.synergy_365 >= 0 ? 'c-emerald' : 'c-vermilion'}">${c.synergy_365 >= 0 ? '+' : ''}${c.synergy_365.toFixed(3)}</td>
+                  <td><strong>${c.combined_score.toFixed(3)}</strong></td>
+                  <td style="color:var(--muted);font-size:11px;">
+                    ${(c.top_neighbors || []).map(nb => `${pad(nb.ball)}(${nb.offset},核#${nb.core_rank})`).join(' · ')}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const cl = sl.cold_line || {};
+      const renderColdGroup = (title, desc, arr, fmtFn) => `
+        <div class="line-box" style="padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+            <strong class="c-cobalt">${title}</strong>
+            <span style="color:var(--dim);">${desc}</span>
+          </div>
+          <div class="cold-chip-grid">
+            ${(arr || []).slice(0, 8).map(it => {
+              const cls = it.in_cold2 ? 'is-picked' : it.in_core3 ? 'is-core' : '';
+              const tag = it.in_cold2 ? ' ★入冷槽' : it.in_core3 ? ' ◆在核槽' : '';
+              return `<span class="cold-chip ${cls}"><strong>${pad(it.ball)}</strong> · ${fmtFn(it)}${tag}</span>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('cold-boards-panel').innerHTML =
+        renderColdGroup('Cold50 近期低频榜（保留原版口径）', '近50期最少出现 + 遗漏破平', cl.cold50_top10, it => `50期${it.cnt50}次 / 漏${it.gap}期`) +
+        renderColdGroup('Cold80 极值连漏榜', '近80期最长连续未出', cl.cold80_top10, it => `连漏${it.gap}期 / 50期${it.cnt50}次`) +
+        renderColdGroup('Cold365 年线冷号榜', '近365期累计低频 (均值91.2次)', cl.cold365_top10, it => `年${it.cnt365}次 / 漏${it.gap}期`);
+    }
+
     async function localRefresh() {
       const btn = document.getElementById('btn-local-refresh');
       if (!btn) return;
@@ -780,6 +1143,9 @@
           ${pad(p.from_core)} <span style="color:var(--vermilion)">${p.shift}</span> → <strong>${pad(p.neighbor)}</strong>
         </span>
       `).join('');
+
+      renderRecent8(STATE.recent_8);
+      renderSelectionBasis(lt, STATE.recent_8);
 
       // Semi-Monthly Review Tabs
       const tabsEl = document.getElementById('cycle-tabs');

@@ -298,26 +298,53 @@ def rank_norm(v: np.ndarray) -> np.ndarray:
     return (np.argsort(np.argsort(v)) / 79.0) - 0.5
 
 
-def cold_rankings_at(mat_prefix: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Return (Cold80_gap, Cold50_lowcount, Cold365_lowfreq) 0-based orderings strictly before draw t."""
+def cold_stats_at(mat_prefix: np.ndarray) -> dict[str, np.ndarray]:
+    """Compute strictly causal omission gaps and frequency counts before draw t."""
     n = len(mat_prefix)
+    if n == 0:
+        z = np.zeros(80, dtype=np.int64)
+        idx = np.arange(80, dtype=np.int64)
+        return {
+            "c80": idx, "c50": idx, "c365": idx,
+            "gap_full": z, "gap80": z, "cnt24": z, "cnt50": z, "cnt120": z, "cnt365": z,
+        }
+    rev_full = mat_prefix[::-1]
+    has_full = rev_full.any(axis=0)
+    gap_full = np.where(has_full, np.argmax(rev_full > 0, axis=0), n).astype(np.int64)
+
     # 1. Cold80: longest consecutive omission up to 80 draws
     w80 = mat_prefix[-min(n, 80):]
     rev80 = w80[::-1]
     has80 = rev80.any(axis=0)
-    gap80 = np.where(has80, np.argmax(rev80 > 0, axis=0), len(w80))
+    gap80 = np.where(has80, np.argmax(rev80 > 0, axis=0), len(w80)).astype(np.int64)
     c80 = np.lexsort((np.arange(80), -gap80))
+
     # 2. Cold50: lowest count in last 50 draws, tie-break by longest gap
     w50 = mat_prefix[-min(n, 50):]
-    cnt50 = w50.sum(axis=0)
+    cnt50 = w50.sum(axis=0).astype(np.int64)
     rev50 = w50[::-1]
     has50 = rev50.any(axis=0)
-    gap50 = np.where(has50, np.argmax(rev50 > 0, axis=0), len(w50))
+    gap50 = np.where(has50, np.argmax(rev50 > 0, axis=0), len(w50)).astype(np.int64)
     c50 = np.lexsort((np.arange(80), -gap50, cnt50))
+
     # 3. Cold365: lowest count in last 365 draws
     w365 = mat_prefix[-min(n, 365):]
-    c365 = np.lexsort((np.arange(80), w365.sum(axis=0)))
-    return c80, c50, c365
+    cnt365 = w365.sum(axis=0).astype(np.int64)
+    c365 = np.lexsort((np.arange(80), cnt365))
+
+    cnt24 = mat_prefix[-min(n, 24):].sum(axis=0).astype(np.int64)
+    cnt120 = mat_prefix[-min(n, 120):].sum(axis=0).astype(np.int64)
+    return {
+        "c80": c80, "c50": c50, "c365": c365,
+        "gap_full": gap_full, "gap80": gap80,
+        "cnt24": cnt24, "cnt50": cnt50, "cnt120": cnt120, "cnt365": cnt365,
+    }
+
+
+def cold_rankings_at(mat_prefix: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return (Cold80_gap, Cold50_lowcount, Cold365_lowfreq) 0-based orderings strictly before draw t."""
+    st = cold_stats_at(mat_prefix)
+    return st["c80"], st["c50"], st["c365"]
 
 
 def pairwise_synergy(mat_prefix: np.ndarray, window: int = 365, shrink: float = 80.0) -> np.ndarray:
@@ -357,7 +384,8 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
 
     eval_from = max(start, T - 60)  # Produce rich 60-draw recent history + live target!
     for t in range(start, T + 1):
-        c80, c50, c365 = cold_rankings_at(mat[:t])
+        cstat = cold_stats_at(mat[:t])
+        c80, c50, c365 = cstat["c80"], cstat["c50"], cstat["c365"]
         if t == start or (t - start) % 15 == 0:
             J_cur = pairwise_synergy(mat[:t])
 
@@ -366,6 +394,9 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
         r_rn = rank_norm(s_ridge[t] + tie[t])
         core_sc = w_core[0] * d_rn + w_core[1] * b_rn + w_core[2] * r_rn
         core_ord = np.argsort(-(core_sc + tie[t]))
+        data_ord = np.argsort(-(s_data[t] + tie[t]))
+        bocpd_ord = np.argsort(-(s_bocpd[t] + tie[t]))
+        ridge_ord = np.argsort(-(s_ridge[t] + tie[t]))
 
         c80_sc = (1.0 - np.argsort(c80) / 79.0) - 0.5
         c50_sc = (1.0 - np.argsort(c50) / 79.0) - 0.5
@@ -447,6 +478,133 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
             q30_disp = float(np.quantile(disp_hist[max(start, t - 60):t], 0.30)) if t > start + 10 else 0.0
             disp_now = float(disp_hist[t])
 
+            # Rank lookup maps (1-based rank: 1 = strongest)
+            rk_core = np.empty(80, dtype=np.int64); rk_core[core_ord] = np.arange(1, 81)
+            rk_data = np.empty(80, dtype=np.int64); rk_data[data_ord] = np.arange(1, 81)
+            rk_bocpd = np.empty(80, dtype=np.int64); rk_bocpd[bocpd_ord] = np.arange(1, 81)
+            rk_ridge = np.empty(80, dtype=np.int64); rk_ridge[ridge_ord] = np.arange(1, 81)
+            rk_cold = np.empty(80, dtype=np.int64); rk_cold[cold_ord] = np.arange(1, 81)
+            rk_res = np.empty(80, dtype=np.int64); rk_res[res_ord] = np.arange(1, 81)
+
+            def _res_detail(rb: int) -> dict[str, Any]:
+                nbs = []
+                for delta, wt in ((-1, 1.10), (1, 1.10), (-2, 0.45), (2, 0.45)):
+                    nb_i = rb + delta
+                    if 0 <= nb_i < 80:
+                        nbs.append({
+                            "ball": int(nb_i + 1),
+                            "offset": f"{delta:+d}",
+                            "core_rank": int(rk_core[nb_i]),
+                            "contrib": round(float(wt * base_pos[nb_i]), 4),
+                        })
+                nbs.sort(key=lambda x: -x["contrib"])
+                syn = float(J_cur[rb, five].sum())
+                comb = 0.55 * (1.0 - (rk_res[rb] - 1) / 79.0) + 0.25 * float(core_sc[rb]) + 0.20 * syn
+                return {
+                    "ball": int(rb + 1),
+                    "selected": bool(rb == slot_res1),
+                    "res_rank": int(rk_res[rb]),
+                    "core_rank": int(rk_core[rb]),
+                    "diffusion_score": round(float(res_sc[rb]), 4),
+                    "synergy_365": round(syn, 4),
+                    "combined_score": round(float(comb), 4),
+                    "top_neighbors": nbs[:2],
+                }
+
+            core3_set = set(v + 1 for v in slot_core3)
+            cold2_set = set(v + 1 for v in slot_cold2)
+            w6_set = set((internal + 1).tolist())
+
+            def _cold_item(idx0: int) -> dict[str, Any]:
+                b = int(idx0 + 1)
+                return {
+                    "ball": b,
+                    "gap": int(cstat["gap_full"][idx0]),
+                    "gap80": int(cstat["gap80"][idx0]),
+                    "cnt50": int(cstat["cnt50"][idx0]),
+                    "cnt365": int(cstat["cnt365"][idx0]),
+                    "cold_rank": int(rk_cold[idx0]),
+                    "in_cold2": b in cold2_set,
+                    "in_core3": b in core3_set,
+                    "in_wheel6": b in w6_set,
+                }
+
+            source_lines = {
+                "core_fusion": {
+                    "label": "核心融合线",
+                    "formula": f"纯数据三源融合 ({w_core[0]*100:.0f}% 动量 + {w_core[1]*100:.0f}% BOCPD + {w_core[2]*100:.0f}% 多尺度Ridge)",
+                    "pick5": [int(v + 1) for v in core_ord[:5]],
+                    "pool12": [int(v + 1) for v in core_ord[:12]],
+                },
+                "data_momentum": {
+                    "label": "纯数据动量线",
+                    "formula": "120期基准频率 + 0.5×24期线性动量",
+                    "pick5": [int(v + 1) for v in data_ord[:5]],
+                    "pool12": [int(v + 1) for v in data_ord[:12]],
+                },
+                "bocpd_regime": {
+                    "label": "BOCPD变点线",
+                    "formula": f"Adams-MacKay在线变点后验均值 (E[r]={exp_run[t]:.1f}期)",
+                    "pick5": [int(v + 1) for v in bocpd_ord[:5]],
+                    "pool12": [int(v + 1) for v in bocpd_ord[:12]],
+                },
+                "residual_line": {
+                    "label": "残差线（邻号扩散+共现协同）",
+                    "formula": "0.35×本球 + 1.10×(±1邻球) + 0.45×(±2邻球) + 365期对数共现协同 J_ij",
+                    "pick5": [int(v + 1) for v in res_ord[:5]],
+                    "pool12": [int(v + 1) for v in res_ord[:12]],
+                    "candidates_top8": [_res_detail(rb) for rb in res_cands],
+                },
+                "cold_line": {
+                    "label": "三源冷号线（Cold80/50/365）",
+                    "formula": f"Cold80遗漏({w_cold[0]*100:.0f}%) + Cold50低频({w_cold[1]*100:.0f}%) + Cold365年线冷号({w_cold[2]*100:.0f}%) + 0.25×BOCPD回补",
+                    "pick5": [int(v + 1) for v in cold_ord[:5]],
+                    "pool12": [int(v + 1) for v in cold_ord[:12]],
+                    "combined_top10": [_cold_item(int(v)) for v in cold_ord[:10]],
+                    "cold80_top10": [_cold_item(int(v)) for v in c80[:10]],
+                    "cold50_top10": [_cold_item(int(v)) for v in c50[:10]],
+                    "cold365_top10": [_cold_item(int(v)) for v in c365[:10]],
+                },
+            }
+
+            core_details = []
+            for v in sorted(slot_core3):
+                core_details.append({
+                    "ball": int(v + 1),
+                    "core_rank": int(rk_core[v]),
+                    "data_rank": int(rk_data[v]),
+                    "bocpd_rank": int(rk_bocpd[v]),
+                    "ridge_rank": int(rk_ridge[v]),
+                    "cnt24": int(cstat["cnt24"][v]),
+                    "cnt50": int(cstat["cnt50"][v]),
+                    "cnt120": int(cstat["cnt120"][v]),
+                    "gap": int(cstat["gap_full"][v]),
+                })
+
+            cold_details = []
+            skipped_by_core = [int(v + 1) for v in cold_ord[:5] if int(v + 1) in core3_set]
+            for v in sorted(slot_cold2):
+                cold_details.append({
+                    "ball": int(v + 1),
+                    "cold_rank": int(rk_cold[v]),
+                    "gap": int(cstat["gap_full"][v]),
+                    "cnt50": int(cstat["cnt50"][v]),
+                    "cnt365": int(cstat["cnt365"][v]),
+                    "c80_rank": int(np.where(c80 == v)[0][0] + 1),
+                    "c50_rank": int(np.where(c50 == v)[0][0] + 1),
+                    "c365_rank": int(np.where(c365 == v)[0][0] + 1),
+                    "bocpd_rank": int(rk_bocpd[v]),
+                })
+
+            res_chosen_detail = _res_detail(slot_res1)
+            selection_basis = {
+                "core3_details": core_details,
+                "cold2_details": cold_details,
+                "cold_skipped_already_in_core": skipped_by_core,
+                "residual1_detail": res_chosen_detail,
+                "neighbor3_details": nb_pairs[:3],
+            }
+
             rec: dict[str, Any] = {
                 "period": p_code,
                 "date": p_date,
@@ -469,6 +627,8 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
                     "neighbor_hedge3": sorted(v + 1 for v in nb_list[:3]),
                     "neighbor_pairs": nb_pairs,
                 },
+                "source_lines": source_lines,
+                "selection_basis": selection_basis,
                 "tickets": {
                     "pick3": sorted((internal[:3] + 1).tolist()),
                     "pick4": sorted((internal[:4] + 1).tolist()),
@@ -504,15 +664,31 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
                 pay_dip9_plus = pay_dip9 + pay_nb_p3
                 pay_p10 = PRIZES[10].get(h_p10, 0.0)
 
+                line_hits = {
+                    "core_fusion_5": len(set(source_lines["core_fusion"]["pick5"]) & aset),
+                    "core_fusion_12": len(set(source_lines["core_fusion"]["pool12"]) & aset),
+                    "data_momentum_5": len(set(source_lines["data_momentum"]["pick5"]) & aset),
+                    "data_momentum_12": len(set(source_lines["data_momentum"]["pool12"]) & aset),
+                    "bocpd_regime_5": len(set(source_lines["bocpd_regime"]["pick5"]) & aset),
+                    "bocpd_regime_12": len(set(source_lines["bocpd_regime"]["pool12"]) & aset),
+                    "residual_5": len(set(source_lines["residual_line"]["pick5"]) & aset),
+                    "residual_12": len(set(source_lines["residual_line"]["pool12"]) & aset),
+                    "cold_5": len(set(source_lines["cold_line"]["pick5"]) & aset),
+                    "cold_12": len(set(source_lines["cold_line"]["pool12"]) & aset),
+                    "dipole9_pool": len(set(rec["tickets"]["dipole9_pool"]) & aset),
+                }
+
                 rec["actual_numbers"] = actual
                 rec["actual_order"] = kl8_rows[t]["order"]
                 rec["settlement"] = {
                     "hits": {
                         "pick3": h_p3, "pick4": h_p4, "wheel6": h_w6, "pick10": h_p10,
+                        "dipole9_pool": line_hits["dipole9_pool"],
                         "core3_slot": h_core3, "cold2_slot": h_cold2, "res1_slot": h_res1, "neighbor3_slot": h_nb3,
                         "wheel6_pm1_near_miss_count": len(near_hits),
                         "wheel6_pm1_near_miss_balls": near_hits,
                     },
+                    "line_hits": line_hits,
                     "payouts": {
                         "pick3_2y": pay_p3,
                         "pick4_2y": pay_p4,
@@ -555,26 +731,44 @@ def merge_and_settle_ledger(computed_records: list[dict[str, Any]], kl8_rows: li
     for rec in computed_records:
         p = str(rec["period"])
         if p in existing and existing[p].get("record_type") == "live_forecast":
+            # Backfill transparent observability fields if missing, without altering frozen tickets/slots!
+            for meta_key in ("source_lines", "selection_basis"):
+                if meta_key not in existing[p] and meta_key in rec:
+                    existing[p][meta_key] = rec[meta_key]
             # Never overwrite a frozen prospective forecast's tickets; only settle it once draw lands!
             if existing[p]["status"] == "pending" and p in actual_by_p:
                 row = actual_by_p[p]
                 aset = set(row["numbers"])
                 tks = existing[p]["tickets"]
                 sls = existing[p]["slots"]
+                slines = existing[p].get("source_lines") or rec.get("source_lines") or {}
                 h_p3 = len(set(tks["pick3"]) & aset)
                 h_p4 = len(set(tks["pick4"]) & aset)
                 h_w6 = len(set(tks["wheel6"]) & aset)
                 h_p10 = len(set(tks["pick10"]) & aset)
+                h_dip9 = len(set(tks["dipole9_pool"]) & aset)
                 missed_w6 = [b for b in tks["wheel6"] if b not in aset]
                 near_hits = [b for b in missed_w6 if ((b - 1) in aset or (b + 1) in aset)]
                 pay_dip9 = sum(PRIZES[5].get(len(set(tk) & aset), 0.0) for tk in tks["dipole9_tickets_6x2y"])
                 pay_nb_p3 = sum(PRIZES[3].get(len(set(tk) & aset), 0.0) for tk in tks["neighbor_pick3_hedge"])
+                line_hits = {"dipole9_pool": h_dip9}
+                for lk, prefix in (
+                    ("core_fusion", "core_fusion"),
+                    ("data_momentum", "data_momentum"),
+                    ("bocpd_regime", "bocpd_regime"),
+                    ("residual_line", "residual"),
+                    ("cold_line", "cold"),
+                ):
+                    if lk in slines:
+                        line_hits[f"{prefix}_5"] = len(set(slines[lk]["pick5"]) & aset)
+                        line_hits[f"{prefix}_12"] = len(set(slines[lk]["pool12"]) & aset)
                 existing[p]["status"] = "settled"
                 existing[p]["actual_numbers"] = row["numbers"]
                 existing[p]["actual_order"] = row["order"]
                 existing[p]["settlement"] = {
                     "hits": {
                         "pick3": h_p3, "pick4": h_p4, "wheel6": h_w6, "pick10": h_p10,
+                        "dipole9_pool": h_dip9,
                         "core3_slot": len(set(sls["core3"]) & aset),
                         "cold2_slot": len(set(sls["cold2"]) & aset),
                         "res1_slot": len(set(sls["residual1"]) & aset),
@@ -582,6 +776,7 @@ def merge_and_settle_ledger(computed_records: list[dict[str, Any]], kl8_rows: li
                         "wheel6_pm1_near_miss_count": len(near_hits),
                         "wheel6_pm1_near_miss_balls": near_hits,
                     },
+                    "line_hits": line_hits,
                     "payouts": {
                         "pick3_2y": PRIZES[3].get(h_p3, 0.0),
                         "pick4_2y": PRIZES[4].get(h_p4, 0.0),
@@ -591,6 +786,24 @@ def merge_and_settle_ledger(computed_records: list[dict[str, Any]], kl8_rows: li
                         "pick10_2y": PRIZES[10].get(h_p10, 0.0),
                     },
                 }
+            elif existing[p]["status"] == "settled" and "line_hits" not in existing[p].get("settlement", {}):
+                aset = set(existing[p].get("actual_numbers", []))
+                tks = existing[p]["tickets"]
+                slines = existing[p].get("source_lines") or rec.get("source_lines") or {}
+                h_dip9 = len(set(tks["dipole9_pool"]) & aset)
+                existing[p]["settlement"]["hits"]["dipole9_pool"] = h_dip9
+                line_hits = {"dipole9_pool": h_dip9}
+                for lk, prefix in (
+                    ("core_fusion", "core_fusion"),
+                    ("data_momentum", "data_momentum"),
+                    ("bocpd_regime", "bocpd_regime"),
+                    ("residual_line", "residual"),
+                    ("cold_line", "cold"),
+                ):
+                    if lk in slines:
+                        line_hits[f"{prefix}_5"] = len(set(slines[lk]["pick5"]) & aset)
+                        line_hits[f"{prefix}_12"] = len(set(slines[lk]["pool12"]) & aset)
+                existing[p]["settlement"]["line_hits"] = line_hits
         else:
             if rec["record_type"] == "live_forecast":
                 rec["frozen_at_beijing"] = dt.datetime.now(TZ).isoformat(timespec="seconds")
@@ -680,6 +893,166 @@ def build_semi_monthly_reviews(settled: list[dict[str, Any]], cycle_len: int = 1
     return list(reversed(reviews))  # newest cycle first
 
 
+def build_recent_n_summary(settled: list[dict[str, Any]], window: int = 8) -> dict[str, Any]:
+    """Summarize the most recent N settled periods (default 8) with per-draw slot & line breakdown."""
+    grp = settled[-min(len(settled), window):]
+    m = len(grp)
+    if m == 0:
+        return {"n_draws": 0, "rows": []}
+
+    tot_w6_hits = sum(r["settlement"]["hits"]["wheel6"] for r in grp)
+    max_w6_hits = max(r["settlement"]["hits"]["wheel6"] for r in grp)
+    ge2_w6 = sum(1 for r in grp if r["settlement"]["hits"]["wheel6"] >= 2)
+    ge3_w6 = sum(1 for r in grp if r["settlement"]["hits"]["wheel6"] >= 3)
+
+    dip9_hits_list = [
+        r["settlement"]["hits"].get(
+            "dipole9_pool",
+            len(set(r["tickets"]["dipole9_pool"]) & set(r.get("actual_numbers", []))),
+        )
+        for r in grp
+    ]
+    tot_dip9_hits = sum(dip9_hits_list)
+    max_dip9_hits = max(dip9_hits_list)
+
+    tot_core3 = sum(r["settlement"]["hits"]["core3_slot"] for r in grp)
+    tot_cold2 = sum(r["settlement"]["hits"]["cold2_slot"] for r in grp)
+    tot_res1 = sum(r["settlement"]["hits"]["res1_slot"] for r in grp)
+    tot_nb3 = sum(r["settlement"]["hits"]["neighbor3_slot"] for r in grp)
+    tot_nm = sum(r["settlement"]["hits"]["wheel6_pm1_near_miss_count"] for r in grp)
+    tot_miss_w6 = max(sum(6 - r["settlement"]["hits"]["wheel6"] for r in grp), 1)
+
+    p_w6 = sum(r["settlement"]["payouts"]["wheel6_12y"] for r in grp)
+    p_dip9 = sum(r["settlement"]["payouts"]["dipole9_12y"] for r in grp)
+    p_dip16 = sum(r["settlement"]["payouts"]["dipole9_plus_nb3_16y"] for r in grp)
+    p_p3 = sum(r["settlement"]["payouts"]["pick3_2y"] for r in grp)
+    p_p4 = sum(r["settlement"]["payouts"]["pick4_2y"] for r in grp)
+
+    any_prize_w6 = sum(1 for r in grp if r["settlement"]["payouts"]["wheel6_12y"] > 0)
+    any_prize_dip9 = sum(1 for r in grp if r["settlement"]["payouts"]["dipole9_12y"] > 0)
+    any_prize_dip16 = sum(1 for r in grp if r["settlement"]["payouts"]["dipole9_plus_nb3_16y"] > 0)
+
+    def _mean_line(key: str) -> float:
+        vals = [r["settlement"].get("line_hits", {}).get(key) for r in grp]
+        vals = [v for v in vals if v is not None]
+        return round(float(np.mean(vals)), 3) if vals else 0.0
+
+    rows = []
+    for r, d9_h in zip(reversed(grp), reversed(dip9_hits_list)):
+        aset = set(r.get("actual_numbers", []))
+        sls = r["slots"]
+        core_set = set(sls["core3"])
+        cold_set = set(sls["cold2"])
+        res_set = set(sls["residual1"])
+        near_set = set(r["settlement"]["hits"]["wheel6_pm1_near_miss_balls"])
+        tagged_w6 = []
+        for b in r["tickets"]["wheel6"]:
+            role = "core" if b in core_set else ("cold" if b in cold_set else "residual")
+            tagged_w6.append({
+                "ball": b,
+                "role": role,
+                "hit": b in aset,
+                "near_pm1": b in near_set,
+            })
+        tagged_nb3 = [{"ball": b, "hit": b in aset} for b in sls["neighbor_hedge3"]]
+        lh = r["settlement"].get("line_hits", {})
+        rows.append({
+            "period": r["period"],
+            "date": r["date"],
+            "record_type": r["record_type"],
+            "tagged_wheel6": tagged_w6,
+            "tagged_neighbor3": tagged_nb3,
+            "hits": {
+                "wheel6": r["settlement"]["hits"]["wheel6"],
+                "dipole9_pool": d9_h,
+                "pick3": r["settlement"]["hits"]["pick3"],
+                "pick4": r["settlement"]["hits"]["pick4"],
+                "core3": r["settlement"]["hits"]["core3_slot"],
+                "cold2": r["settlement"]["hits"]["cold2_slot"],
+                "res1": r["settlement"]["hits"]["res1_slot"],
+                "neighbor3": r["settlement"]["hits"]["neighbor3_slot"],
+                "pm1_near_miss": r["settlement"]["hits"]["wheel6_pm1_near_miss_count"],
+                "pm1_balls": r["settlement"]["hits"]["wheel6_pm1_near_miss_balls"],
+            },
+            "line_hits": {
+                "core_fusion_5": lh.get("core_fusion_5", 0),
+                "core_fusion_12": lh.get("core_fusion_12", 0),
+                "residual_5": lh.get("residual_5", 0),
+                "residual_12": lh.get("residual_12", 0),
+                "cold_5": lh.get("cold_5", 0),
+                "cold_12": lh.get("cold_12", 0),
+            },
+            "payouts": r["settlement"]["payouts"],
+        })
+
+    return {
+        "n_draws": m,
+        "period_range": f"{grp[0]['period']} — {grp[-1]['period']}",
+        "date_range": f"{grp[0]['date']} 至 {grp[-1]['date']}",
+        "wheel6": {
+            "total_hits": int(tot_w6_hits),
+            "mean_hits": round(tot_w6_hits / m, 3),
+            "random_baseline": 1.50,
+            "max_hits": int(max_w6_hits),
+            "ge2_draws": int(ge2_w6),
+            "ge3_draws": int(ge3_w6),
+            "any_prize_draws": int(any_prize_w6),
+            "cost_yuan": 12.0 * m,
+            "payout_yuan": float(p_w6),
+            "rtp": round(p_w6 / (12.0 * m), 4),
+        },
+        "dipole9": {
+            "total_pool_hits": int(tot_dip9_hits),
+            "mean_pool_hits": round(tot_dip9_hits / m, 3),
+            "random_baseline": 2.25,
+            "max_pool_hits": int(max_dip9_hits),
+            "any_prize_draws": int(any_prize_dip9),
+            "cost_yuan": 12.0 * m,
+            "payout_yuan": float(p_dip9),
+            "rtp": round(p_dip9 / (12.0 * m), 4),
+        },
+        "dipole16": {
+            "any_prize_draws": int(any_prize_dip16),
+            "cost_yuan": 16.0 * m,
+            "payout_yuan": float(p_dip16),
+            "rtp": round(p_dip16 / (16.0 * m), 4),
+        },
+        "pick3_pick4": {
+            "pick3_cost_yuan": 2.0 * m,
+            "pick3_payout_yuan": float(p_p3),
+            "pick3_rtp": round(p_p3 / (2.0 * m), 4),
+            "pick4_cost_yuan": 2.0 * m,
+            "pick4_payout_yuan": float(p_p4),
+            "pick4_rtp": round(p_p4 / (2.0 * m), 4),
+        },
+        "slots": {
+            "core3_total": int(tot_core3),
+            "core3_mean": round(tot_core3 / m, 3),
+            "cold2_total": int(tot_cold2),
+            "cold2_mean": round(tot_cold2 / m, 3),
+            "res1_total": int(tot_res1),
+            "res1_mean": round(tot_res1 / m, 3),
+            "neighbor3_total": int(tot_nb3),
+            "neighbor3_mean": round(tot_nb3 / m, 3),
+            "pm1_near_miss_total": int(tot_nm),
+            "pm1_near_miss_rate": round(tot_nm / tot_miss_w6, 4),
+        },
+        "line_means": {
+            "core_fusion_5": _mean_line("core_fusion_5"),
+            "core_fusion_12": _mean_line("core_fusion_12"),
+            "data_momentum_5": _mean_line("data_momentum_5"),
+            "data_momentum_12": _mean_line("data_momentum_12"),
+            "bocpd_regime_5": _mean_line("bocpd_regime_5"),
+            "bocpd_regime_12": _mean_line("bocpd_regime_12"),
+            "residual_5": _mean_line("residual_5"),
+            "residual_12": _mean_line("residual_12"),
+            "cold_5": _mean_line("cold_5"),
+            "cold_12": _mean_line("cold_12"),
+        },
+        "rows": rows,
+    }
+
+
 def main() -> None:
     kl8_rows = bootstrap_or_sync_kl8()
     ssq_state = bootstrap_or_sync_ssq()
@@ -690,6 +1063,7 @@ def main() -> None:
     pending = [r for r in ledger if r["status"] == "pending"]
     live_target = pending[-1] if pending else ledger[-1]
     reviews = build_semi_monthly_reviews(settled, cycle_len=15)
+    recent_8 = build_recent_n_summary(settled, window=8)
 
     # Aggregate KPIs across recent settled ledger
     m = len(settled)
@@ -701,9 +1075,10 @@ def main() -> None:
 
     dashboard = {
         "updated_at_beijing": dt.datetime.now(TZ).isoformat(timespec="seconds"),
-        "engine_version": "OneMaster-PureData-v4.0 (Zero-Mingpan + BOCPD + Dipole9-Hedge)",
+        "engine_version": "OneMaster-PureData-v4.1 (Zero-Mingpan + BOCPD + Dipole9-Hedge + TransparentLines)",
         "latest_settled_kl8": kl8_rows[-1],
         "live_target": live_target,
+        "recent_8": recent_8,
         "kpi_recent": {
             "n_settled": m,
             "mean_wheel6_hits": round(float(np.mean([r["settlement"]["hits"]["wheel6"] for r in settled])), 3) if m else 0.0,
