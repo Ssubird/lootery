@@ -465,6 +465,7 @@
         <div class="pill">最新开奖 <strong id="pill-latest">—</strong></div>
         <div class="pill"><span class="dot dot-warn" id="gate-dot"></span>变点门控 <strong id="pill-gate">—</strong></div>
         <div class="pill">同步时间 <strong id="pill-updated">—</strong></div>
+        <button class="btn-copy" id="btn-local-refresh" style="display:none;" onclick="localRefresh()">↻ 立即同步开奖</button>
       </div>
     </header>
 
@@ -685,7 +686,29 @@
         </svg>`;
     }
 
+    async function localRefresh() {
+      const btn = document.getElementById('btn-local-refresh');
+      if (!btn) return;
+      btn.disabled = true;
+      btn.textContent = '同步重算中...';
+      try {
+        const res = await fetch('/api/telemetry/refresh', { method: 'POST' });
+        const data = await res.json();
+        if (data.ok) await boot();
+        btn.textContent = data.ok ? '✓ 已同步最新开奖' : '同步失败，请重试';
+      } catch (e) {
+        btn.textContent = '连接本地服务失败';
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = '↻ 立即同步开奖'; }, 3000);
+      }
+    }
+
     async function boot() {
+      if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
+        const b = document.getElementById('btn-local-refresh');
+        if (b) b.style.display = 'inline-block';
+      }
       const resp = await fetch('./data/dashboard.json?t=' + Date.now());
       STATE = await resp.json();
       const lt = STATE.live_target;
