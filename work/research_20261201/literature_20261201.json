@@ -1,0 +1,763 @@
+[
+  {
+    "query": "Set Transformer A Framework for Attention-based Permutation-Invariant Neural Networks",
+    "url": "https://api.crossref.org/works?rows=2&query.title=Set%20Transformer%20A%20Framework%20for%20Attention-based%20Permutation-Invariant%20Neural%20Networks",
+    "retrieved_utc": "2026-12-01T11:23:48.242119+00:00",
+    "results": [
+      {
+        "title": [
+          "Transformer-Based Hyperspectral Image Classification with Spectral Embedding and Permutation-Invariant Neighborhood-Set Attention"
+        ],
+        "DOI": "10.1109/icist71072.2026.11727820",
+        "URL": "https://doi.org/10.1109/icist71072.2026.11727820",
+        "author": [
+          {
+            "given": "Ilkim",
+            "family": "Aydar",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of the District of Columbia",
+                "place": [
+                  "Washington, D.C., USA"
+                ],
+                "department": [
+                  "Department of Electrical and Computer Engineering"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Paul",
+            "family": "Cotae",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of the District of Columbia",
+                "place": [
+                  "Washington, D.C., USA"
+                ],
+                "department": [
+                  "Department of Electrical and Computer Engineering"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nian",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of the District of Columbia",
+                "place": [
+                  "Washington, D.C., USA"
+                ],
+                "department": [
+                  "Department of Electrical and Computer Engineering"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              10
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "2026 16th International Conference on Information Science and Technology (ICIST)"
+        ]
+      },
+      {
+        "title": [
+          "Set Interdependence Transformer: Set-to-Sequence Neural Networks for Permutation Learning and Structure Prediction"
+        ],
+        "DOI": "10.24963/ijcai.2022/434",
+        "URL": "https://doi.org/10.24963/ijcai.2022/434",
+        "author": [
+          {
+            "given": "Mateusz",
+            "family": "Jurewicz",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "IT University of Copenhagen"
+              },
+              {
+                "name": "Tjek A/S"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "Leon",
+            "family": "Derczynski",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "IT University of Copenhagen"
+              }
+            ],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              7
+            ]
+          ]
+        },
+        "abstract": "<jats:p>The task of learning to map an input set onto a permuted sequence of its elements is challenging for neural networks. Set-to-sequence problems occur in natural language processing, computer vision and structure prediction, where interactions between elements of large sets define the optimal output. Models must exhibit relational reasoning, handle varying cardinalities and manage combinatorial complexity. Previous attention-based methods require n layers of their set transformations to explicitly represent n-th order relations. Our aim is to enhance their ability to efficiently model higher-order interactions through an additional interdependence component. We propose a novel neural set encoding method called the Set Interdependence Transformer, capable of relating the set's permutation invariant representation to its elements within sets of any cardinality. We combine it with a permutation learning module into a complete, 3-part set-to-sequence model and demonstrate its state-of-the-art performance on a number of tasks. These range from combinatorial optimization problems, through permutation learning challenges on both synthetic and established NLP datasets for sentence ordering, to a novel domain of product catalog structure prediction. Additionally, the network's ability to generalize to unseen sequence lengths is investigated and a comparative empirical analysis of the existing methods' ability to learn higher-order interactions is provided.</jats:p>",
+        "container-title": [
+          "Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Bayesian Online Changepoint Detection",
+    "errors": [
+      "HTTP Error 429: Too Many Requests",
+      "HTTP Error 429: Too Many Requests"
+    ]
+  },
+  {
+    "query": "Tracking the Best Expert",
+    "url": "https://api.crossref.org/works?rows=2&query.title=Tracking%20the%20Best%20Expert",
+    "retrieved_utc": "2026-12-01T11:23:50.154433+00:00",
+    "results": [
+      {
+        "title": [
+          "Tracking the Best Expert"
+        ],
+        "DOI": "10.1023/a:1007424614876",
+        "URL": "https://doi.org/10.1023/a:1007424614876",
+        "author": [
+          {
+            "given": "Mark",
+            "family": "Herbster",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Manfred K.",
+            "family": "Warmuth",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1998,
+              8
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "Machine Learning"
+        ]
+      },
+      {
+        "title": [
+          "Tracking the Best Expert**The authors were supported by NSF grant IRI-9123692."
+        ],
+        "DOI": "10.1016/b978-1-55860-377-6.50043-8",
+        "URL": "https://doi.org/10.1016/b978-1-55860-377-6.50043-8",
+        "author": [
+          {
+            "given": "Mark",
+            "family": "Herbster",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Manfred",
+            "family": "Warmuth",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1995
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "Machine Learning Proceedings 1995"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Time-uniform Chernoff bounds via nonnegative supermartingales",
+    "url": "https://api.crossref.org/works?rows=2&query.title=Time-uniform%20Chernoff%20bounds%20via%20nonnegative%20supermartingales",
+    "retrieved_utc": "2026-12-01T11:23:49.451287+00:00",
+    "results": [
+      {
+        "title": [
+          "Time-uniform Chernoff bounds via nonnegative supermartingales"
+        ],
+        "DOI": "10.1214/18-ps321",
+        "URL": "https://doi.org/10.1214/18-ps321",
+        "author": [
+          {
+            "given": "Steven R.",
+            "family": "Howard",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Aaditya",
+            "family": "Ramdas",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jon",
+            "family": "McAuliffe",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jasjeet",
+            "family": "Sekhon",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              1,
+              1
+            ]
+          ]
+        },
+        "abstract": "<jats:p>We develop a class of exponential bounds for the probability that a martingale sequence crosses a time-dependent linear threshold. Our key insight is that it is both natural and fruitful to formulate exponential concentration inequalities in this way. We illustrate this point by presenting a single assumption and theorem that together unify and strengthen many tail bounds for martingales, including classical inequalities (1960–80) by Bernstein, Bennett, Hoeffding, and Freedman; contemporary inequalities (1980–2000) by Shorack and Wellner, Pinelis, Blackwell, van de Geer, and de la Peña; and several modern inequalities (post-2000) by Khan, Tropp, Bercu and Touati, Delyon, and others. In each of these cases, we give the strongest and most general statements to date, quantifying the time-uniform concentration of scalar, matrix, and Banach-space-valued martingales, under a variety of nonparametric assumptions in discrete and continuous time. In doing so, we bridge the gap between existing line-crossing inequalities, the sequential probability ratio test, the Cramér-Chernoff method, self-normalized processes, and other parts of the literature.</jats:p>",
+        "container-title": [
+          "Probability Surveys"
+        ]
+      },
+      {
+        "title": [
+          "Uniform Integrability of Nonnegative Supermartingales via Time Change in a Geometric Brownian Motion"
+        ],
+        "DOI": "10.1137/s0040585x97t992173",
+        "URL": "https://doi.org/10.1137/s0040585x97t992173",
+        "author": [
+          {
+            "given": "A. A.",
+            "family": "Gushchin",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              2
+            ]
+          ]
+        },
+        "abstract": "<jats:p>Dedicated to Albert Nikolaevich Shiryaev, my teacher, on the occasion of his 90 th birthday</jats:p>\n                  <jats:p>We propose a new approach to derivation of sufficient conditions for uniform integrability of nonnegative supermartingales or, equivalently, to derivation of conditions for absolute continuity of probability measures. Our approach is based on a representation of nonnegative supermartingales proposed by M. A. Urusov and the author of the present paper via a time change in a geometric Brownian motion. We prove a criterion for uniform integrability in terms of a time change and also put forward a new proof of sufficiency of the Novikov condition. It turns out that an elementary alternative proof of this fact can be reduced to its particular case for the stopped geometric Brownian motion.</jats:p>",
+        "container-title": [
+          "Theory of Probability &amp; Its Applications"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "A Reality Check for Data Snooping",
+    "url": "https://api.crossref.org/works?rows=2&query.title=A%20Reality%20Check%20for%20Data%20Snooping",
+    "retrieved_utc": "2026-12-01T11:23:48.986962+00:00",
+    "results": [
+      {
+        "title": [
+          "A Reality Check for Data Snooping"
+        ],
+        "DOI": "10.1111/1468-0262.00152",
+        "URL": "https://doi.org/10.1111/1468-0262.00152",
+        "author": [
+          {
+            "given": "Halbert",
+            "family": "White",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2000,
+              9
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "Econometrica"
+        ]
+      },
+      {
+        "title": [
+          "Technical Trading-Rule Profitability, Data Snooping, and Reality Check: Evidence from the Foreign Exchange Market"
+        ],
+        "DOI": "10.1353/mcb.2007.0006",
+        "URL": "https://doi.org/10.1353/mcb.2007.0006",
+        "author": [
+          {
+            "given": "Min.",
+            "family": "Qi",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yangru.",
+            "family": "Wu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2006
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "Journal of Money, Credit, and Banking"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Transformers learn in-context by gradient descent",
+    "url": "https://api.crossref.org/works?rows=2&query.title=Transformers%20learn%20in-context%20by%20gradient%20descent",
+    "retrieved_utc": "2026-12-01T11:23:47.839268+00:00",
+    "results": [
+      {
+        "title": [
+          "Transformers learn to implement preconditioned gradient descent for in-context learning"
+        ],
+        "DOI": "10.52202/075280-1977",
+        "URL": "https://doi.org/10.52202/075280-1977",
+        "author": [
+          {
+            "given": "Kwangjun",
+            "family": "Ahn",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiang",
+            "family": "Cheng",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Hadi",
+            "family": "Daneshmand",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Suvrit",
+            "family": "Sra",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "Advances in Neural Information Processing Systems 36"
+        ]
+      },
+      {
+        "title": [
+          "Multi-head Transformers Provably Learn Symbolic Multi-step Reasoning via Gradient Descent"
+        ],
+        "DOI": "10.52202/085713-3875",
+        "URL": "https://doi.org/10.52202/085713-3875",
+        "author": [
+          {
+            "given": "Tong",
+            "family": "Yang",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Carnegie Mellon University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yu",
+            "family": "Huang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Peking University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yingbin",
+            "family": "Liang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "The Ohio State University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yuejie",
+            "family": "Chi",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Yale University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "abstract": null,
+        "container-title": [
+          "Advances in Neural Information Processing Systems 38"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Accurate predictions on small data with a tabular foundation model",
+    "errors": [
+      "HTTP Error 429: Too Many Requests",
+      "HTTP Error 429: Too Many Requests"
+    ]
+  },
+  {
+    "query": "Number preferences in lotteries",
+    "url": "https://api.crossref.org/works?rows=2&query.title=Number%20preferences%20in%20lotteries",
+    "retrieved_utc": "2026-12-01T11:23:48.075241+00:00",
+    "results": [
+      {
+        "title": [
+          "Number preferences in lotteries"
+        ],
+        "DOI": "10.1017/s1930297500003089",
+        "URL": "https://doi.org/10.1017/s1930297500003089",
+        "author": [
+          {
+            "given": "Tong V.",
+            "family": "Wang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rogier J.D. Potter",
+            "family": "van Loon",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Martijn J.",
+            "family": "van den Assem",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Dennie",
+            "family": "van Dolder",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              5
+            ]
+          ]
+        },
+        "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>We explore people’s preferences for numbers in large proprietary data sets from two different lottery games. We find that choice is far from uniform, and exhibits some familiar and some new tendencies and biases. Players favor personally meaningful and situationally available numbers, and are attracted towards numbers in the center of the choice form. Frequent players avoid winning numbers from recent draws, whereas infrequent players chase these. Combinations of numbers are formed with an eye for aesthetics, and players tend to spread their numbers relatively evenly across the possible range.</jats:p>",
+        "container-title": [
+          "Judgment and Decision Making"
+        ]
+      },
+      {
+        "title": [
+          "Number Preferences in Lotteries"
+        ],
+        "DOI": "10.2139/ssrn.2657776",
+        "URL": "https://doi.org/10.2139/ssrn.2657776",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-0825-4190",
+            "authenticated-orcid": true,
+            "given": "Tong",
+            "family": "Wang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rogier Jan Dave",
+            "family": "Potter van Loon",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-5166-1288",
+            "authenticated-orcid": true,
+            "given": "Martijn J.",
+            "family": "van den Assem",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-2498-8311",
+            "authenticated-orcid": true,
+            "given": "Dennie",
+            "family": "van Dolder",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015
+            ]
+          ]
+        },
+        "abstract": "<jats:p>We explore people’s preferences for numbers in large proprietary data sets from two different lottery games. We find that choice is far from uniform, and exhibits some familiar and some new tendencies and biases. Players favor personally meaningful and situationally available numbers, and are attracted towards numbers in the center of the choice form. Frequent players avoid winning numbers from recent draws, whereas infrequent players chase these. Combinations of numbers are formed with an eye for aesthetics, and players tend to spread their numbers relatively evenly across the possible range.</jats:p>",
+        "container-title": null
+      }
+    ]
+  }
+]

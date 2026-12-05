@@ -1,0 +1,56 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp_*/
+.runtime_verify/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+*.log
+*.tmp
+vendor/iztro/**/__pycache__/
+vendor/iztro/node_modules/
+vendor/iztro/tools/output/
+vendor/iztro/tmp_output.json
+vendor/iztro/out.json
+
+# Local tooling / editor artifacts (not project content)
+.claude/
+.ccgui/
+
+# Generated reports and heavy local data
+reports/**
+data/full/
+data/interim/
+data/raw/
+data/predict/
+data/user_purchases/
+data/**/*.cache
+
+# Experiment implementations are source; their emitted reports are not.
+experiments/**/*.json
+experiments/**/*.jsonl
+experiments/**/*.md
+!experiments/README.md
+experiments/**/*.html
+
+# Transient experiment scratch outputs
+reports/**/tmp/
+reports/sh15x5_ticket_optimizer_smoke/
+reports/**/*smoke*/
+
+# Webapp runtime — JSONL logs, task queue, model_state, predict run outputs
+# (claude_方案 v7 §3.1, never committed)
+data/runtime/
+# Root-anchored: only the local checkpoint directory is ignored. Without the leading
+# slash this also swallowed src/co_data_mingpan/models/, which holds tracked modules.
+/models/
+
+# Keep explicit small samples and archived input contracts.
+!data/sample/
+!data/sample/**
+!reports/archive_inputs/
+!reports/archive_inputs/**

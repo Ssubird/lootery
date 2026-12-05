@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}双色球 · 反流行度选号{% endblock %}
+
+{% macro red_balls(values) %}
+<div class="ball-row" style="gap:4px;">
+  {% for value in values %}
+  <span class="ball ball-sm" data-state="pending"><span class="ball-num">{{ "%02d"|format(value) }}</span></span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<section class="page-title">
+  <h1>双色球 · 反流行度选号</h1>
+  <p class="footnote-text">
+    双色球头两档是浮动奖，按注均分。选号改变不了中奖概率，但能改变<b>有多少人跟你分</b>。
+    本页只做这件事：在已验证的拥挤度区间内出票，并持续检验模型是否还有效。
+  </p>
+</section>
+
+{% if not overview.available %}
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <h2>尚未生成方案</h2>
+    <p class="footnote-text">{{ overview.prompt }}</p>
+    <p class="footnote-text">期望文件：<code>{{ overview.plan_path }}</code></p>
+    <p class="footnote-text">历史数据：<code>{{ overview.history_path }}</code></p>
+  </article>
+</section>
+{% else %}
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h2>模型漂移判定</h2>
+        <p class="footnote-text">倍数只有在模型仍能区分拥挤度时才成立，所以这一节放在出票之前。</p>
+      </div>
+      <span class="tag {% if overview.active %}tag-success{% else %}tag-warning{% endif %}">
+        {{ overview.claim.status or "unknown" }}
+      </span>
+    </div>
+    <p style="margin-top:10px;">{{ overview.claim.text }}</p>
+    <dl class="metric-list" style="margin-top:12px;">
+      <div><dt>样本外期数</dt><dd>{{ overview.validation.points }}（{{ overview.validation.first_period }} → {{ overview.validation.last_period }}）</dd></div>
+      <div><dt>全样本秩相关</dt><dd>{{ overview.validation.rho_all }}</dd></div>
+      <div><dt>最近窗口秩相关</dt><dd>{{ overview.validation.rho_recent }}（最近 {{ overview.validation.recent_window }} 期）</dd></div>
+      <div><dt>可用门槛</dt><dd>{{ overview.validation.threshold }}</dd></div>
+      <div><dt>训练期数</dt><dd>{{ overview.model.trained_periods }}</dd></div>
+      <div><dt>拥挤度区间</dt><dd>{{ overview.band[0] }} – {{ overview.band[1] }}（只在此区间出票）</dd></div>
+    </dl>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>本期号码</h2>
+    <p>最近一期已结算 {{ overview.period }}（{{ overview.date }}）· 红球组合按拥挤度从低到高，每种配两个最冷蓝球</p>
+  </div>
+  <div class="card-grid">
+    {% for ticket in overview.tickets %}
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>#{{ ticket.rank }} 红球</h3>
+        <span class="tag tag-neutral">红拥挤 {{ "%.3f"|format(ticket.red_crowd or 0) }}x</span>
+      </div>
+      <div style="margin-top:10px;">{{ red_balls(ticket.reds) }}</div>
+      <table class="data" style="margin-top:10px;">
+        <thead><tr><th>蓝球</th><th>蓝拥挤</th><th>一等奖倍数</th><th>二等奖倍数</th></tr></thead>
+        <tbody>
+          {% for variant in ticket.variants %}
+          <tr>
+            <td><strong>{{ "%02d"|format(variant.blue) }}</strong></td>
+            <td>{{ "%.3f"|format(variant.blue_crowd or 0) }}x</td>
+            <td class="pos">x{{ "%.2f"|format(variant.tier1 or 0) }}</td>
+            <td>x{{ "%.2f"|format(variant.tier2 or 0) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% set hold = overview.hold or {} %}
+{% if hold.available %}
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h2>守号</h2>
+        <p class="footnote-text">
+          自 {{ hold.start_period }}（{{ hold.start_date }}）起一直守这一注。
+          守号锁住的是拥挤度份额，不是中奖概率。
+        </p>
+      </div>
+      {% if hold.advice %}
+      <span class="tag {% if hold.advice.action == 'keep' %}tag-success{% else %}tag-warning{% endif %}">
+        {{ "继续守" if hold.advice.action == "keep" else "建议换号" }}
+      </span>
+      {% endif %}
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+      {{ red_balls(hold.reds) }}
+      <span class="ball ball-sm" data-state="pending"><span class="ball-num">{{ "%02d"|format(hold.blue) }}</span></span>
+    </div>
+
+    <dl class="metric-list" style="margin-top:14px;">
+      <div><dt>已守期数</dt><dd>{{ hold.periods_held }} 期</dd></div>
+      <div><dt>累计投入</dt><dd>{{ "%.0f"|format(hold.stake) }} 元</dd></div>
+      <div><dt>累计返奖</dt><dd>{{ "%.0f"|format(hold.paid) }} 元</dd></div>
+      <div><dt>净值</dt><dd class="{% if (hold.net or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.0f"|format(hold.net or 0) }} 元</dd></div>
+      {% if hold.roi is not none %}
+      <div><dt>累计 ROI</dt><dd class="neg">{{ "%+.2f%%"|format(hold.roi * 100) }}</dd></div>
+      {% endif %}
+      <div><dt>中奖期数</dt><dd>{{ hold.win_periods }} 期 · 最好单期 {{ "%.0f"|format(hold.best_payout or 0) }} 元</dd></div>
+      <div><dt>蓝球命中</dt><dd>{{ hold.blue_hits }} 期（期望 {{ hold.blue_expected }}）</dd></div>
+      <div><dt>红球命中分布</dt><dd>{% for row in hold.hit_distribution %}{{ row.hits }}中 {{ row.periods }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>
+      <div><dt>头奖概率</dt><dd>每期 1/{{ hold.jackpot_odds }} · 连守 20 年（3000 期）为 {{ "%.4f%%"|format((hold.twenty_year_chance or 0) * 100) }}</dd></div>
+    </dl>
+
+    {% if hold.reason %}<p class="footnote-text" style="margin-top:10px;">选号依据：{{ hold.reason }}</p>{% endif %}
+
+    {% if hold.advice %}
+    <p class="footnote-text" style="margin-top:10px;">
+      <i class="ph {% if hold.advice.action == 'keep' %}ph-check-circle{% else %}ph-warning{% endif %}"></i>
+      {{ hold.advice.text }}
+    </p>
+    {% endif %}
+
+    {% if hold.recent_wins %}
+    <table class="data" style="margin-top:12px;">
+      <thead><tr><th>中奖期号</th><th>红球命中</th><th>奖金</th></tr></thead>
+      <tbody>
+        {% for win in hold.recent_wins %}
+        <tr><td>{{ win.period }}</td><td>{{ win.hits }} 个</td><td>{{ "%.0f"|format(win.payout or 0) }} 元</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </article>
+</section>
+{% endif %}
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h2>蓝球流行度</h2>
+        <p class="footnote-text">由「一等奖注数 ÷ 二等奖注数」测得：两档共享同样 6 个红球，比值只反映蓝球的拥挤程度。</p>
+      </div>
+      <span class="tag tag-neutral">1.00x = 平均</span>
+    </div>
+    <div style="margin-top:12px;display:grid;gap:6px;">
+      {% for row in overview.blue_ratio %}
+      <div style="display:grid;grid-template-columns:56px 1fr 76px 76px;gap:10px;align-items:center;">
+        <span><strong>{{ "%02d"|format(row.blue) }}</strong></span>
+        <span style="background:var(--surface-variant,#eee);height:10px;border-radius:5px;overflow:hidden;">
+          <span style="display:block;height:100%;width:{{ row.bar_pct }}%;background:{% if row.ratio < 1 %}#2e7d32{% else %}#c62828{% endif %};"></span>
+        </span>
+        <span class="footnote-text">{{ "%.3f"|format(row.ratio) }}x</span>
+        <span class="footnote-text">奖 x{{ "%.2f"|format(row.payout or 0) }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+{% if overview.series %}
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h2>最近 60 期：预测 vs 实际拥挤度</h2>
+        <p class="footnote-text">预测值是出票前就能算出的 log 拥挤度；实际值是开奖后由二等奖注数反推。两条线同向才说明模型有效。</p>
+      </div>
+      <span class="tag tag-neutral">样本外</span>
+    </div>
+    <table class="data" style="margin-top:12px;">
+      <thead><tr><th>期号</th><th>预测</th><th>实际</th><th>偏差</th></tr></thead>
+      <tbody>
+        {% for point in overview.series[-15:] %}
+        <tr>
+          <td>{{ point.period }}</td>
+          <td>{{ "%.3f"|format(point.predicted) }}</td>
+          <td>{{ "%.3f"|format(point.realised) }}</td>
+          <td class="{% if (point.predicted - point.realised)|abs < 0.7 %}pos{% else %}neg{% endif %}">
+            {{ "%+.3f"|format(point.predicted - point.realised) }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endif %}
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <h2>边界声明</h2>
+    <p class="footnote-text">
+      反流行度提高的是<b>分池奖金中你占的份额</b>，永远不会提高中奖概率。固定奖档（三至六等奖）不受影响。
+      开奖本身是独立的：红球边缘卡方 p=0.059、蓝球 p=0.894、相邻期重叠 z=−0.52。
+      按 3430 期实测，平均玩家返奖率 49.08%，采用本页选号后可实现约 83.41% —— 提升真实且免费，但仍然是每元亏约 0.17 元。
+    </p>
+  </article>
+</section>
+{% endif %}
+{% endblock %}

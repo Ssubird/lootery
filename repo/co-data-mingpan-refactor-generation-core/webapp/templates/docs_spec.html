@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · LotteryGPT{% endblock %}
+{% block content %}
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-promoted"><i class="ph-fill ph-book"></i> 项目文档</span>
+    <span>源文件 <code>{{ source_file }}</code></span>
+    <span>· 12 节 · {{ toc|length }} 个标题</span>
+  </div>
+  <h1>{{ page_title }}</h1>
+  <p class="subhead" style="font-size:14px;">{{ page_subtitle }}</p>
+</section>
+
+<section class="docs-quickjump material-thick depth-1">
+  <div>
+    <span class="callout"><i class="ph ph-compass"></i> 快速跳转</span>
+  </div>
+  <div class="quickjump-grid">
+    {% set quick = [
+      ("产品定位", "ph-target"),
+      ("信息架构", "ph-squares-four"),
+      ("视觉系统", "ph-palette"),
+      ("系统数据流", "ph-flow-arrow"),
+      ("术语词典", "ph-book-open-text"),
+      ("页面设计", "ph-browser"),
+      ("组件库", "ph-blocks"),
+      ("按钮与交互", "ph-cursor-click"),
+      ("状态系统", "ph-shapes"),
+      ("实施", "ph-map-trifold"),
+    ] %}
+    {% for label, icon in quick %}
+      {% set target = none %}
+      {% for h in toc if h.level == 2 and label in h.text %}
+        {% if target is none %}{% set target = h.slug %}{% endif %}
+      {% endfor %}
+      {% if target %}
+      <a href="#{{ target }}" class="quickjump-pill"><i class="ph {{ icon }}"></i><span>{{ label }}</span></a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="docs-layout">
+  <aside class="docs-toc material-regular depth-1">
+    <header>
+      <i class="ph ph-list-bullets"></i>
+      <span>目录</span>
+    </header>
+    <nav id="docs-toc-nav" aria-label="文档目录">
+      {% if toc %}
+      <ul class="docs-toc-list">
+        {% for h in toc if h.level <= 3 %}
+        <li class="docs-toc-l{{ h.level }}"><a href="#{{ h.slug }}">{{ h.text }}</a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="docs-toc-empty">无目录</p>
+      {% endif %}
+    </nav>
+  </aside>
+
+  <article class="docs-body material-regular depth-1" id="docs-body">
+    {{ body | safe }}
+  </article>
+</section>
+
+<section class="docs-foot material-thin">
+  <div>
+    <span class="footnote">
+      <i class="ph ph-floppy-disk"></i>
+      源文件: <code>{{ source_file }}</code>
+    </span>
+    <span class="footnote">
+      <i class="ph ph-info"></i>
+      visionOS 风格 · 后端 markdown 渲染
+    </span>
+  </div>
+  <a href="/docs/experiments" class="btn-plain">
+    <i class="ph ph-flask"></i><span>查看实验总结 →</span>
+  </a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/docs.js"></script>
+{% endblock %}

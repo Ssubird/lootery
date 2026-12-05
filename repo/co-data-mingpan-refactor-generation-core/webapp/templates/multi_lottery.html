@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}其他彩种 · LotteryGPT{% endblock %}
+{% block content %}
+<section class="page-title">
+  <h1>其他彩种</h1>
+  <p class="footnote-text">真实历史回测与逐期预测留痕。所有玩法长期期望为负，页面不展示无法由当前刷新流程重建的旧实验。</p>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>已支持彩种</h2>
+    <p>点进详情页可看该彩种的历史留痕与对账；带「详情」标记的有独立页面。</p>
+  </div>
+  <div class="card-grid">
+    {% for lot in overview.catalogue or [] %}
+    <article class="material-regular depth-1 card">
+      <h3>{{ lot.name }}</h3>
+      {% if lot.has_detail %}
+      <a class="text-link" href="/multi_lottery/{{ lot.key }}">查看详情 →</a>
+      {% else %}
+      <span class="footnote-text">暂无独立详情页</span>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% if not overview.report.exists %}
+<section class="section-band"><article class="material-regular depth-1 card">
+  <h2>尚未生成报告</h2>
+  <p class="footnote-text">回测报告还没跑出来，下面列出本系统已支持的彩种，可直接查看详情页。</p>
+  <code>{{ overview.report.report_path }}</code>
+</article></section>
+{% else %}
+<section class="section-band">
+  <div class="section-heading"><h2>玩法回测</h2><p>{{ (overview.report.generated_at or "")[:16] }}</p></div>
+  <div class="card-grid">
+  {% for lot in overview.report.lotteries %}
+    <article class="material-regular depth-1 card">
+      <h3>{{ lot.lottery_name }}</h3>
+      <p>{% for line in lot.ev_lines %}<code>{{ line }}</code>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <p>配置 {{ lot.config_count }} · 盈利 {{ lot.profitable_count }} · null通过 {{ lot.null_validated_count }}</p>
+      {% if lot.key in ["ssq", "3d"] %}<a class="text-link" href="/multi_lottery/{{ lot.key }}">查看留痕与对账 →</a>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% set frequency_cost = overview.frequency_cost or {} %}
+{% if frequency_cost.exists %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>多彩种参考玩法</h2>
+    <p>基于最近100/300/500期回测。参考的是覆盖结构，不是号码预测；没有购买按钮。</p>
+  </div>
+  <article class="material-regular depth-1 card" style="overflow-x:auto;">
+    <table class="data-table">
+      <thead><tr><th>彩种</th><th>参考购买结构</th><th>成本/期</th><th>100期中奖期率</th><th>300期中奖期率</th><th>500期中奖期率</th><th>300期ROI</th><th>300期最高覆盖</th></tr></thead>
+      <tbody>
+      {% for lot in frequency_cost.lotteries %}
+      {% set m100 = lot.windows.get("100", {}) %}{% set m300 = lot.windows.get("300", {}) %}{% set m500 = lot.windows.get("500", {}) %}
+      <tr>
+        <td><strong>{{ lot.lottery_name }}</strong></td>
+        <td><strong>{{ lot.reference_plan }}</strong><div class="footnote-text">null p={{ "%.3f"|format(lot.null_gate.null_p_value or 1) }} · 校正后{{ "通过" if lot.null_gate.familywise_pass else "不通过" }}</div></td>
+        <td>{{ "%.0f"|format(m300.cost_per_period or 0) }} 元</td>
+        <td>{{ "%.1f%%"|format((m100.payout_rate or 0) * 100) }}</td>
+        <td>{{ "%.1f%%"|format((m300.payout_rate or 0) * 100) }}</td>
+        <td>{{ "%.1f%%"|format((m500.payout_rate or 0) * 100) }}</td>
+        <td class="{% if (m300.roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.1f%%"|format((m300.roi or 0) * 100) }}</td>
+        <td>{{ lot.high_frequency.play }}<div class="footnote-text">{{ "%.0f"|format(lot.high_frequency.cost_per_period or 0) }}元 · {{ "%.1f%%"|format((lot.high_frequency.payout_rate or 0) * 100) }}</div></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  <details class="material-regular depth-1 card" style="margin-top:12px;">
+    <summary><i class="ph ph-chart-line-up"></i><span>查看玩法稳定性与解释</span><span class="tag tag-neutral">只读</span></summary>
+    <div style="display:grid;gap:10px;margin-top:12px;">
+    {% for lot in frequency_cost.lotteries %}
+      <div class="analysis-evidence-row">
+        <div><strong>{{ lot.lottery_name }} · {{ lot.reference_plan }}</strong><div class="footnote-text">成本-频率前沿：{{ lot.frontier|join("、") }}</div></div>
+        <div class="footnote-text">100期 ROI {{ "%+.1f%%"|format((lot.windows.get("100", {}).roi or 0) * 100) }} · 300期 {{ "%+.1f%%"|format((lot.windows.get("300", {}).roi or 0) * 100) }} · 500期 {{ "%+.1f%%"|format((lot.windows.get("500", {}).roi or 0) * 100) }}</div>
+      </div>
+    {% endfor %}
+    </div>
+    <p class="footnote-text" style="margin:12px 0 0 0;">中奖期率随覆盖增加并不等于收益提高。排列五的短窗正收益由单次大奖造成，长窗已转负；所有彩种当前均不构成号码优势或盈利推荐。</p>
+  </details>
+</section>
+{% endif %}
+
+{% if overview.predictions.exists %}
+<section class="section-band">
+  <div class="section-heading"><h2>预测留痕</h2><p>待开奖 {{ overview.predictions.pending }} · 已对账 {{ overview.predictions.settled }}</p></div>
+  <article class="material-regular depth-1 card" style="overflow-x:auto;">
+    <table class="data-table"><thead><tr><th>期号</th><th>彩种</th><th>打法</th><th>号码池</th><th>状态</th><th>奖级</th><th>盈亏</th></tr></thead>
+    <tbody>{% for row in overview.predictions.rows %}<tr>
+      <td>{{ row.target_period }}</td><td>{{ row.lottery_name }}</td><td>{{ row.play }}</td>
+      <td><code>{{ row.main_pool|join("-") }}</code></td>
+      <td>{{ "已开奖" if row.actual_main is not none else "待开奖" }}</td>
+      <td>{{ row.best_tier or "-" }}</td><td>{{ row.net_profit if row.net_profit is not none else "-" }}</td>
+    </tr>{% endfor %}</tbody></table>
+  </article>
+</section>
+{% endif %}
+{% endblock %}

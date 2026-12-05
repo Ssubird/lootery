@@ -1,0 +1,542 @@
+{
+ "选号流行度 / 浮动奖分摊": {
+  "query": "lottery number popularity conscious selection pari-mutuel prize sharing",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "Number preferences in lotteries",
+    "year": 2016,
+    "venue": "Judgment and Decision Making",
+    "authors": "Tong V. Wang, R.J.D. Potter van Loon, Martijn J. van den Assem",
+    "doi": "https://doi.org/10.1017/s1930297500003089",
+    "cited": 51
+   },
+   {
+    "title": "Lottery Participants and Revenues: An International Survey of Economic Research on Lotteries",
+    "year": 2011,
+    "venue": "RePEc: Research Papers in Economics",
+    "authors": "Brad R. Humphreys, Leví Pérez",
+    "doi": null,
+    "cited": 1
+   },
+   {
+    "title": "Patterns in manually selected numbers in the Israeli lottery",
+    "year": 2021,
+    "venue": "Judgment and Decision Making",
+    "authors": "Brian A. Polin, Eyal Ben Isaac, Itzhak Aharon",
+    "doi": "https://doi.org/10.1017/s193029750000807x",
+    "cited": 15
+   },
+   {
+    "title": "THE ‘WHO AND WHY’ OF LOTTERY: EMPIRICAL HIGHLIGHTS FROM THE SEMINAL ECONOMIC LITERATURE",
+    "year": 2012,
+    "venue": "Journal of Economic Surveys",
+    "authors": "Leví Pérez, Brad R. Humphreys",
+    "doi": "https://doi.org/10.1111/j.1467-6419.2012.00732.x",
+    "cited": 53
+   },
+   {
+    "title": "The demand for gambling: Empirical evidence from state-operated lotteries and football pools in Spain",
+    "year": 2010,
+    "venue": "Repositorio de la Universidad de Oviedo (RUO)",
+    "authors": "Leví Pérez",
+    "doi": null,
+    "cited": 3
+   },
+   {
+    "title": "The Effect of New Jersey Lottery Promotions on Consumer Demand and State Profits",
+    "year": 2013,
+    "venue": "Eastern Economic Journal",
+    "authors": "Kathryn L. Combs, Jocelyn Elise Crowley, John A. Spry",
+    "doi": "https://doi.org/10.1057/eej.2013.39",
+    "cited": 2
+   }
+  ]
+ },
+ "彩民的赌徒谬误与热手": {
+  "query": "predicting lotto numbers natural experiment gambler's fallacy hot hand fallacy",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "PREDICTING LOTTO NUMBERS: A NATURAL EXPERIMENT ON THE GAMBLER'S FALLACY AND THE HOT-HAND FALLACY",
+    "year": 2011,
+    "venue": "Journal of the European Economic Association",
+    "authors": "Sigrid Suetens, Claus B. Galbo-Jørgensen, Jean‐Robert Tyran",
+    "doi": "https://doi.org/10.1111/jeea.12147",
+    "cited": 91
+   },
+   {
+    "title": "Hot hand and gambler's fallacy in teams: Evidence from investment experiments",
+    "year": 2015,
+    "venue": "Journal of Economic Behavior & Organization",
+    "authors": "Thomas Stöckl, Jürgen Huber, Michael Kirchler",
+    "doi": "https://doi.org/10.1016/j.jebo.2015.07.004",
+    "cited": 53
+   },
+   {
+    "title": "Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers",
+    "year": 2018,
+    "venue": "Econometrica",
+    "authors": "Joshua Benjamin Miller, Adam Sanjurjo",
+    "doi": "https://doi.org/10.3982/ecta14943",
+    "cited": 266
+   },
+   {
+    "title": "A study on cognitive biases in gambling : hot hand and gamblers' fallacy",
+    "year": 2017,
+    "venue": "UCL Discovery (University College London)",
+    "authors": "Jing Xian Xu",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "A longitudinal analysis of the hot hand and gambler’s fallacy biases",
+    "year": 2023,
+    "venue": "Judgment and Decision Making",
+    "authors": "Brian A. Polin, Eyal Ben Isaac",
+    "doi": "https://doi.org/10.1017/jdm.2023.23",
+    "cited": 4
+   },
+   {
+    "title": "A Cold Shower for the Hot Hand Fallacy",
+    "year": 2014,
+    "venue": "RePEc: Research Papers in Economics",
+    "authors": "Joshua Benjamin Miller, Adam Sanjurjo",
+    "doi": null,
+    "cited": 40
+   }
+  ]
+ },
+ "彩民选号偏好模型": {
+  "query": "combination preference model conscious selection lottery players",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Investigating the Behavioural Characteristics of Lottery Players by Using a Combination Preference Model for Conscious Selection",
+    "year": 2011,
+    "venue": "Journal of the Royal Statistical Society Series A (Statistics in Society)",
+    "authors": "Rose Baker, Ian G. McHale",
+    "doi": "https://doi.org/10.1111/j.1467-985x.2011.00693.x",
+    "cited": 15
+   },
+   {
+    "title": "Number preferences in lotteries",
+    "year": 2016,
+    "venue": "Judgment and Decision Making",
+    "authors": "Tong V. Wang, R.J.D. Potter van Loon, Martijn J. van den Assem",
+    "doi": "https://doi.org/10.1017/s1930297500003089",
+    "cited": 51
+   },
+   {
+    "title": "On the preference for prime numbers: The case of lotto players",
+    "year": 2023,
+    "venue": "HAL",
+    "authors": "Patrick Roger, Tristan Roger",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "Patterns in manually selected numbers in the Israeli lottery",
+    "year": 2021,
+    "venue": "Judgment and Decision Making",
+    "authors": "Brian A. Polin, Eyal Ben Isaac, Itzhak Aharon",
+    "doi": "https://doi.org/10.1017/s193029750000807x",
+    "cited": 15
+   },
+   {
+    "title": "Lottery Participants and Revenues: An International Survey of Economic Research on Lotteries",
+    "year": 2011,
+    "venue": "RePEc: Research Papers in Economics",
+    "authors": "Brad R. Humphreys, Leví Pérez",
+    "doi": null,
+    "cited": 1
+   },
+   {
+    "title": "The Dummies’ Guide to Lottery Design",
+    "year": 2000,
+    "venue": "RePEc: Research Papers in Economics",
+    "authors": "Ian Walker, Young, Juliet",
+    "doi": "https://doi.org/10.22004/ag.econ.269343",
+    "cited": 1
+   }
+  ]
+ },
+ "必输游戏下达到目标的最优下注": {
+  "query": "how to gamble if you must bold play subfair red-and-black optimal strategy",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "Subfair Red-and-Black with a Limit",
+    "year": 1972,
+    "venue": "Proceedings of the American Mathematical Society",
+    "authors": "David C. Heath, William E. Pruitt, William D. Sudderth",
+    "doi": "https://doi.org/10.1090/s0002-9939-1972-0309574-5",
+    "cited": 17
+   },
+   {
+    "title": "Subfair ?Red-and-Black? in the presence of inflation",
+    "year": 1978,
+    "venue": "Probability Theory and Related Fields",
+    "authors": "Robert S. Chen",
+    "doi": "https://doi.org/10.1007/bf00533465",
+    "cited": 11
+   },
+   {
+    "title": "On Nonoptimality of Bold Play for Subfair Red-And-Black with a Rational-Valued House Limit",
+    "year": 2008,
+    "venue": "Journal of Applied Probability",
+    "authors": "May-Ru Chen, Pei-Shou Chung, Shoou-Ren Hsiau",
+    "doi": "https://doi.org/10.1017/s0021900200004952",
+    "cited": 1
+   },
+   {
+    "title": "On discounted subfair primitive casino",
+    "year": 1979,
+    "venue": "Probability Theory and Related Fields",
+    "authors": "Robert S. Chen, Alan Zame",
+    "doi": "https://doi.org/10.1007/bf00535498",
+    "cited": 6
+   },
+   {
+    "title": "Subfair primitive casino with a discount factor",
+    "year": 1977,
+    "venue": "Probability Theory and Related Fields",
+    "authors": "Robert S. Chen",
+    "doi": "https://doi.org/10.1007/bf00535184",
+    "cited": 10
+   },
+   {
+    "title": "On Optimality of Bold Play for Discounted Dubins-Savage Gambling Problems with Limited Playing Times",
+    "year": 2007,
+    "venue": "Journal of Applied Probability",
+    "authors": "Yi‐Ching Yao",
+    "doi": "https://doi.org/10.1017/s0021900200002813",
+    "cited": 6
+   }
+  ]
+ },
+ "限期内达到目标的最优下注": {
+  "query": "reaching goals by a deadline optimal betting strategy maximize probability",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "Extending Kelly Staking Strategies to Peer-to-Peer Betting Exchanges",
+    "year": 2013,
+    "venue": "",
+    "authors": "Edmund Noon",
+    "doi": "https://doi.org/10.25560/23919",
+    "cited": 4
+   },
+   {
+    "title": "Kelly criterion and fractional Kelly strategy for non-mutually exclusive bets",
+    "year": 2023,
+    "venue": "Journal of Quantitative Analysis in Sports",
+    "authors": "Benjamin P. Jacot, Paul V. Mochkovitch",
+    "doi": "https://doi.org/10.1515/jqas-2020-0122",
+    "cited": 8
+   },
+   {
+    "title": "A Comparison Between Goal Reaching and Yaari's Models",
+    "year": 2009,
+    "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+    "authors": "Chetak Gandhi",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "Multimedia delivery over deadline-based networks",
+    "year": 2007,
+    "venue": "Mspace (University of Manitoba)",
+    "authors": "Jie Wu",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "The Kelly growth optimal strategy with a stop-loss rule",
+    "year": 2013,
+    "venue": "RePEc: Research Papers in Economics",
+    "authors": "Nielsen, Mads",
+    "doi": "https://doi.org/10.48550/arxiv.1311.2550",
+    "cited": 0
+   },
+   {
+    "title": "Spectrum Bids, Bets, and Budgets: Seeking an Optimal Allocation and Assignment for Domestic Commercial Electromagnetic Spectrum Products, Services, and Technology",
+    "year": 1996,
+    "venue": "Federal communications law journal",
+    "authors": "William Kummel",
+    "doi": null,
+    "cited": 2
+   }
+  ]
+ },
+ "何时彩票期望为正（滚存/派奖）": {
+  "query": "finding good bets in the lottery and why you shouldn't take them",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "Finding Good Bets in the Lottery, and Why You Shouldn't Take Them",
+    "year": 2010,
+    "venue": "American Mathematical Monthly",
+    "authors": "Aaron Abrams, Skip Garibaldi",
+    "doi": "https://doi.org/10.4169/000298910x474952",
+    "cited": 14
+   },
+   {
+    "title": "Knowledge, Bets, and Interests",
+    "year": 2012,
+    "venue": "Oxford University Press eBooks",
+    "authors": "Brian Weatherson",
+    "doi": "https://doi.org/10.1093/acprof:oso/9780199693702.003.0004",
+    "cited": 187
+   },
+   {
+    "title": "Lottery Spending: A Non-Parametric Analysis",
+    "year": 2015,
+    "venue": "PLoS ONE",
+    "authors": "Skip Garibaldi, Kayla Frisoli, Ke Li",
+    "doi": "https://doi.org/10.1371/journal.pone.0115730",
+    "cited": 3
+   },
+   {
+    "title": "Beyond the Jackpot: Modeling Expected Returns and the Birthday Effect in Lotteries",
+    "year": 2026,
+    "venue": "Theoretical and Natural Science",
+    "authors": "Yihui Shao",
+    "doi": "https://doi.org/10.54254/2753-8818/2026.dl34356",
+    "cited": 0
+   },
+   {
+    "title": "The Fixer: Visa Lottery Chronicles",
+    "year": 2019,
+    "venue": "Project Muse (Johns Hopkins University)",
+    "authors": "Charles Piot",
+    "doi": "https://doi.org/10.1215/9781478003427",
+    "cited": 24
+   },
+   {
+    "title": "The Fixer: Visa Lottery Chronicles",
+    "year": 2019,
+    "venue": "Duke University Press eBooks",
+    "authors": "Charles Piot",
+    "doi": "https://doi.org/10.1215/9781478003427",
+    "cited": 21
+   }
+  ]
+ },
+ "彩票开奖随机性检验": {
+  "query": "statistical tests lottery draws randomness uniformity lotto numbers",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "χ2and the lottery",
+    "year": 2002,
+    "venue": "Journal of the Royal Statistical Society Series D (The Statistician)",
+    "authors": "Christian Genest, Richard Lockhart, Michael A. Stephens",
+    "doi": "https://doi.org/10.1111/1467-9884.00315",
+    "cited": 11
+   },
+   {
+    "title": "From Election Forensics to Lottery Auditing: An Analysis of Korean Lotto 6/45",
+    "year": 2026,
+    "venue": "SSRN Electronic Journal",
+    "authors": "Minseong Kim",
+    "doi": "https://doi.org/10.2139/ssrn.6776098",
+    "cited": 0
+   },
+   {
+    "title": "Statistical auditing and randomness test of lotto -type games",
+    "year": 2008,
+    "venue": "Physica A Statistical Mechanics and its Applications",
+    "authors": "Héctor Francisco Coronel-Brizio, R. Hernández-Montoya, Fabio Rapallo",
+    "doi": "https://doi.org/10.1016/j.physa.2008.07.017",
+    "cited": 7
+   },
+   {
+    "title": "What is the secret behind lotto numbers? - Reflections on the fairness of the lotto and winning numbers",
+    "year": 2025,
+    "venue": "Korean Journal of Applied Statistics",
+    "authors": "Woojin Jeong, Woncheol Jang",
+    "doi": "https://doi.org/10.5351/kjas.2025.38.1.089",
+    "cited": 0
+   },
+   {
+    "title": "Predicting Lotto Numbers",
+    "year": 2011,
+    "venue": "SSRN Electronic Journal",
+    "authors": "Claus Bjørn Jørgensen, Sigrid Suetens, Jean‐Robert Tyran",
+    "doi": "https://doi.org/10.2139/ssrn.1794126",
+    "cited": 7
+   },
+   {
+    "title": "INVESTIGATING RANDOMNESS AND FAIRNESS IN THE ROMANIAN 6/49 LOTTERY",
+    "year": 2025,
+    "venue": "Revista Economica",
+    "authors": "Kevin UNGAR",
+    "doi": "https://doi.org/10.56043/reveco-2025-0002",
+    "cited": 0
+   }
+  ]
+ },
+ "机器学习预测彩票号码": {
+  "query": "lottery number prediction deep learning LSTM neural network evaluation",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "Deep learning with long short-term memory networks for financial market predictions",
+    "year": 2017,
+    "venue": "European Journal of Operational Research",
+    "authors": "Thomas Günter Fischer, Christopher Krauß",
+    "doi": "https://doi.org/10.1016/j.ejor.2017.11.054",
+    "cited": 4002
+   },
+   {
+    "title": "Multi-Task Learning with Deep Neural Networks: A Survey",
+    "year": 2020,
+    "venue": "arXiv",
+    "authors": "Michael Crawshaw",
+    "doi": "https://doi.org/10.48550/arxiv.2009.09796",
+    "cited": 1198
+   },
+   {
+    "title": "Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks",
+    "year": 2021,
+    "venue": "Journal of Machine Learning Research",
+    "authors": "Torsten Hoefler, Dan Alistarh, Tal Ben‐Nun",
+    "doi": "https://doi.org/10.3929/ethz-b-000519202",
+    "cited": 1303
+   },
+   {
+    "title": "Methods for Pruning Deep Neural Networks",
+    "year": 2022,
+    "venue": "IEEE Access",
+    "authors": "Sunil Vadera, Salem Ameen",
+    "doi": "https://doi.org/10.1109/access.2022.3182659",
+    "cited": 309
+   },
+   {
+    "title": "Structured Pruning for Deep Convolutional Neural Networks: A Survey",
+    "year": 2023,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": "Yang He, Lingao Xiao",
+    "doi": "https://doi.org/10.1109/tpami.2023.3334614",
+    "cited": 646
+   },
+   {
+    "title": "The Natural Lottery Ticket Winner: Reinforcement Learning with Ordinary Neural Circuits",
+    "year": 2020,
+    "venue": "",
+    "authors": "Ramin Hasani, Mathias Lechner, Alexander Amini",
+    "doi": "https://doi.org/10.34726/241",
+    "cited": 34
+   }
+  ]
+ },
+ "Keno 数学": {
+  "query": "keno probabilities expected value house edge analysis",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Delay Discounting, Probability Discounting, Reward Contrast and Gambling: A Cross-Cultural Study",
+    "year": 2012,
+    "venue": "UC Research Repository  (University of Canterbury)",
+    "authors": "Zhijie Dai",
+    "doi": "https://doi.org/10.26021/7269",
+    "cited": 4
+   },
+   {
+    "title": "Taking the Spread... Values Guiding Sportsbook Mobile Application Choice: A Means-End Analysis Among Ontario Young Adults",
+    "year": 2026,
+    "venue": "Brock University Digital Repository (Brock University)",
+    "authors": "Gianni Fedele Ginocchi",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "Is Texas Hold 'Em A Game Of Chance? A Legal and Economic Analysis",
+    "year": 2013,
+    "venue": "bepress Legal Repository",
+    "authors": "Thomas J. Miles, Steven D. Levitt, Andrew M. Rosenfield",
+    "doi": null,
+    "cited": 7
+   },
+   {
+    "title": "A morphometric analysis of geographic variation within Sorex monticolus (Insectivora:Soricidae)",
+    "year": 1996,
+    "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
+    "authors": "Lois F. Alexander",
+    "doi": "https://doi.org/10.5962/bhl.title.5470",
+    "cited": 18
+   },
+   {
+    "title": "Investment Betting Algorithm",
+    "year": 2008,
+    "venue": "California State University ScholarWorks (system-wide DSpace)",
+    "authors": "Jarrod Long",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "Teaching a University Course on the Mathematics of Gambling",
+    "year": 2020,
+    "venue": "UNLV Gaming Research & Review Journal",
+    "authors": "S. N. Ethier, Fred M. Hoppe",
+    "doi": "https://doi.org/10.9741/2327-8455.1420",
+    "cited": 2
+   }
+  ]
+ },
+ "多重检验 / 数据窥探": {
+  "query": "reality check for data snooping",
+  "source": "openalex",
+  "results": [
+   {
+    "title": "A Reality Check for Data Snooping",
+    "year": 2000,
+    "venue": "Econometrica",
+    "authors": "Halbert White",
+    "doi": "https://doi.org/10.1111/1468-0262.00152",
+    "cited": 2232
+   },
+   {
+    "title": "Technical Trading-Rule Profitability, Data Snooping, and Reality Check: Evidence from the Foreign Exchange Market",
+    "year": 2006,
+    "venue": "Journal of money credit and banking",
+    "authors": "Min Qi, Yangru Wu",
+    "doi": "https://doi.org/10.1353/mcb.2007.0006",
+    "cited": 158
+   },
+   {
+    "title": "Data Snooping: Eine Anwendung des Reality Checks von White",
+    "year": 2010,
+    "venue": "WiSt - Wirtschaftswissenschaftliches Studium",
+    "authors": "Andreas Neuhierl",
+    "doi": "https://doi.org/10.15358/0340-1650-2010-2-96",
+    "cited": 0
+   },
+   {
+    "title": "Data Snooping,Reality Check and the Stationary Bootstrap:the Forecast of Hushen 300 Index Using Technical Trading Rules",
+    "year": 2010,
+    "venue": "Tongji yu xinxi luntan",
+    "authors": "李传乐",
+    "doi": null,
+    "cited": 1
+   },
+   {
+    "title": "Data‐Snooping, Technical Trading Rule Performance, and the Bootstrap",
+    "year": 1999,
+    "venue": "The Journal of Finance",
+    "authors": "Ryan Sullivan, Allan Timmermann, Halbert White",
+    "doi": "https://doi.org/10.1111/0022-1082.00163",
+    "cited": 1240
+   },
+   {
+    "title": "Reexamining the Profitability of Technical Analysis with Data Snooping Checks",
+    "year": 2005,
+    "venue": "Journal of Financial Econometrics",
+    "authors": "Po‐Hsuan Hsu",
+    "doi": "https://doi.org/10.1093/jjfinec/nbi026",
+    "cited": 227
+   }
+  ]
+ }
+}

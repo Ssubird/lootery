@@ -1,0 +1,27 @@
+{# Worker 状态条 (改造计划 A2) — 在线/离线 + 当前任务 + 第 N/total 步进度条。
+   服务端首屏渲染真实状态；app.js 每 4s 轮询 /api/worker_status 原地刷新数值。
+   诚实红线 G8：无进度文件时只显示 elapsed，绝不伪造百分比。
+
+   bug④: 进度条只在「能触发该任务的页面」显示 —— page_kinds 声明本页的触发按钮
+   覆盖哪些 kind；运行中的任务若不属本页(如在 dashboard 触发、切到 /model)，则只显示
+   一行"其他页面任务运行中"提示、不显示进度条，避免进度条在非触发页乱跑。 #}
+{% set ws = worker_status or {} %}
+{% set page_kinds = page_kinds or [] %}
+{% set running_kind = (ws.get('running') or {}).get('kind') %}
+{% set owns_running = (running_kind in page_kinds) if running_kind else true %}
+<div id="worker-status-strip" class="worker-strip {{ ws.get('state', 'offline') }}"
+     data-ws data-ws-url="/api/worker_status" data-ws-kinds="{{ page_kinds | join(',') }}"
+     role="status" aria-live="polite"
+     title="后台 worker 实时状态：在线/运行中/未启动 + 当前任务进度">
+  <span class="ws-dot" data-ws-dot aria-hidden="true"></span>
+  <div class="ws-text">
+    <span class="ws-label" data-ws-label>{{ ws.get('label', 'worker 状态未知') }}</span>
+    <span class="ws-detail" data-ws-detail>{{ ws.get('detail', '') }}</span>
+  </div>
+  <div class="ws-progress{{ '' if (ws.get('show_bar') and owns_running) else ' is-hidden' }}" data-ws-progress>
+    <div class="ws-progress-track">
+      <div class="ws-progress-fill" data-ws-bar style="width: {{ ws.get('pct') or 0 }}%"></div>
+    </div>
+    <span class="ws-pct" data-ws-pct>{{ (ws.get('pct') ~ '%') if (ws.get('pct') is not none and owns_running) else '' }}</span>
+  </div>
+</div>

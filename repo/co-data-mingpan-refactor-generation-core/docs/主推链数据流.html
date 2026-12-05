@@ -1,0 +1,484 @@
+<title>主推链数据流</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+
+<style>
+  :root {
+    --ground: #FAFAFB;
+    --surface: #FFFFFF;
+    --surface-sunk: #F1F2F5;
+    --line: #DFE1E7;
+    --line-soft: #EAECF0;
+    --ink: #171A21;
+    --ink-soft: #545B6A;
+    --ink-faint: #858C9B;
+    --spine: #3B5BA5;
+    --wired: #16736A;
+    --wired-bg: #E4F2F0;
+    --faked: #A65C22;
+    --faked-bg: #F8EDE2;
+    --radius: 7px;
+    --measure: 66ch;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0E1116;
+      --surface: #161A21;
+      --surface-sunk: #1C212A;
+      --line: #2B313C;
+      --line-soft: #232932;
+      --ink: #E6E8ED;
+      --ink-soft: #A6ADBB;
+      --ink-faint: #757D8C;
+      --spine: #8AA4E0;
+      --wired: #55C3B2;
+      --wired-bg: #12302E;
+      --faked: #DFA063;
+      --faked-bg: #332415;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0E1116;
+    --surface: #161A21;
+    --surface-sunk: #1C212A;
+    --line: #2B313C;
+    --line-soft: #232932;
+    --ink: #E6E8ED;
+    --ink-soft: #A6ADBB;
+    --ink-faint: #757D8C;
+    --spine: #8AA4E0;
+    --wired: #55C3B2;
+    --wired-bg: #12302E;
+    --faked: #DFA063;
+    --faked-bg: #332415;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  header { display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+  .standfirst {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  section { display: flex; flex-direction: column; gap: 18px; }
+
+  h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { margin: 0; max-width: var(--measure); }
+  p + p { margin-top: 12px; }
+
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.87em;
+    background: var(--surface-sunk);
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 1px 5px;
+    word-break: break-word;
+  }
+
+  .answers { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .answer {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .answer .q {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .answer .a { font-size: 17px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+  .answer p { font-size: 14.5px; color: var(--ink-soft); }
+
+  figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-x: auto;
+  }
+  figure svg { max-width: 100%; height: auto; display: block; min-width: 620px; }
+  figcaption { font-size: 14px; color: var(--ink-soft); max-width: var(--measure); }
+
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th {
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    background: var(--surface-sunk);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .flag {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .flag-ok { color: var(--wired); background: var(--wired-bg); border-color: color-mix(in srgb, var(--wired) 26%, transparent); }
+  .flag-bad { color: var(--faked); background: var(--faked-bg); border-color: color-mix(in srgb, var(--faked) 26%, transparent); }
+
+  .note {
+    background: var(--surface-sunk);
+    border-left: 2px solid var(--spine);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .note strong { font-weight: 600; }
+  .note p { font-size: 15px; }
+
+  ol.decide { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; counter-reset: d; }
+  ol.decide li {
+    counter-increment: d;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 22px 18px 56px;
+    position: relative;
+  }
+  ol.decide li::before {
+    content: counter(d);
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--spine);
+    font-weight: 500;
+  }
+  ol.decide h3 { font-size: 16px; margin-bottom: 6px; }
+  ol.decide p { font-size: 14.5px; color: var(--ink-soft); }
+
+  a { color: var(--spine); }
+  :focus-visible { outline: 2px solid var(--spine); outline-offset: 2px; border-radius: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="page">
+
+  <header>
+    <div class="eyebrow">co-llm · 快乐8 · 2026-08-19</div>
+    <h1>主推链数据流</h1>
+    <p class="standfirst">从 2040 期开奖记录到今天那 5 个号码，中间有哪些产物、谁读谁、以及每一步到底重不重训。</p>
+  </header>
+
+  <section>
+    <h2>先回答你的两个问题</h2>
+    <div class="answers">
+      <div class="answer">
+        <div class="q">问题 1 · 一键更新但模型不更新</div>
+        <div class="a">现状和你想的正好相反</div>
+        <p>决定主推 5 票的 GBM，<strong>每次点一键更新都从零重训</strong>。全仓库没有任何持久化模型文件——它在两次运行之间根本不存在。你想要的「攒够七八期再重训」目前做不到，因为没有「模型」这个可保存的对象。</p>
+      </div>
+      <div class="answer">
+        <div class="q">问题 2 · 休眠产物的意义</div>
+        <div class="a">训练用一套输入，预测用另一套</div>
+        <p>producer 每天都在生成开放期的真实输入，但预测路径不读它们，转而用日报三线现造替代品。模型于是在它训练时从未见过的数值区域给候选票打分。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>整条链</h2>
+    <figure>
+      <svg viewBox="0 0 700 660" role="img" aria-label="主推链五个阶段的纵向流程图：开奖历史、日报三线、结算与校准、派生刷新的三个 producer、GBM 打分，最后产出主推 5 票；右侧是从未运行过的手动核心重训分支。">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" opacity="0.5">
+          <line x1="250" y1="74" x2="250" y2="98"/>
+          <line x1="250" y1="158" x2="250" y2="182"/>
+          <line x1="250" y1="242" x2="250" y2="266"/>
+          <line x1="250" y1="374" x2="250" y2="398"/>
+          <line x1="250" y1="506" x2="250" y2="530"/>
+        </g>
+        <line x1="520" y1="304" x2="424" y2="304" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.35" marker-end="url(#ar)"/>
+
+        <g stroke="currentColor" stroke-width="1" fill="none" opacity="0.28">
+          <rect x="76" y="20" width="348" height="54" rx="6"/>
+          <rect x="76" y="104" width="348" height="54" rx="6"/>
+          <rect x="76" y="188" width="348" height="54" rx="6"/>
+          <rect x="76" y="272" width="348" height="102" rx="6"/>
+          <rect x="76" y="404" width="348" height="102" rx="6"/>
+          <rect x="76" y="536" width="348" height="54" rx="6"/>
+          <rect x="520" y="272" width="164" height="64" rx="6" stroke-dasharray="4 4"/>
+        </g>
+
+        <g font-family="IBM Plex Sans, Noto Sans SC, sans-serif" font-size="13" fill="currentColor">
+          <text x="94" y="41" font-weight="600">开奖历史</text>
+          <text x="94" y="60" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">keno8_history.json · 2040 期</text>
+
+          <text x="94" y="125" font-weight="600">日报三线</text>
+          <text x="94" y="144" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">mingpan / data / fusion / residual</text>
+
+          <text x="94" y="209" font-weight="600">结算冻结曲面</text>
+          <text x="94" y="228" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">isotonic 校准器重拟合 · drift/cadence</text>
+
+          <text x="94" y="293" font-weight="600">派生刷新 · 三个 producer</text>
+          <text x="94" y="313" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">base_events → residual_memory → policy_rows</text>
+          <text x="94" y="332" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">各自同时写「240 期历史」和「开放期前向值」</text>
+          <text x="94" y="357" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">126–220 秒</text>
+
+          <text x="94" y="425" font-weight="600">GBM 打分</text>
+          <text x="94" y="445" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">74,514 训练对 → 91 个候选票</text>
+          <text x="94" y="464" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">classifier.fit() 每次调用，结果不落盘</text>
+
+          <text x="94" y="557" font-weight="600">主推 5 票</text>
+          <text x="94" y="576" font-size="11.5" opacity="0.62" font-family="IBM Plex Mono, monospace">daily_forecast.json</text>
+
+          <text x="538" y="296" font-weight="600" opacity="0.65">T4 核心重训</text>
+          <text x="538" y="316" font-size="11.5" opacity="0.5" font-family="IBM Plex Mono, monospace">models/ 目前不存在</text>
+        </g>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="end">
+          <text x="406" y="41" opacity="0.55">自动</text>
+          <text x="406" y="125" opacity="0.55">自动</text>
+          <text x="406" y="209" opacity="0.55">每期</text>
+          <text x="406" y="293" opacity="0.55">每次</text>
+          <text x="406" y="425" fill="#A65C22" opacity="0.95">每次从零重训</text>
+          <text x="666" y="296" opacity="0.5">手动 · 从未运行</text>
+        </g>
+      </svg>
+      <figcaption>五个阶段全部由「一键全更新」串行触发。右侧虚线的 T4 核心重训是唯一真正手动的那个——但它至今从未运行过，所以它不是你以为的那个「模型」。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>什么时候重训什么</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>组件</th><th>现在的节奏</th><th>是否符合你的要求</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LotteryGPT 核心 checkpoint</strong><br><code>run_core_retrain.py</code></td>
+            <td>手动触发，产物进 <code>models/challenger/</code>，promote 也手动</td>
+            <td><span class="flag flag-ok">符合</span> 这本来就归你管</td>
+          </tr>
+          <tr>
+            <td><strong>ScoreSurface isotonic 校准器</strong></td>
+            <td>每期结算时重拟合</td>
+            <td><span class="flag flag-ok">合理</span> 只吃已结算数据</td>
+          </tr>
+          <tr>
+            <td><strong>residual 超参配置</strong></td>
+            <td>每次派生刷新重跑；历史部分按 32 期嵌套 walk-forward 重选</td>
+            <td><span class="flag flag-ok">合理</span> 选择过程不看未来</td>
+          </tr>
+          <tr>
+            <td><strong>GBM verifier</strong><br><span style="color:var(--ink-faint);font-size:13px;">决定主推 5 票的就是它</span></td>
+            <td>每次预测都从零重训，<strong>零持久化文件</strong></td>
+            <td><span class="flag flag-bad">冲突</span> 与你的要求相反</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p><strong>要做到「攒够七八期再重训」，需要给 GBM 补上它现在没有的东西：</strong>把训练好的模型连同训练截止期、特征索引、规则指纹一起存盘；一键更新只加载现成模型给今天的候选打分；重训变成一个你显式触发的独立动作。</p>
+      <p>这件事还有个额外好处。前几轮我接上的证据门控要求积累 120 期<strong>可比</strong>的前向记录才能晋升；而现在每期的模型都不一样，前向记录永远攒不起来。<strong>冻结模型正是让证据能够积累的前提</strong>——你想要的操作自由度，和评估框架的要求，指向同一个改动。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>休眠产物：三个前向输入</h2>
+    <figure>
+      <svg viewBox="0 0 860 380" role="img" aria-label="三条泳道图，展示 domain/forward.py 的三个开放期输入。events 与 policy_rows 两个槽由日报三线现造，producer 生成的真实前向字段无人读取；residual_memory 槽已接通 producer 的 current_rankings。三个槽共同喂给候选池、41 个特征和 GBM 打分。">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity="0.5">
+          <text x="20" y="14">producer 已生成的真实前向值 / 现造的替代品</text>
+          <text x="410" y="14">domain/forward.py 的开放期槽</text>
+          <text x="700" y="14">下游</text>
+        </g>
+
+        <g stroke="currentColor" stroke-width="1" fill="none" opacity="0.26">
+          <rect x="20" y="30" width="270" height="32" rx="5" stroke-dasharray="4 4"/>
+          <rect x="20" y="70" width="270" height="32" rx="5"/>
+          <rect x="20" y="160" width="270" height="32" rx="5"/>
+          <rect x="20" y="256" width="270" height="32" rx="5" stroke-dasharray="4 4"/>
+          <rect x="20" y="296" width="270" height="32" rx="5"/>
+          <rect x="410" y="36" width="220" height="60" rx="6"/>
+          <rect x="410" y="146" width="220" height="60" rx="6"/>
+          <rect x="410" y="262" width="220" height="60" rx="6"/>
+          <rect x="700" y="120" width="140" height="120" rx="6"/>
+        </g>
+
+        <g font-family="IBM Plex Sans, Noto Sans SC, sans-serif" fill="currentColor">
+          <text x="32" y="50" font-size="10.5" font-family="IBM Plex Mono, monospace" opacity="0.5">ranking_candidate_cache · current_by_name</text>
+          <text x="32" y="90" font-size="11.5" font-family="IBM Plex Mono, monospace" fill="#A65C22">日报 fusion 线现造 80 位排名</text>
+
+          <text x="32" y="180" font-size="10.5" font-family="IBM Plex Mono, monospace" fill="#16736A">residual_memory · current_rankings</text>
+
+          <text x="32" y="276" font-size="10.5" font-family="IBM Plex Mono, monospace" opacity="0.5">policy_rows_report · current_tickets</text>
+          <text x="32" y="316" font-size="11.5" font-family="IBM Plex Mono, monospace" fill="#A65C22">日报三线现造 10 张票</text>
+
+          <text x="424" y="60" font-size="13" font-weight="600">events[target]</text>
+          <text x="424" y="80" font-size="11" opacity="0.6" font-family="IBM Plex Mono, monospace">9 个特征 + 候选池种子</text>
+
+          <text x="424" y="170" font-size="13" font-weight="600">residual_memory[target]</text>
+          <text x="424" y="190" font-size="11" opacity="0.6" font-family="IBM Plex Mono, monospace">3 个特征 + 两个候选层</text>
+
+          <text x="424" y="286" font-size="13" font-weight="600">policy_rows[target]</text>
+          <text x="424" y="306" font-size="11" opacity="0.6" font-family="IBM Plex Mono, monospace">3 个特征 + 基线候选层</text>
+
+          <text x="714" y="152" font-size="13" font-weight="600">候选池 91 票</text>
+          <text x="714" y="176" font-size="13" font-weight="600">41 个特征</text>
+          <text x="714" y="204" font-size="11.5" opacity="0.6" font-family="IBM Plex Mono, monospace">→ GBM 打分</text>
+          <text x="714" y="224" font-size="11.5" opacity="0.6" font-family="IBM Plex Mono, monospace">→ 主推 5 票</text>
+        </g>
+
+        <g fill="none" stroke-width="1.6">
+          <path d="M 290 46 L 340 46" stroke="currentColor" stroke-dasharray="4 4" opacity="0.32"/>
+          <path d="M 344 40 L 356 52 M 356 40 L 344 52" stroke="currentColor" opacity="0.32"/>
+          <path d="M 290 86 L 380 86 L 380 66 L 404 66" stroke="#A65C22" marker-end="url(#ar2)"/>
+
+          <path d="M 290 176 L 404 176" stroke="#16736A" marker-end="url(#ar2)"/>
+
+          <path d="M 290 272 L 340 272" stroke="currentColor" stroke-dasharray="4 4" opacity="0.32"/>
+          <path d="M 344 266 L 356 278 M 356 266 L 344 278" stroke="currentColor" opacity="0.32"/>
+          <path d="M 290 312 L 380 312 L 380 292 L 404 292" stroke="#A65C22" marker-end="url(#ar2)"/>
+
+          <path d="M 630 66 L 664 66 L 664 150 L 694 150" stroke="currentColor" opacity="0.4" marker-end="url(#ar2)"/>
+          <path d="M 630 176 L 694 176" stroke="currentColor" opacity="0.4" marker-end="url(#ar2)"/>
+          <path d="M 630 292 L 664 292 L 664 206 L 694 206" stroke="currentColor" opacity="0.4" marker-end="url(#ar2)"/>
+        </g>
+
+        <g font-family="IBM Plex Mono, monospace" font-size="10">
+          <text x="300" y="42" opacity="0.45">零消费者</text>
+          <text x="300" y="268" opacity="0.45">零消费者</text>
+          <text x="300" y="172" fill="#16736A">已接通</text>
+        </g>
+      </svg>
+      <figcaption>预测开放期需要三样东西。producer 三样都算好了，但只有中间那样被读取——那是前几轮修的 P0。上下两条泳道里，真实值躺在产物里没人读，槽位改由日报三线现造填充。</figcaption>
+    </figure>
+
+    <h3>这为什么有影响</h3>
+    <p>模型是拿「240 期历史怎么算出来的特征」训练的。预测时如果同一个特征改用另一种方式算，数值就落在训练时从未出现过的区间，模型对候选票的排序就失去依据。票本身是合法的 5 个号码，不会报错，只是那个排序不再代表模型学到的东西。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>度量</th><th class="num">训练分布（240 期）</th><th class="num">线上实测</th><th class="num">改用真实前向值</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>top3_fill2</code> 的 <code>rank_sum</code></td>
+            <td class="num">min 19 · 中位 20 · max 26</td>
+            <td class="num">恒为 15.0（75/75 期）</td>
+            <td class="num">20.0</td>
+          </tr>
+          <tr>
+            <td>相对训练分布的偏离</td>
+            <td class="num">sd 1.69</td>
+            <td class="num">z = −3.23，0/75 落在范围内</td>
+            <td class="num">z = −0.27</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;">线上那个值在 75 个归档期里<strong>恒定不变</strong>，而训练时它是有分布的——这说明它不是「稍微偏了一点」，而是结构性地由另一套逻辑产生。换成 producer 自己算的前向票，值正好落在训练中位数上。目前 41 个特征里还有 12 个建在这类现造输入上。</p>
+  </section>
+
+  <section>
+    <h2>你要决定的</h2>
+    <ol class="decide">
+      <li>
+        <h3>给 GBM 加持久化，把重训变成你的手动动作</h3>
+        <p>这是你问题 1 想要的东西，目前不存在。做完之后一键更新只用现成模型打分，重训由你按「攒够七八期」的节奏触发；同时前向证据才可能开始累积。</p>
+      </li>
+      <li>
+        <h3>接上另外两个休眠前向产物</h3>
+        <p>纯接线，producer 每天都在算。会让主推第四次变化，但这是让预测输入和训练输入对齐的必要一步。</p>
+      </li>
+      <li>
+        <h3>处理派生刷新的门控陷阱</h3>
+        <p>32 期 cadence 门控实测 6/6 被跳过，产物新鲜全靠你每天多点一次「更新派生产物」。修复后产物过期会硬失败，所以下期开奖后如果只点一键更新，GBM 那步会直接中止。要么让一键链每期都跑派生刷新，要么保留门控但你记得点第二个按钮。</p>
+      </li>
+    </ol>
+  </section>
+
+</div>

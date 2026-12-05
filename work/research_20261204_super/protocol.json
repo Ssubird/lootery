@@ -1,0 +1,63 @@
+{
+  "protocol_id": "super-composite-20261204-v1",
+  "created_local_date": "2026-12-04",
+  "data_cutoff": "2026317",
+  "model_start": 820,
+  "plays": {
+    "pick3": [3, 3],
+    "pick4": [4, 4],
+    "pick5_cover6": [5, 6],
+    "pick10": [10, 10]
+  },
+  "candidates": [
+    "plackett_set_spo_net",
+    "true_bocpd_runlength",
+    "tta_multiscale_ridge",
+    "home_joint_synergy_composite",
+    "super_composite_meta"
+  ],
+  "neural": {
+    "d_model": 48,
+    "n_heads": 4,
+    "n_layers": 2,
+    "ffn_dim": 96,
+    "dropout": 0.2,
+    "seq_window": 48,
+    "refit_block": 60,
+    "train_window": 600,
+    "val_window": 100,
+    "max_epochs": 8,
+    "lr": 0.001,
+    "weight_decay": 0.04,
+    "plackett_weight": 0.35,
+    "spo_weight": 0.15,
+    "tta_steps": 2,
+    "tta_window": 90,
+    "tta_lr": 0.00025,
+    "seed": 20261204
+  },
+  "bocpd": {
+    "hazards": [0.016666666666666666, 0.03333333333333333],
+    "max_run": 180,
+    "prior_strength": 50.0,
+    "directions": [1.0, -1.0, 0.5, -0.5]
+  },
+  "tta_ridge": {
+    "windows": [20, 45, 90, 180, 365],
+    "lambdas": [0.5, 4.0],
+    "switch_hazard": 0.02
+  },
+  "home_synergy": {
+    "pairwise_window": 365,
+    "pairwise_shrink": 80.0,
+    "synergy_weight": 0.15
+  },
+  "meta": {
+    "eta": 0.45,
+    "hazard": 0.016666666666666666,
+    "reward_cap": 3.0,
+    "use_nonmonotone_pick10": true
+  },
+  "null_histories": 32,
+  "evidence_policy": "2026001..2026317 is retrospective causal replay (exploratory); 2026318..latest are out-of-cutoff verification; future draws after freeze are prospective."
+}

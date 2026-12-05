@@ -1,0 +1,54 @@
+{
+  "created_local": "2026-12-01T22:59:43.700567+08:00",
+  "cutoff": "2026317",
+  "inputs": {
+    "D:\\lootery\\work\\research_20261201_home\\protocol.json": {
+      "sha256": "ae11d322d0a28bebb73acdfbc0a94d878e1adf2378a0fdb27f935503397e6d0f",
+      "bytes": 2396
+    },
+    "D:\\lootery\\work\\research_20261201_home\\home_experiment.py": {
+      "sha256": "b7cdf896056f820cd2c4008bcefaf8aac0a0dde4fcc2f0abd34c3c09d54f4332",
+      "bytes": 10885
+    },
+    "D:\\lootery\\work\\kfeat.py": {
+      "sha256": "cc29d0ca2db8b077e4ff2f72d77651c30805af92b472d38a8632026c4b420470",
+      "bytes": 9752
+    },
+    "D:\\lootery\\work\\research_20261201\\set_math.py": {
+      "sha256": "9e26544b9a8ee416d9e8c469b1aa95776204ff5ad097dbde8b1392895199789c",
+      "bytes": 11268
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\data\\predict\\keno8_predict_data.json": {
+      "sha256": "b9905aa9b7c9f0d374a1cae12d3b20079ea65345a454e1a1616a151715086cf9",
+      "bytes": 1539257
+    },
+    "D:\\lootery\\rawdata\\kl82_asc.txt": {
+      "sha256": "b546275f247c29af1c3720af01cf0f4f9b5d63210a9a9f2cd8448b295431d302",
+      "bytes": 1251572
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\src\\co_data_mingpan\\sources\\native.py": {
+      "sha256": "13a18ea7185a1de4129a2ecba9d42cd9b7b8914aa7fad3fc4dd42aef302e3afb",
+      "bytes": 17286
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\src\\co_data_mingpan\\sources\\native_bundle.py": {
+      "sha256": "8712214b81a6c23c4d9b1e5292e1642914f5e96ba1876231880bbc2f09d1fb54",
+      "bytes": 11568
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\src\\co_data_mingpan\\sources\\surface_calibration.py": {
+      "sha256": "07e817c8369a870cc7b356d65ad3f8652d9d5568523974b56176ea67ef00ea65",
+      "bytes": 6503
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\src\\co_data_mingpan\\sources\\fusion.py": {
+      "sha256": "e45928d7c7fc8ff3fbc8cfdbbf62c1fe87fed8e8c017b4c1740edc15fb880435",
+      "bytes": 8657
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\src\\co_data_mingpan\\sources\\score_surface.py": {
+      "sha256": "7ddf5c3635dfdf2b31fc9ba33a422fb9e5e841f8847cbb58b56b13e008584c4c",
+      "bytes": 8314
+    },
+    "D:\\lootery\\repo\\co-data-mingpan-refactor-generation-core\\src\\co_data_mingpan\\prediction\\user_rule.py": {
+      "sha256": "65361d4dfdcd7eef1b6c8f68fc82623d52a1f0904e10cc54a6f20ae48f175866",
+      "bytes": 4836
+    }
+  }
+}

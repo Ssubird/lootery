@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}任务 {{ task.kind }} · {{ task.state }} · LotteryGPT{% endblock %}
+
+{% block content %}
+<section class="page-title">
+  <h1>任务详情</h1>
+  <p class="footnote-text">
+    后台 worker 异步执行；本页每 4 秒自动刷新，直到任务完成。
+    <a href="/model">← 返回任务队列</a>
+  </p>
+</section>
+
+{% if active %}
+<meta http-equiv="refresh" content="4">
+{% endif %}
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline" style="align-items:center;">
+      <h2 style="margin:0;">
+        {% set kind_zh = {'data_update': '📥 刷新开奖与三线',
+                          'predict': '🪄 触发新预测',
+                          'retrain_verifier': '⚙ 重训验证器',
+                          'refresh_purchase_synthesis': '🎯 更新实战买法（Stage105+）',
+                          'retrain_buy_strategy': '旧购买策略任务',
+                          'init_registry': '📦 初始化注册表',
+                          'full_refresh': '🚀 一键全更新（流水线）',
+                          'derivative_refresh': '🔧 重拟合派生产物 (T3)',
+                          'refresh_mainline_derivatives': '🔧 更新派生产物并刷新主线',
+                          'rule_strategy_refresh': '🎯 强规则小奖/辅助池刷新',
+                          'forward_rule_refresh': '🔁 强规则页面一键更新'}.get(task.kind, task.kind) %}
+        {{ kind_zh }}
+      </h2>
+      <span class="tag tag-{{ task.state }}" style="font-size:14px;">
+        {% if task.state == 'pending' %}⏳ 排队中（等待 worker 接单）
+        {% elif task.state == 'running' %}🔄 运行中
+        {% elif task.state == 'success' %}✅ 成功
+        {% elif task.state == 'failed' %}❌ 失败
+        {% elif task.state == 'timeout' %}⏱ 超时
+        {% elif task.state == 'cancelled' %}🚫 已取消
+        {% elif task.state == 'interrupted' %}⚠ 已中断（worker 重启时未跑完，未自动重跑）
+        {% else %}{{ task.state }}{% endif %}
+      </span>
+    </div>
+
+    {% if active and progress and progress.pct is not none %}
+    <div style="margin-top:16px;">
+      <div style="height:12px;border-radius:999px;background:rgba(0,0,0,0.08);overflow:hidden;">
+        <div style="height:100%;width:{{ progress.pct }}%;border-radius:999px;background:linear-gradient(90deg,#ff8a3d,#ff5c5c);transition:width .4s ease;"></div>
+      </div>
+      <div class="footnote-text" style="margin-top:8px;font-size:13px;">
+        第 {{ progress.step }}/{{ progress.total }} 步 · {{ progress.pct }}%{% if progress.label %} · {{ progress.label }}{% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if task.state == 'pending' %}
+    <p class="warn-text" style="margin-top:10px;">
+      ⚠ 任务仍在 pending。请确保后台 worker 已启动 ——
+      在终端运行：<code>python -m webapp.worker</code>
+    </p>
+    <form method="post" action="/tasks/{{ task.task_id }}/cancel" style="margin-top:10px;"
+          onsubmit="this.querySelector('button').disabled=true;">
+      <button type="submit" class="btn-plain"><i class="ph ph-x-circle"></i> 取消这个排队任务</button>
+    </form>
+    {% endif %}
+    {% if task.state == 'interrupted' %}
+    <p class="footnote-text" style="margin-top:10px;">
+      worker 重启时这个任务还在运行中，已被标记中断且<strong>未自动重跑</strong>（长任务自动重跑会造成意外开销）。
+      若仍需要，请重新手动触发。
+    </p>
+    {% endif %}
+
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;margin-top:14px;">
+      <div style="color:var(--text-tertiary);">任务 ID</div>
+      <div><code style="font-size:12px;">{{ task.task_id }}</code></div>
+
+      <div style="color:var(--text-tertiary);">创建时间</div>
+      <div>{{ task.created_at or "—" }}</div>
+
+      <div style="color:var(--text-tertiary);">开始时间</div>
+      <div>{{ task.started_at or "—" }}</div>
+
+      <div style="color:var(--text-tertiary);">结束时间</div>
+      <div>{{ task.finished_at or "—" }}</div>
+
+      <div style="color:var(--text-tertiary);">退出码</div>
+      <div>{{ task.exit_code if task.exit_code is not none else "—" }}</div>
+
+      {% if task.output_dir %}
+      <div style="color:var(--text-tertiary);">输出目录</div>
+      <div><code style="font-size:12px;">{{ task.output_dir }}</code></div>
+      {% endif %}
+
+      {% if task.error %}
+      <div style="color:var(--text-tertiary);">错误</div>
+      <div class="warn-text">{{ task.error }}</div>
+      {% endif %}
+    </div>
+
+    {% if task.state == 'success' %}
+    {% if refresh_audit %}
+    <div style="margin-top:16px;padding:12px;border-radius:10px;background:{% if refresh_audit.state == 'stale' %}#fff3e8{% else %}#f0f7ff{% endif %};border:1px solid {% if refresh_audit.state == 'stale' %}#ff9b60{% else %}#8ab8ee{% endif %};font-size:13px;">
+      <strong>刷新审计：{{ refresh_audit.reason }}</strong>
+      <div style="margin-top:6px;">目标期 {{ refresh_audit.target_period or "—" }} · 主推号码{{ "已变化" if refresh_audit.number_changed else "未变化" }} · 产物{{ "已重算" if refresh_audit.artifact_changed else "未变化" }}</div>
+    </div>
+    {% endif %}
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+      {% if task.kind == 'predict' %}
+      <a href="/" class="btn-glass"><i class="ph ph-star"></i> 查看今日推荐</a>
+      <a href="/predictions" class="btn-plain">查看预测历史</a>
+      {% elif task.kind == 'data_update' %}
+      <a href="/" class="btn-glass"><i class="ph ph-arrow-clockwise"></i> 回到 dashboard（新数据）</a>
+      {% elif task.kind == 'retrain_buy_strategy' %}
+      <a href="/purchase_strategy_synthesis" class="btn-glass"><i class="ph ph-ticket"></i> 查看实战买法</a>
+      {% elif task.kind == 'refresh_purchase_synthesis' %}
+      <a href="/purchase_strategy_synthesis" class="btn-glass"><i class="ph ph-ticket"></i> 查看实战买法</a>
+      {% elif task.kind == 'retrain_verifier' %}
+      <a href="/shadow" class="btn-glass"><i class="ph ph-moon-stars"></i> 查看 shadow 候选</a>
+      {% elif task.kind in ('analysis_one_click_refresh', 'analysis_refresh_with_model') %}
+      <a href="/analysis?refresh={{ task.task_id }}" class="btn-glass"><i class="ph ph-chart-line-up"></i> 查看分析页（已刷新）</a>
+      <a href="/model" class="btn-plain">查看任务队列</a>
+      {% elif task.kind == 'full_refresh' %}
+      <a href="/" class="btn-glass"><i class="ph ph-star"></i> 今日推荐（已刷新）</a>
+      <a href="/purchase_strategy_synthesis" class="btn-plain">实战买法</a>
+      <a href="/predictions" class="btn-plain">预测历史</a>
+      {% elif task.kind == 'rule_strategy_refresh' %}
+      <a href="/multi_lottery" class="btn-glass"><i class="ph ph-target"></i> 查看多彩种强规则策略</a>
+      {% elif task.kind == 'forward_rule_refresh' %}
+      <a href="/forward_rule_pipeline" class="btn-glass"><i class="ph ph-flow-arrow"></i> 查看强规则流程</a>
+      <a href="/analysis" class="btn-plain"><i class="ph ph-chart-line-up"></i> 查看分析总览</a>
+      {% endif %}
+      <a href="/model" class="btn-plain">返回任务列表</a>
+    </div>
+
+    {% if task.kind == 'predict' %}
+    <div style="margin-top:14px;padding:12px;border-radius:10px;background:var(--surface-2,#f7f8fa);font-size:13px;">
+      <strong>⚠ 为什么连续几次"触发预测"结果可能完全一样？</strong>
+      <ul style="margin:6px 0 0 18px;padding:0;">
+        <li>predict 任务只跑 live GBM forecast（T1，秒级 verifier 重训）</li>
+        <li>它依赖显式发布的 <code>policy_rows</code> T3 派生产物，只有控制器触发时才重拟合</li>
+        <li>如果 target period、history 和 policy rows 都没变，确定性输出保持相同</li>
+        <li>需要更新训练输入时，运行“更新派生产物并刷新主线”</li>
+      </ul>
+    </div>
+    {% endif %}
+    {% if task.kind == 'full_refresh' %}
+    <div style="margin-top:14px;padding:12px;border-radius:10px;background:#f0f7ff;border:1px solid #6aa3ff;font-size:13px;">
+      <strong>🚀 一键全更新流水线包含以下步骤（任一步失败立即终止）：</strong>
+      <ol style="margin:6px 0 0 18px;padding:0;">
+        <li>data_update — 拉最新开奖 + 重建 daily + 残差报告</li>
+        <li><strong>derivative_refresh</strong> — base events → residual memory → policy rows</li>
+        <li>build_live_forecast — 切到下一未开奖期</li>
+        <li>predict — live GBM forecast verifier 重训 + forward predict（自动解析已发布 policy rows）</li>
+        <li>stage105_plus_purchase_refresh — 刷新 Stage109/110 实战买法整合和 gate 关闭调仓</li>
+        <li>归档 — 按期号快照到 <code>reports/archive/&lt;period&gt;/</code></li>
+      </ol>
+      派生产物由 UpdateController 决定是否重拟合；未触发时显式跳过。详细日志在下方“执行日志”。
+    </div>
+    {% endif %}
+    {% endif %}
+  </article>
+</section>
+
+{% if products %}
+<section class="section-band">
+  <div class="section-heading"><h2><i class="ph ph-file"></i> 输出产物</h2></div>
+  <article class="material-regular depth-1 card">
+    <table class="data-table" style="width:100%;font-size:13px;">
+      <thead><tr><th>文件名</th><th style="text-align:right;">大小</th></tr></thead>
+      <tbody>
+        {% for f in products %}
+        <tr>
+          <td><code>{{ f.name }}</code></td>
+          <td style="text-align:right;">{{ "%.1f"|format(f.size|int / 1024) }} KB</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="footnote-text" style="margin-top:10px;">完整路径：<code>{{ task.output_dir }}</code></p>
+  </article>
+</section>
+{% endif %}
+
+{% if task.log_tail %}
+<section class="section-band">
+  <div class="section-heading"><h2><i class="ph ph-terminal"></i> 执行日志</h2></div>
+  <article class="material-regular depth-1 card">
+    <pre style="background:var(--surface-2,#f7f8fa);padding:12px;border-radius:8px;font-size:12px;max-height:480px;overflow:auto;white-space:pre-wrap;word-break:break-all;">{{ task.log_tail }}</pre>
+  </article>
+</section>
+{% endif %}
+
+{% if active and not task.log_tail %}
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <p class="footnote-text" style="margin:0;">⏳ 任务刚入队，还没有日志输出。本页将每 4 秒自动刷新，请稍候……</p>
+  </article>
+</section>
+{% endif %}
+
+{% endblock %}

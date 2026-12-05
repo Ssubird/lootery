@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}LotteryGPT Console{% endblock %}</title>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="/static/css/main.css?v=20260812-homepage-complete">
+<link rel="stylesheet" href="/static/css/ui.css?v=20260812-homepage-complete">
+<link rel="stylesheet" href="/static/css/docs.css?v=20260812-homepage-complete">
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav-shell" aria-label="主导航">
+    <a href="/analysis" class="brand" aria-label="LotteryGPT 分析页">
+      <span class="brand-mark">LG</span>
+      <span>LotteryGPT</span>
+    </a>
+    <div class="nav-group nav-group-primary" aria-label="我要用">
+      <a href="/analysis" class="nav-lane" data-lane="analysis">
+        <i class="ph-fill ph-chart-bar" aria-hidden="true"></i><span>快乐8分析</span>
+      </a>
+      <a href="/bets" class="nav-lane" data-lane="bets">
+        <i class="ph ph-receipt" aria-hidden="true"></i><span>我的购买</span>
+      </a>
+      <a href="/multi_lottery" class="nav-lane" data-lane="multi_lottery">
+        <i class="ph ph-squares-four" aria-hidden="true"></i><span>其他彩种</span>
+      </a>
+      <a href="/ssq" class="nav-lane" data-lane="ssq">
+        <i class="ph ph-target" aria-hidden="true"></i><span>双色球冷号</span>
+      </a>
+      <a href="/reconciliation" class="nav-lane" data-lane="reconciliation">
+        <i class="ph ph-scales" aria-hidden="true"></i><span>开奖对账</span>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="/forward_rule_pipeline" class="nav-lane" data-lane="rules">
+        <i class="ph ph-flow-arrow" aria-hidden="true"></i><span>强规则</span>
+      </a>
+      <a href="/model" class="nav-lane" data-lane="model">
+        <i class="ph ph-brain" aria-hidden="true"></i><span>模型状态</span>
+      </a>
+    </div>
+  </nav>
+  <span class="env-tag">mainline · 8765</span>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer class="bottombar">
+  <span>LotteryGPT Console · visionOS 风格控制台</span>
+  <span>预测产物写入 data/runtime/runs/</span>
+</footer>
+<div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+<script src="/static/js/app.js?v=20260812-homepage-complete"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

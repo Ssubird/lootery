@@ -1,0 +1,517 @@
+{% extends "base.html" %}
+{% block title %}今日方案与开奖对账 · LotteryGPT{% endblock %}
+
+{% macro balls(cells, size="ball-xs") %}
+<div class="ball-row" style="gap:4px;">
+  {% for cell in cells %}
+  <span class="ball {{ size }}" data-state="{% if cell.hit %}actual{% else %}pending{% endif %}">
+    <span class="ball-num">{{ cell.value }}</span>
+  </span>
+  {% else %}
+  <span class="number-empty">暂无号码</span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# Plain integers (as produced by the plan blocks) still need the ball shape. #}
+{% macro plain_balls(values, size="ball-xs") %}
+<div class="ball-row" style="gap:4px;">
+  {% for value in values %}
+  <span class="ball {{ size }}" data-state="pending"><span class="ball-num">{{ value }}</span></span>
+  {% else %}
+  <span class="number-empty">暂无号码</span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block content %}
+{% set target = overview.target or {} %}
+{% set main = overview.main5 or {} %}
+{% set plan = overview.plan or {} %}
+{% set rec = overview.reconciliation or {} %}
+{% set trend = overview.recent_trend or {} %}
+{% set base_model = overview.base_model or {} %}
+{% set refresh_audit = overview.refresh_audit or {} %}
+{% set daily_comparison = overview.daily_comparison or {} %}
+{% set source_anchor = overview.source_anchor or {} %}
+{% set focused_anchor = overview.focused_anchor or {} %}
+{% set shadow_evidence = overview.shadow_evidence or {} %}
+{% set random = overview.randomness or {} %}
+{% set contamination = overview.residual_contamination or {} %}
+{% set kill = overview.kill or {} %}
+{% set cold50 = overview.cold50 or {} %}
+{% set auxiliary = overview.auxiliary or {} %}
+{% set daily_gate = overview.daily_gate or {} %}
+{% set daily_lines = overview.daily_lines or {} %}
+{% set research_status = overview.research_status or {} %}
+{% set flow = shadow_evidence.summary.user_flow or {} %}
+
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-promoted"><i class="ph-fill ph-star"></i> 今日分析</span>
+    <span>当前目标 {{ target.period or "—" }}{% if target.date %} · {{ target.date }}{% endif %}</span>
+    <span>最新已开奖 {{ overview.rule_scope.latest_settled_period or "—" }}{% if overview.rule_scope.latest_settled_date %} · {{ overview.rule_scope.latest_settled_date }}{% endif %}</span>
+    {% if overview.generated_at %}<span>日报 {{ overview.generated_at }}</span>{% endif %}
+  </div>
+  <h1>今日方案</h1>
+  <p class="subhead">每天只保留一套当前方案；开奖后在下方对账，研究证据直接展开并标明当期、固定或缺失状态。</p>
+</section>
+
+<section class="material-thick depth-1 card" style="margin-bottom:18px;">
+  <div class="card-topline">
+    <h2><i class="ph ph-arrows-clockwise"></i> 刷新状态</h2>
+    <span class="tag {% if refresh_audit.state == 'stale' or base_model.stale %}tag-warning{% else %}tag-success{% endif %}">
+      主线模型 · {{ "待更新" if base_model.stale else ("当前（按更新节奏）" if base_model.severity == "slightly_stale" else "当前") }}
+    </span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:12px;">
+    <form method="POST" action="/tasks/enqueue" class="inline">
+      <input type="hidden" name="kind" value="analysis_one_click_refresh">
+      <button class="btn-primary" type="submit" style="background:linear-gradient(135deg,#ff8a3d 0%,#ff5c5c 100%);color:white;">
+        <i class="ph-fill ph-lightning"></i><span>更新今日方案</span>
+      </button>
+      <div class="footnote-text" style="margin-top:6px;max-width:230px;">
+        吃进最新开奖，重算派生产物，用<strong>现有基模</strong>打分。基模不动，前向证据继续累积。约 4 分钟。
+      </div>
+    </form>
+    <form method="POST" action="/tasks/enqueue" class="inline">
+      <input type="hidden" name="kind" value="analysis_refresh_with_model">
+      <button class="btn-glass" type="submit">
+        <i class="ph ph-brain"></i><span>更新并重训基模</span>
+      </button>
+      <div class="footnote-text" style="margin-top:6px;max-width:230px;">
+        同上，但额外<strong>重训 GBM 基模</strong>并落盘。用上全部历史，代价是
+        <span style="color:var(--warning);">前向证据计数清零重来</span>。约 5 分钟。
+      </div>
+    </form>
+    <form method="POST" action="/tasks/enqueue" class="inline">
+      <input type="hidden" name="kind" value="analysis_research_refresh">
+      <button class="btn-glass" type="submit"><i class="ph ph-flask"></i><span>更新研究证据</span></button>
+      <div class="footnote-text" style="margin-top:6px;max-width:230px;">
+        更新当期随机性与自适应审计；固定对照证据不随开奖重写，不出票、不改主推。
+        其中两步依赖 <code>reports/deep_anchor_residual/</code>（由 shadow 链产出，本页不生成），
+        缺前置时任务会显示<strong>失败</strong>并给出补建命令，不再假绿。
+      </div>
+    </form>
+  </div>
+  <p class="footnote-text" style="margin:12px 0 0 0;">
+    LotteryGPT 核心模型不在这两个按钮里：它重训后只进 challenger 槽，必须你手工 promote 才会影响生产
+    （<code>python scripts/run_core_retrain.py</code>）。
+  </p>
+  <div class="footnote-text" style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <span>预测生成：<code>{{ base_model.last_run_at or "未记录" }}</code></span>
+    <span>训练数据截至：<strong>{{ base_model.live_gbm_training_cutoff or "未知" }}</strong></span>
+    <span>距最新开奖：<strong>{{ base_model.gap_periods if base_model.gap_periods is not none else "未知" }} 期</strong></span>
+    {% if base_model.last_artifact_id %}<span>产物：<code>{{ base_model.last_artifact_id }}</code></span>{% endif %}
+  </div>
+  {% if refresh_audit.exists %}
+  <div class="footnote-text" style="margin-top:10px;color:{% if refresh_audit.state == 'stale' %}var(--warning){% else %}var(--text-secondary){% endif %};">
+    刷新审计：<strong>{{ refresh_audit.reason }}</strong> · 目标期 {{ refresh_audit.target_period or "—" }}
+    · 主推号码{{ "已变化" if refresh_audit.number_changed else "未变化" }}
+    · 产物{{ "已重算" if refresh_audit.artifact_changed else "未变化" }}
+  </div>
+  {% else %}
+  <div class="footnote-text" style="margin-top:10px;color:var(--text-secondary);">刷新审计：旧任务没有记录输入和产物指纹。</div>
+  {% endif %}
+</section>
+
+{% include "_worker_status.html" with context %}
+
+<section class="section-band">
+  <article class="material-thick depth-1 card analysis-main-plan">
+    <div class="card-topline">
+      <div>
+        <h2><i class="ph-fill ph-star"></i> 今日唯一方案</h2>
+        <p class="footnote-text" style="margin:5px 0 0 0;">这是分析页唯一提供复制的号码；其余内容只用于核对和研究。</p>
+      </div>
+      <span class="tag {% if main.stale or (main.evidence_status and main.evidence_status != 'promoted') %}tag-warning{% else %}tag-success{% endif %}">{{ main.status or "待生成" }}</span>
+    </div>
+    <div style="margin-top:16px;">{{ balls(main.numbers or [], "ball-sm") }}</div>
+    <dl class="metric-list" style="margin-top:14px;">
+      <div><dt>适用期</dt><dd>{{ main.period or "—" }}{% if main.target_period and main.target_period != main.period %} → {{ main.target_period }}{% endif %}</dd></div>
+      <div><dt>方案状态</dt><dd>{{ "请先刷新并确认期号" if main.stale else "已对齐当前目标期" }}</dd></div>
+      <div><dt>组成</dt><dd>核心区域 + 近期补位</dd></div>
+    </dl>
+    {% if main.evidence and main.evidence_status != 'promoted' %}
+    <p class="footnote-text" style="margin-top:10px;color:var(--warning);">
+      证据门控：<strong>{{ main.evidence_status }}</strong> · 前向已结算 {{ main.evidence.forward_periods_completed }}/{{ main.evidence.forward_periods_required }} 期
+      {%- if main.evidence.failed_checks %} · 未通过 {{ main.evidence.failed_checks|join("、") }}{% endif %}
+      {%- if main.evidence.unattributed_periods %} · 另有 {{ main.evidence.unattributed_periods|length }} 期未记录规则指纹，不计入证据{% endif %}。
+      该号票尚未通过晋升门槛，属观测阶段输出。
+    </p>
+    {% endif %}
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-primary" type="button" data-copy-ticket="{{ main.copy_text }}" {% if not main.copy_text or main.stale %}disabled{% endif %}>
+        <i class="ph ph-copy"></i><span>复制今日方案</span>
+      </button>
+    </div>
+    {% if main.stale %}<p class="footnote-text" style="margin-top:10px;color:var(--warning);">主推期号未对齐当前目标期，请刷新后再使用。</p>{% endif %}
+  </article>
+</section>
+
+<!-- ============ 选号与购买方案 ============ -->
+{% if plan and plan.available %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2><i class="ph ph-crosshair"></i> 选号与购买方案</h2>
+    <p>融合线 3 + 冷号 2 + 残差线 1 → 6 个号；同样 12 元，复式与独立票两种买法并排</p>
+  </div>
+
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h3>本期 6 个号 · 适用 {{ plan.period }}</h3>
+        <p class="footnote-text" style="margin-top:6px;">
+          融合 {{ plan.split.fusion }} · 冷号 {{ plan.split.cold }} · 残差 {{ plan.split.residual }}
+          {%- if plan.split.fill %} · 补位 {{ plan.split.fill }}{% endif %}
+          {%- if plan.play %} · {{ plan.play }}（{{ plan.tickets }} 注 / {{ plan.stake|int }} 元）{% endif %}
+        </p>
+      </div>
+      <span class="tag {% if plan.regime_mode == 'segmented' %}tag-warning{% else %}tag-info{% endif %}">
+        环境 {{ plan.regime_mode or "—" }}{% if plan.shrinkage is not none %} · 收缩 {{ "%.2f"|format(plan.shrinkage) }}{% endif %}
+      </span>
+    </div>
+    <div style="margin-top:14px;">{{ plain_balls(plan.numbers, "ball-sm") }}</div>
+    {% if plan.regime_reason %}
+    <p class="footnote-text" style="margin-top:10px;">环境判定：{{ plan.regime_reason }}</p>
+    {% endif %}
+  </article>
+
+  <div class="grid two-col" style="margin-top:14px;">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>① {{ plan.current.label or "复式" }}</h3>
+        <span class="tag tag-neutral">覆盖 {{ (plan.current.numbers or [])|length }} 个号</span>
+      </div>
+      <dl class="metric-list" style="margin-top:10px;">
+        <div><dt>可达返奖率</dt><dd>{{ "%.2f%%"|format((plan.current.realizable_rtp or 0) * 100) }}</dd></div>
+        <div><dt>至少中一注</dt><dd>{{ "%.2f%%"|format((plan.current.p_any_prize or 0) * 100) }}</dd></div>
+      </dl>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+        {% for ticket in plan.current.tickets or [] %}
+        <div>{{ plain_balls(ticket, "ball-xs") }}</div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>② {{ plan.alternative.label or "独立票" }}</h3>
+        <span class="tag tag-success">覆盖 {{ (plan.alternative.numbers or [])|length }} 个号</span>
+      </div>
+      <dl class="metric-list" style="margin-top:10px;">
+        <div><dt>可达返奖率</dt><dd>{{ "%.2f%%"|format((plan.alternative.realizable_rtp or 0) * 100) }}</dd></div>
+        <div><dt>至少中一注</dt><dd>{{ "%.2f%%"|format((plan.alternative.p_any_prize or 0) * 100) }}</dd></div>
+      </dl>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+        {% for ticket in plan.alternative.tickets or [] %}
+        <div>{{ plain_balls(ticket, "ball-xs") }}</div>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+
+  {% if plan.cost_note %}
+  <p class="footnote-text" style="margin:12px 0 0 0;">
+    <i class="ph ph-info"></i> {{ plan.cost_note }}
+  </p>
+  {% endif %}
+  {% if plan.near_miss_note %}
+  <p class="footnote-text" style="margin:6px 0 0 0;">
+    <i class="ph ph-warning"></i> {{ plan.near_miss_note }}
+  </p>
+  {% endif %}
+
+  {% if plan.ladder %}
+  <article class="material-regular depth-1 card" style="margin-top:14px;">
+    <div class="card-topline">
+      <h3>复式加宽阶梯</h3>
+      <span class="tag tag-neutral">每元效率随宽度下降</span>
+    </div>
+    <table class="data">
+      <thead>
+        <tr><th>覆盖</th><th>注数</th><th>成本</th><th>P(有返奖)</th><th>P(≥1000元)</th><th>单期最高</th><th>P(≥1000)/元</th></tr>
+      </thead>
+      <tbody>
+        {% for row in plan.ladder %}
+        <tr>
+          <td>{{ row.covered }} 号</td>
+          <td>{{ row.tickets }}</td>
+          <td>¥{{ row.stake|int }}</td>
+          <td>{{ "%.2f%%"|format(row.p_any_prize * 100) }}</td>
+          <td>{{ "%.3f%%"|format(row.p_ge_top_tier * 100) }}</td>
+          <td>¥{{ row.max_payout|int }}</td>
+          <td>{{ "%.4f%%"|format(row.p_top_tier_per_yuan * 100) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  {% endif %}
+</section>
+{% endif %}
+
+<!-- ============ 杀号 ============ -->
+{% if plan and plan.kill_numbers %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2><i class="ph ph-scissors"></i> 杀号</h2>
+    <p>从 16 号池里剔除 6 个 —— 省成本用的，不是提高准确率用的</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h3>本期杀 6 个 · 适用 {{ plan.period }}</h3>
+        <p class="footnote-text" style="margin-top:6px;">{{ plan.kill_reason }}</p>
+      </div>
+      <span class="tag tag-warning">实测无 edge</span>
+    </div>
+    <div style="margin-top:12px;">
+      <div class="footnote-text" style="margin-bottom:6px;">杀（不买）：</div>
+      {{ plain_balls(plan.kill_numbers, "ball-xs") }}
+    </div>
+    <div style="margin-top:12px;">
+      <div class="footnote-text" style="margin-bottom:6px;">留下（{{ plan.kill_survivors|length }} 个）：</div>
+      {{ plain_balls(plan.kill_survivors, "ball-xs") }}
+    </div>
+    {% if plan.kill_survivor_note %}
+    <p class="footnote-text" style="margin-top:12px;">{{ plan.kill_survivor_note }}</p>
+    {% endif %}
+    {% if plan.kill_reliability %}
+    <div class="analysis-evidence-block" style="margin-top:14px;">
+      <div class="analysis-evidence-row">
+        <div>
+          <strong>杀号可靠性（{{ plan.kill_reliability.periods }} 期实测）</strong>
+          <div class="footnote-text">{{ plan.kill_reliability.note }}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="caption-1">最优规则 {{ plan.kill_reliability.best_rule }}</div>
+          <div class="caption-1">z = {{ "%+.2f"|format(plan.kill_reliability.best_z) }}</div>
+          <div class="caption-1">校正后 p = {{ "%.4f"|format(plan.kill_reliability.best_corrected_p) }}</div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </article>
+</section>
+{% endif %}
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h2><i class="ph ph-chart-line"></i> 日报四线</h2>
+        <p class="footnote-text" style="margin:5px 0 0 0;">这四条线是日报对当期的四种排序视角，不是四个并列推荐，也不是主推的备选。</p>
+      </div>
+      <span class="tag tag-neutral">观察用</span>
+    </div>
+    <p class="footnote-text" style="margin:12px 0 0 0;">
+      主推 5 票只由残差记忆三槽（<code>protected_augmented</code> / <code>residual_tail_only</code> / <code>underpredicted_pool</code>）、
+      已结算的策略历史和共现表打分产生。<strong>命盘线、数据线、融合线都不参与主推打分</strong>——
+      它们此前曾被用来给未开奖期临时拼一份排名喂给打分器，那条通路已经移除，因为模型从未在那种数据上训练过。
+    </p>
+    <div class="analysis-evidence-block" style="margin-top:14px;">
+      {% for line in daily_lines.get("rows", []) %}
+      <div class="analysis-evidence-row">
+        <div>
+          <strong>{{ line.label }}</strong>
+          <span class="tag {% if line.role == '喂给主推' %}tag-success{% else %}tag-neutral{% endif %}" style="margin-left:8px;">{{ line.role }}</span>
+          <div class="footnote-text">{{ line.how }}</div>
+        </div>
+        <div><span class="footnote-text">5 球</span>{{ balls(line.pick5, "ball-xs") }}</div>
+        <div><span class="footnote-text">12 球池</span>{{ balls(line.pool12, "ball-xs") }}</div>
+        <div class="footnote-text">{{ line.metric_text }}</div>
+      </div>
+      {% else %}<p class="empty">日报四线尚未生成。</p>{% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h2><i class="ph ph-crosshair"></i> 辅助号码与当前证据</h2>
+        <p class="footnote-text" style="margin:5px 0 0 0;">推荐、Cold50 和杀号均按当前目标实时计算；历史影子报告只留在下方研究证据中。</p>
+      </div>
+      <span class="tag {% if daily_gate.allowed %}tag-success{% else %}tag-warning{% endif %}">
+        日报门控：{{ daily_gate.ticket_mode or "not-recorded" }}
+      </span>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="tag {% if auxiliary.ready %}tag-success{% else %}tag-warning{% endif %}">当前目标：{{ auxiliary.target_period or "—" }}</span>
+      <span class="tag tag-neutral">主推期：{{ auxiliary.main_period or "—" }}</span>
+      <span class="tag tag-neutral">Cold50 截止：{{ auxiliary.cold_through_period or "—" }}</span>
+      <span class="tag tag-neutral">杀号期：{{ auxiliary.kill_period or "—" }}</span>
+    </div>
+    <div style="margin-top:14px;padding:12px 0;border-top:1px solid rgba(16,24,40,.08);border-bottom:1px solid rgba(16,24,40,.08);">
+      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div>
+          <strong>当前辅助推荐6（只读）</strong>
+          <div class="footnote-text" style="margin-top:4px;">当前主推5号 + Cold50 首个不重复补位；随今日方案刷新，不替换上方生产方案。</div>
+        </div>
+        <span class="tag tag-neutral">只读</span>
+      </div>
+      <div style="margin-top:9px;">{{ balls(auxiliary.numbers or [], "ball-sm") }}</div>
+      <div class="footnote-text" style="margin-top:7px;{% if not auxiliary.ready %}color:var(--warning);{% endif %}">{% if auxiliary.ready %}Cold50 补位 {{ auxiliary.cold_supplement }}，所有来源已对齐当前期。{% else %}来源期次尚未全部对齐，当前结果不标记为就绪。{% endif %}</div>
+    </div>
+    <div class="analysis-evidence-grid" style="margin-top:14px;">
+      <div>
+        <strong>Cold50 候选</strong>
+        <div style="margin-top:7px;">{{ balls(cold50.get("items", []), "ball-xs") }}</div>
+        <div class="footnote-text" style="margin-top:6px;">
+          {% if cold50.exists %}近 {{ cold50.window }} 期 · {{ cold50.period_range[0] }} - {{ cold50.period_range[-1] }}；按出现次数、遗漏期排序。{% else %}Cold50 数据源缺失。{% endif %}
+        </div>
+        {% if cold50.get("items") %}<div class="cold50-metrics">{% for item in cold50.get("items", []) %}<span>{{ item.value }}：{{ item.count }} 次 / 遗漏 {{ item.gap }}</span>{% endfor %}</div>{% endif %}
+      </div>
+      <div>
+        <strong>杀号中心</strong>
+        <div style="margin-top:7px;">{{ balls(kill.numbers or [], "ball-xs") }}</div>
+        <div class="footnote-text" style="margin-top:6px;">软排除信号，不做硬删除。</div>
+      </div>
+      <div>
+        <strong>杀号外沿</strong>
+        <div style="margin-top:7px;">{{ balls(kill.outer_edges or [], "ball-xs") }}</div>
+        <div class="footnote-text" style="margin-top:6px;">外沿交叉 {{ kill.confirmed_outer_edges|length if kill.confirmed_outer_edges else 0 }} 个。</div>
+      </div>
+      <div>
+        <strong>历史影子校验</strong>
+        <div class="footnote-text" style="margin-top:7px;">{{ flow.n or "—" }} 期 · 母票平均 {{ "%.3f"|format(flow.avg_seed_hits or 0) }} · 变形平均 {{ "%.3f"|format(flow.avg_transformed_hits or 0) }}</div>
+        <div class="footnote-text" style="margin-top:6px;">杀号补位 {{ shadow_evidence.kill_supplement or "—" }} · Cold50补位 {{ shadow_evidence.seed_supplement or "—" }}</div>
+      </div>
+    </div>
+    {% if shadow_evidence.evidence_failed_checks or shadow_evidence.gate_failed_checks %}
+    <p class="footnote-text" style="margin-top:12px;color:var(--warning);">证据未通过：{{ (shadow_evidence.evidence_failed_checks + shadow_evidence.gate_failed_checks)|join(" · ") }}</p>
+    {% endif %}
+    {% if daily_gate.failed_checks %}
+    <p class="footnote-text" style="margin-top:10px;color:var(--warning);">日报门控未通过：{{ daily_gate.failed_checks|join(" · ") }}</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2><i class="ph ph-calendar-check"></i> 每日开奖对账</h2>
+    <p>按开奖期记录当天的各条来源，绿色号码表示命中；只统计已经开奖的期次。</p>
+  </div>
+  {% if daily_comparison.exists %}
+  <article class="material-regular depth-1 card" style="overflow-x:auto;">
+    <table class="data daily-comparison-table">
+      <thead><tr><th>期号 / 开奖号码</th><th>命盘线</th><th>数据线</th><th>融合线</th><th>残差线</th><th>基础模型</th><th>当前方案</th></tr></thead>
+      <tbody>
+      {% for row in daily_comparison.rows %}
+      <tr>
+        <td style="min-width:220px;">
+          <strong>{{ row.period }}</strong>{% if row.date %}<span class="footnote-text"> · {{ row.date }}</span>{% endif %}
+          <div class="ball-row" style="gap:3px;flex-wrap:wrap;margin-top:7px;max-width:210px;">{% for cell in row.actual %}<span class="ball ball-xs is-actual"><span class="ball-num">{{ cell.value }}</span></span>{% endfor %}</div>
+        </td>
+        {% for column in row.columns %}
+        <td>
+          {% for item in column %}<div{% if not loop.first %} style="margin-top:8px;"{% endif %}><div class="footnote-text">{{ item.label }} · <strong>{{ item.hits }}/{{ item.size }}</strong></div><div class="ball-row" style="gap:3px;margin-top:5px;">{% for cell in item.ticket %}<span class="ball ball-xs {% if cell.hit %}is-hit4{% else %}is-miss{% endif %}"><span class="ball-num">{{ cell.value }}</span></span>{% endfor %}</div></div>{% else %}<span class="footnote">—</span>{% endfor %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  <div style="margin-top:10px;"><a class="btn-glass" href="/reconciliation"><i class="ph ph-scales"></i><span>查看完整逐票对账</span></a></div>
+  {% else %}<p class="empty">暂无已开奖的归档推荐记录。</p>{% endif %}
+</section>
+
+<section class="section-band">
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline"><h2><i class="ph ph-chart-bar"></i> 上期开奖</h2><span class="tag tag-info">{{ rec.period or "—" }}</span></div>
+      {% if rec.exists %}
+      <div style="margin-top:10px;">{{ balls(rec.actual_numbers, "ball-xs") }}</div>
+      <dl class="metric-list" style="margin-top:12px;">
+        <div><dt>全预测最佳</dt><dd>{% if rec.prediction_best.exists %}命中 {{ rec.prediction_best.hits }}/{{ rec.prediction_best.size }} · {{ rec.prediction_best.source }}{% else %}—{% endif %}</dd></div>
+        <div><dt>基础模型最佳</dt><dd>{% if rec.live_gbm_best.exists %}命中 {{ rec.live_gbm_best.hits }} · {{ rec.live_gbm_best.source_layer }}{% else %}—{% endif %}</dd></div>
+        <div><dt>登记 / GE4</dt><dd>{{ rec.prediction_row_count or 0 }} / {{ rec.prediction_ge4_count or 0 }}</dd></div>
+        <div><dt>你的记录</dt><dd>{% if rec.user_summary.available %}{{ rec.user_summary.ticket_count }} 张 · 净 {{ rec.user_summary.total_net }}{% else %}未录入{% endif %}</dd></div>
+      </dl>
+      {% else %}<p class="empty">还没有开奖对账文件。</p>{% endif %}
+    </article>
+    <article class="material-regular depth-1 card">
+      <div class="card-topline"><h2><i class="ph ph-info"></i> 使用边界</h2><span class="tag tag-neutral">一条入口</span></div>
+      <p style="margin:12px 0 0 0;">主方案仅代表当前目标期的汇总结果。研究线路、随机性检查和杀号统计不会自动变成额外购买建议。</p>
+      <a class="btn-glass" href="/reconciliation" style="margin-top:12px;"><i class="ph ph-scales"></i><span>完整对账</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="section-band">
+  <details class="material-regular depth-1 card analysis-evidence" open>
+    <summary><i class="ph ph-flask"></i><span>研究证据</span><span class="tag {% if research_status.complete %}tag-success{% else %}tag-warning{% endif %}">{{ research_status.ready_count or 0 }}/{{ research_status.total_count or 0 }} 已就绪</span></summary>
+    <p class="footnote-text" style="margin:10px 0 0 0;">以下内容用于追溯方案来源和评估稳定性，不是并列推荐，也没有复制或购买入口。</p>
+
+    <div class="research-readiness" aria-label="研究证据完整性">
+      {% for item in research_status.get("items", []) %}
+      <div data-state="{{ item.state }}"><strong>{{ item.label }}</strong><span>{{ item.detail }}</span></div>
+      {% else %}<p class="empty">研究证据状态尚未载入。</p>{% endfor %}
+    </div>
+
+    <div class="analysis-evidence-block">
+      <div class="card-topline"><h3>来源对照</h3><span class="tag tag-neutral">只读</span></div>
+      {% for line in overview.lines %}
+      <div class="analysis-evidence-row">
+        <div><strong>{{ line.label }}</strong><div class="footnote-text">{{ line.method or "—" }}</div></div>
+        <div><span class="footnote-text">5 球观察</span>{{ balls(line.pick5, "ball-xs") }}</div>
+        <div><span class="footnote-text">12 球候选池</span>{{ balls(line.pool12, "ball-xs") }}</div>
+        <div class="footnote-text">{{ line.metric_text }} · 样本 {{ line.metric.n or "—" }}</div>
+      </div>
+      {% else %}<p class="empty">暂无来源对照。</p>{% endfor %}
+    </div>
+
+    <div class="analysis-evidence-block">
+      <div class="card-topline"><h3>模型校验</h3><span class="tag {% if shadow_evidence.exists %}tag-success{% else %}tag-warning{% endif %}">{{ "已生成" if shadow_evidence.exists else "未生成" }}</span></div>
+      <div class="analysis-evidence-grid">
+        <div><strong>日报证据门控</strong><div class="footnote-text">{{ daily_gate.ticket_mode or "not-recorded" }} · {{ "通过" if daily_gate.allowed else (daily_gate.reason or "未通过") }}{% if daily_gate.failed_checks %}；失败 {{ daily_gate.failed_checks|join("、") }}{% endif %}</div></div>
+        <div><strong>上游锚点</strong><div class="footnote-text">{% if source_anchor.exists %}{% if source_anchor.historical %}历史参考 · {% endif %}评估 {{ source_anchor.scope.targets[0] if source_anchor.scope.targets else "—" }} - {{ source_anchor.scope.targets[-1] if source_anchor.scope.targets else "—" }}；长期赢家 {{ source_anchor.winner_label }}{% else %}暂无报告{% endif %}</div></div>
+        <div><strong>区域选择</strong><div class="footnote-text">{% if focused_anchor.exists %}{% if focused_anchor.historical %}历史参考 · {% endif %}回测 {{ focused_anchor.metric.periods }} 期；avg {{ "%.3f"|format(focused_anchor.metric.avg_anchor_hits) }}；最近 {{ "%.3f"|format(focused_anchor.metric.recent_avg_anchor_hits) }}{% else %}暂无报告{% endif %}</div></div>
+        <div><strong>方案变换</strong><div class="footnote-text">{% if shadow_evidence.exists %}{% if shadow_evidence.historical %}历史参考 · {% endif %}回放 {{ shadow_evidence.scope.evaluation_range[0] if shadow_evidence.scope.evaluation_range else "—" }} - {{ shadow_evidence.scope.evaluation_range[-1] if shadow_evidence.scope.evaluation_range else "—" }}；母票/变形平均 {{ "%.3f"|format(flow.avg_seed_hits) }} / {{ "%.3f"|format(flow.avg_transformed_hits) }}{% else %}暂无报告{% endif %}</div></div>
+        <div><strong>随机性检查</strong><div class="footnote-text">{% if random.exists %}{{ random.verdict }} · 最近 {{ "%.3f"|format(random.recent.avg) }} · 长期 {{ "%.3f"|format(random.long.avg) }} · {{ random.rolling.positive_blocks or 0 }}/4 块为正{% else %}暂无报告{% endif %}</div></div>
+        <div><strong>残差基准污染审计</strong><div class="footnote-text">{% if contamination.exists %}已标记 {{ contamination.contaminated_memory_count }} 个残差 memory 与 {{ contamination.contaminated_downstream_count }} 个下游产物；引用记录 {{ contamination.referencing_artifact_count }} 条。审计日期 {{ contamination.audit_date }}{% else %}污染审计报告缺失{% endif %}</div></div>
+      </div>
+    </div>
+
+  </details>
+</section>
+
+{% if trend.exists %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>近5期走势</h2>
+    <p>{{ trend.period_range[0] }} - {{ trend.period_range[1] }}；亮色为本期开奖，紫色为相对上一期重号。</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div style="display:grid;gap:12px;">
+      {% for row in trend.rows %}
+      <div style="display:grid;grid-template-columns:minmax(104px,124px) 1fr;gap:14px;align-items:start;padding:{% if loop.first %}0{% else %}12px 0 0 0{% endif %};border-top:{% if loop.first %}0{% else %}1px solid rgba(16,24,40,.08){% endif %};">
+        <div style="min-width:0;"><strong>{{ row.period }}</strong><div class="footnote-text">{{ row.date or "—" }}</div><div class="footnote-text">重 {{ row.repeat_count }} · 奇偶 {{ row.odd_even }} · 小大 {{ row.low_high }}</div></div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;">
+          {% set hit_values = row.numbers | map(attribute='value') | list %}
+          {% set repeat_values = row.repeat_numbers | map(attribute='value') | list %}
+          {% for group in range(1, 81)|batch(10) %}
+          <div style="display:grid;gap:3px;padding:5px 6px;border-radius:8px;background:rgba(16,24,40,.035);border:1px solid rgba(16,24,40,.06);">
+            <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;">{% for value in group %}<span style="font:700 9px/1 'SF Mono',monospace;text-align:center;color:{% if ("%02d"|format(value)).endswith('0') %}var(--accent){% else %}rgba(16,24,40,.42){% endif %};">{{ "%02d"|format(value) }}</span>{% endfor %}</div>
+            <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;">{% for value in group %}{% set code = "%02d"|format(value) %}{% set hit = code in hit_values %}{% set repeat = code in repeat_values %}<span title="{{ row.period }} · {{ code }}{% if hit %} 已开{% else %} 未开{% endif %}{% if repeat %} · 上期重号{% endif %}" aria-label="{{ row.period }} · {{ code }}{% if hit %} 已开{% else %} 未开{% endif %}{% if repeat %} · 上期重号{% endif %}" style="display:grid;place-items:center;min-width:0;height:18px;border-radius:4px;font:800 9px/1 'SF Mono',monospace;color:{% if hit %}white{% else %}transparent{% endif %};background:{% if repeat %}linear-gradient(180deg,#7c3aed,#4338ca){% elif hit %}linear-gradient(180deg,#38bdf8,#0f766e){% else %}rgba(16,24,40,.095){% endif %};box-shadow:{% if hit %}0 3px 9px rgba(14,116,144,.20){% else %}inset 0 0 0 1px rgba(16,24,40,.035){% endif %};">{% if hit %}{{ code }}{% endif %}</span>{% endfor %}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span class="footnote-text">近5期重复出现</span>{% if trend.hot_numbers %}{% for item in trend.hot_numbers %}<span class="tag tag-research">{{ item.value }}×{{ item.count }}</span>{% endfor %}{% else %}<span class="footnote-text">暂无重复号</span>{% endif %}</div>
+  </article>
+</section>
+{% endif %}
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline"><h2><i class="ph ph-arrow-square-out"></i> 详细入口</h2><span class="tag tag-neutral">报告页</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;"><a class="btn-glass" href="/reconciliation"><i class="ph ph-scales"></i><span>完整对账</span></a><a class="btn-glass" href="/forward_rule_pipeline"><i class="ph ph-flow-arrow"></i><span>规则页</span></a><a class="btn-glass" href="/model"><i class="ph ph-database"></i><span>基模状态</span></a></div>
+  </article>
+</section>
+{% endblock %}

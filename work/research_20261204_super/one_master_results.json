@@ -1,0 +1,631 @@
+{
+  "elapsed_seconds": 227.56,
+  "one_master_metrics": {
+    "pick3_nested": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 0.7302697302697303,
+        "hit_z": -0.8430570818235107,
+        "rtp": 0.6718281718281718,
+        "rtp_without_largest": 0.6458541458541458,
+        "largest_payout": 52.0,
+        "phase_profit_rate": 0.30303030303030304,
+        "histogram": [
+          427,
+          436,
+          119,
+          19
+        ]
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 0.8201892744479495,
+        "hit_z": 1.6877468413656933,
+        "rtp": 0.9747634069400631,
+        "rtp_without_largest": 0.8927444794952681,
+        "largest_payout": 52.0,
+        "phase_profit_rate": 0.5,
+        "histogram": [
+          125,
+          133,
+          50,
+          9
+        ]
+      },
+      "full_1318": {
+        "n": 1318,
+        "mean_hits": 0.7518968133535661,
+        "hit_z": 0.09300134366722333,
+        "rtp": 0.7446889226100152,
+        "rtp_without_largest": 0.7249620637329287,
+        "largest_payout": 52.0,
+        "phase_profit_rate": 0.32558139534883723,
+        "histogram": [
+          552,
+          569,
+          169,
+          28
+        ]
+      }
+    },
+    "pick4_nested": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 0.987012987012987,
+        "hit_z": -0.48372934178044175,
+        "rtp": 0.44755244755244755,
+        "rtp_without_largest": 0.4010989010989011,
+        "largest_payout": 93.0,
+        "phase_profit_rate": 0.030303030303030304,
+        "histogram": [
+          300,
+          465,
+          186,
+          49,
+          1
+        ]
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.0630914826498423,
+        "hit_z": 1.322441539096895,
+        "rtp": 0.6088328075709779,
+        "rtp_without_largest": 0.46214511041009465,
+        "largest_payout": 93.0,
+        "phase_profit_rate": 0.1,
+        "histogram": [
+          87,
+          144,
+          66,
+          19,
+          1
+        ]
+      },
+      "full_1318": {
+        "n": 1318,
+        "mean_hits": 1.005311077389985,
+        "hit_z": 0.22699508444564698,
+        "rtp": 0.48634294385432475,
+        "rtp_without_largest": 0.45106221547799696,
+        "largest_payout": 93.0,
+        "phase_profit_rate": 0.046511627906976744,
+        "histogram": [
+          387,
+          609,
+          252,
+          68,
+          2
+        ]
+      }
+    },
+    "pick5_cover6_nested": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4615384615384615,
+        "hit_z": -1.1854005252126436,
+        "rtp": 0.37487512487512487,
+        "rtp_without_largest": 0.2833000333000333,
+        "largest_payout": 1100.0,
+        "phase_profit_rate": 0.06060606060606061,
+        "histogram": [
+          168,
+          378,
+          307,
+          123,
+          23,
+          2,
+          0
+        ]
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.6277602523659307,
+        "hit_z": 2.215882954175186,
+        "rtp": 0.8338590956887487,
+        "rtp_without_largest": 0.544689800210305,
+        "largest_payout": 1100.0,
+        "phase_profit_rate": 0.2,
+        "histogram": [
+          44,
+          110,
+          96,
+          56,
+          9,
+          2,
+          0
+        ]
+      },
+      "full_1318": {
+        "n": 1318,
+        "mean_hits": 1.5015174506828528,
+        "hit_z": 0.05366531897930045,
+        "rtp": 0.48526808295397067,
+        "rtp_without_largest": 0.41571825998988365,
+        "largest_payout": 1100.0,
+        "phase_profit_rate": 0.09302325581395349,
+        "histogram": [
+          212,
+          488,
+          403,
+          179,
+          32,
+          4,
+          0
+        ]
+      }
+    },
+    "pick10_nested": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 2.4555444555444557,
+        "hit_z": -1.0912062928650614,
+        "rtp": 0.23026973026973027,
+        "rtp_without_largest": 0.1903096903096903,
+        "largest_payout": 80.0,
+        "phase_profit_rate": 0.06060606060606061,
+        "histogram": [
+          52,
+          172,
+          324,
+          251,
+          145,
+          39,
+          16,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 2.668769716088328,
+        "hit_z": 2.331245659335377,
+        "rtp": 1.4321766561514195,
+        "rtp_without_largest": 0.29652996845425866,
+        "largest_payout": 720.0,
+        "phase_profit_rate": 0.2,
+        "histogram": [
+          11,
+          53,
+          80,
+          97,
+          50,
+          17,
+          7,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "full_1318": {
+        "n": 1318,
+        "mean_hits": 2.5068285280728375,
+        "hit_z": 0.19233073616707905,
+        "rtp": 0.5193474962063733,
+        "rtp_without_largest": 0.24620637329286799,
+        "largest_payout": 720.0,
+        "phase_profit_rate": 0.09302325581395349,
+        "histogram": [
+          63,
+          225,
+          404,
+          348,
+          195,
+          56,
+          23,
+          3,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "pick10_nonmonotone": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 2.4555444555444557,
+        "hit_z": -1.0912062928650614,
+        "rtp": 0.23026973026973027,
+        "rtp_without_largest": 0.1903096903096903,
+        "largest_payout": 80.0,
+        "phase_profit_rate": 0.06060606060606061,
+        "histogram": [
+          52,
+          172,
+          324,
+          251,
+          145,
+          39,
+          16,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 2.668769716088328,
+        "hit_z": 2.331245659335377,
+        "rtp": 1.4321766561514195,
+        "rtp_without_largest": 0.29652996845425866,
+        "largest_payout": 720.0,
+        "phase_profit_rate": 0.2,
+        "histogram": [
+          11,
+          53,
+          80,
+          97,
+          50,
+          17,
+          7,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "full_1318": {
+        "n": 1318,
+        "mean_hits": 2.5068285280728375,
+        "hit_z": 0.19233073616707905,
+        "rtp": 0.5193474962063733,
+        "rtp_without_largest": 0.24620637329286799,
+        "largest_payout": 720.0,
+        "phase_profit_rate": 0.09302325581395349,
+        "histogram": [
+          63,
+          225,
+          404,
+          348,
+          195,
+          56,
+          23,
+          3,
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "covering_comparison_2026": {
+    "wheel6_12yuan": {
+      "n_draws": 317,
+      "any_prize_rate": 0.2113564668769716,
+      "rtp": 0.8338590956887487,
+      "rtp_without_largest": 0.544689800210305,
+      "largest_payout": 1100.0,
+      "ge50_rate": 0.03470031545741325,
+      "ge1000_count": 2,
+      "stage_profit_rate": 0.2
+    },
+    "orthogonal9_cover6_12yuan": {
+      "n_draws": 317,
+      "any_prize_rate": 0.35331230283911674,
+      "rtp": 1.101472134595163,
+      "rtp_without_largest": 0.8264984227129337,
+      "largest_payout": 1046.0,
+      "ge50_rate": 0.01892744479495268,
+      "ge1000_count": 3,
+      "stage_profit_rate": 0.3
+    },
+    "disjoint30_indep6_12yuan": {
+      "n_draws": 317,
+      "any_prize_rate": 0.5583596214511041,
+      "rtp": 0.5646687697160884,
+      "rtp_without_largest": 0.3009989484752892,
+      "largest_payout": 1003.0,
+      "ge50_rate": 0.0031545741324921135,
+      "ge1000_count": 1,
+      "stage_profit_rate": 0.1
+    }
+  },
+  "covering_comparison_full1318": {
+    "wheel6_12yuan": {
+      "n_draws": 1318,
+      "any_prize_rate": 0.1631259484066768,
+      "rtp": 0.48526808295397067,
+      "rtp_without_largest": 0.41571825998988365,
+      "largest_payout": 1100.0,
+      "ge50_rate": 0.027314112291350532,
+      "ge1000_count": 4,
+      "stage_profit_rate": 0.09302325581395349
+    },
+    "orthogonal9_cover6_12yuan": {
+      "n_draws": 1318,
+      "any_prize_rate": 0.3088012139605463,
+      "rtp": 0.44688922610015175,
+      "rtp_without_largest": 0.38075366717248355,
+      "largest_payout": 1046.0,
+      "ge50_rate": 0.009863429438543247,
+      "ge1000_count": 3,
+      "stage_profit_rate": 0.06976744186046512
+    },
+    "disjoint30_indep6_12yuan": {
+      "n_draws": 1318,
+      "any_prize_rate": 0.5022761760242792,
+      "rtp": 0.6281613555892767,
+      "rtp_without_largest": 0.5636697015680324,
+      "largest_payout": 1020.0,
+      "ge50_rate": 0.004552352048558422,
+      "ge1000_count": 6,
+      "stage_profit_rate": 0.11627906976744186
+    }
+  },
+  "creative_stage_strategies": {
+    "theoretical_uniform_prob": {
+      "hardcap360_plus24": 0.6066649951860653,
+      "dual_engine_keep_pick5_plus20": 0.5510855317482317
+    },
+    "all_43_stages": {
+      "n_stages": 43,
+      "onemaster_hardcap360_plus24": {
+        "stage_profit_rate": 0.6744186046511628,
+        "mean_net": -67.09302325581395,
+        "median_net": 25.0,
+        "mean_staked": 183.8139534883721,
+        "max_staked": 360.0,
+        "realized_rtp": 0.634994939271255
+      },
+      "strategyB_regime_gated_hardcap360_plus24": {
+        "stage_profit_rate": 0.6744186046511628,
+        "mean_net": -64.27906976744185,
+        "median_net": 25.0,
+        "mean_staked": 179.25581395348837,
+        "max_staked": 360.0,
+        "realized_rtp": 0.6414115204981837
+      },
+      "strategyC_dual_engine_keep_pick5_plus20": {
+        "stage_profit_rate": 0.6046511627906976,
+        "mean_net": -77.79069767441861,
+        "median_net": 25.0,
+        "mean_staked": 198.97674418604652,
+        "max_staked": 360.0,
+        "realized_rtp": 0.6090462833099579
+      }
+    },
+    "2026_10_stages": {
+      "n_stages": 10,
+      "onemaster_hardcap360_plus24": {
+        "stage_profit_rate": 0.8,
+        "mean_net": -15.8,
+        "median_net": 46.0,
+        "mean_staked": 98.0,
+        "max_staked": 360.0,
+        "realized_rtp": 0.8387755102040816
+      },
+      "strategyB_regime_gated_hardcap360_plus24": {
+        "stage_profit_rate": 0.7,
+        "mean_net": -33.8,
+        "median_net": 37.0,
+        "mean_staked": 132.0,
+        "max_staked": 360.0,
+        "realized_rtp": 0.7439393939393939
+      },
+      "strategyC_dual_engine_keep_pick5_plus20": {
+        "stage_profit_rate": 0.7,
+        "mean_net": -57.7,
+        "median_net": 29.0,
+        "mean_staked": 151.2,
+        "max_staked": 360.0,
+        "realized_rtp": 0.6183862433862434
+      }
+    }
+  },
+  "out_of_cutoff_2026318_2026323": {
+    "periods": [
+      "2026318",
+      "2026319",
+      "2026320",
+      "2026321",
+      "2026322",
+      "2026323"
+    ],
+    "pick3": {
+      "n": 6,
+      "mean_hits": 1.1666666666666667,
+      "hit_z": 1.3783874273773322,
+      "rtp": 0.5,
+      "rtp_without_largest": 0.25,
+      "largest_payout": 3.0,
+      "phase_profit_rate": null,
+      "histogram": [
+        1,
+        3,
+        2,
+        0
+      ]
+    },
+    "pick4": {
+      "n": 6,
+      "mean_hits": 1.3333333333333333,
+      "hit_z": 0.9612370197756296,
+      "rtp": 0.5,
+      "rtp_without_largest": 0.25,
+      "largest_payout": 3.0,
+      "phase_profit_rate": null,
+      "histogram": [
+        0,
+        4,
+        2,
+        0,
+        0
+      ]
+    },
+    "pick5_cover6": {
+      "n": 6,
+      "mean_hits": 1.6666666666666667,
+      "hit_z": 0.39769103354005636,
+      "rtp": 0.125,
+      "rtp_without_largest": 0.0,
+      "largest_payout": 9.0,
+      "phase_profit_rate": null,
+      "histogram": [
+        0,
+        3,
+        2,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "pick10": {
+      "n": 6,
+      "mean_hits": 2.3333333333333335,
+      "hit_z": -0.31672931711077856,
+      "rtp": 0.0,
+      "rtp_without_largest": 0.0,
+      "largest_payout": 0.0,
+      "phase_profit_rate": null,
+      "histogram": [
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "covering9_12yuan": {
+      "n_draws": 6,
+      "any_prize_rate": 0.3333333333333333,
+      "rtp": 0.3611111111111111,
+      "rtp_without_largest": 0.041666666666666664,
+      "largest_payout": 23.0,
+      "ge50_rate": 0.0,
+      "ge1000_count": 0,
+      "stage_profit_rate": null
+    }
+  },
+  "today_unified_master_panel": {
+    "target_period": "2026324",
+    "target_date": "2026-12-04",
+    "online_learned_weights": {
+      "core_sources_Fusion_BOCPD_SetNet_Ridge": [
+        0.2695,
+        0.2911,
+        0.2295,
+        0.21
+      ],
+      "cold_sources_Cold80_Cold50_Cold365": [
+        0.2649,
+        0.3327,
+        0.4024
+      ]
+    },
+    "regime_gate_today": {
+      "bocpd_dispersion": 0.03967,
+      "trailing60_q30_threshold": 0.02443,
+      "gate_signal": "ACTIVE (信号分化度高于30%分位，正常执行阶段计划)"
+    },
+    "ONE_MASTER_CHAIN_10": [
+      9,
+      8,
+      20,
+      53,
+      25,
+      29,
+      45,
+      59,
+      10,
+      35
+    ],
+    "pick3_only_one": [
+      8,
+      9,
+      20
+    ],
+    "pick4_only_one": [
+      8,
+      9,
+      20,
+      53
+    ],
+    "pick5_wheel6_only_one": [
+      8,
+      9,
+      20,
+      25,
+      29,
+      53
+    ],
+    "pick5_orthogonal9_6tickets_12yuan": {
+      "pool9": [
+        8,
+        9,
+        10,
+        20,
+        25,
+        29,
+        45,
+        53,
+        59
+      ],
+      "tickets_6x2yuan": [
+        [
+          8,
+          9,
+          20,
+          25,
+          53
+        ],
+        [
+          8,
+          9,
+          29,
+          45,
+          59
+        ],
+        [
+          9,
+          10,
+          20,
+          29,
+          45
+        ],
+        [
+          8,
+          10,
+          20,
+          53,
+          59
+        ],
+        [
+          9,
+          10,
+          25,
+          29,
+          53
+        ],
+        [
+          8,
+          20,
+          25,
+          45,
+          59
+        ]
+      ]
+    },
+    "pick10_only_one": [
+      8,
+      9,
+      10,
+      20,
+      25,
+      29,
+      35,
+      45,
+      53,
+      59
+    ]
+  }
+}

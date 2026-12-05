@@ -1,0 +1,95 @@
+{
+  "home321": {
+    "n": 1318,
+    "rtp": 1.3364314618108244,
+    "p_ge6": 0.0015174506828528073,
+    "hit6_periods": [
+      "2023101",
+      "2025041"
+    ],
+    "without_largest": 0.9570687910976227,
+    "without_two_largest": 0.5777061203844208
+  },
+  "fusion6": {
+    "n": 1318,
+    "rtp": 0.28547040971168436,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.21592058674759737,
+    "without_two_largest": 0.21263277693474963
+  },
+  "no_cold_501": {
+    "n": 1318,
+    "rtp": 0.3547673242286292,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.28521750126454226,
+    "without_two_largest": 0.21566767830045525
+  },
+  "no_residual_420": {
+    "n": 1318,
+    "rtp": 0.7751643904906423,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.7056145675265554,
+    "without_two_largest": 0.6360647445624684
+  },
+  "cold_placebo321": {
+    "n": 1318,
+    "rtp": 0.6479514415781487,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.5784016186140617,
+    "without_two_largest": 0.5088517956499747
+  },
+  "residual_placebo321": {
+    "n": 1318,
+    "rtp": 0.6454223571067274,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.5758725341426404,
+    "without_two_largest": 0.5063227111785533
+  },
+  "probability_residual321": {
+    "n": 1318,
+    "rtp": 0.7295144157814871,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.6599645928174,
+    "without_two_largest": 0.5904147698533131
+  },
+  "cold365_321": {
+    "n": 1318,
+    "rtp": 0.5942716236722306,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.5247218007081437,
+    "without_two_largest": 0.45517197774405666
+  },
+  "linear_pool321": {
+    "n": 1318,
+    "rtp": 0.5113176530096105,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.4417678300455235,
+    "without_two_largest": 0.37221800708143654
+  },
+  "tree_pool321": {
+    "n": 1318,
+    "rtp": 1.0966110268082954,
+    "p_ge6": 0.0007587253414264037,
+    "hit6_periods": [
+      "2025205"
+    ],
+    "without_largest": 0.7172483560950936,
+    "without_two_largest": 0.6476985331310066
+  },
+  "adaptive_pool321": {
+    "n": 1318,
+    "rtp": 0.5304754678806272,
+    "p_ge6": 0.0,
+    "hit6_periods": [],
+    "without_largest": 0.4609256449165402,
+    "without_two_largest": 0.3913758219524532
+  }
+}

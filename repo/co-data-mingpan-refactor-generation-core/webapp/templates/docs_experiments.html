@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · LotteryGPT{% endblock %}
+{% block content %}
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-promoted"><i class="ph-fill ph-flask"></i> 项目文档</span>
+    <span>源文件 <code>{{ source_file }}</code></span>
+    <span>· 22 个 Stage 全景</span>
+  </div>
+  <h1>{{ page_title }}</h1>
+  <p class="subhead" style="font-size:14px;">{{ page_subtitle }}</p>
+</section>
+
+<section class="material-thick depth-2 card" style="margin-bottom:18px;">
+  <div class="card-topline">
+    <h2><i class="ph ph-flow-arrow"></i> 当前主链 · 每天预测从这条链产出</h2>
+    <span class="tag tag-promoted">production</span>
+  </div>
+  <div class="main-chain">
+    {% for label, desc, _ in summary.main_chain %}
+    <div class="main-chain-step">
+      <div class="step-number">{{ loop.index }}</div>
+      <div class="step-body">
+        <strong>{{ label }}</strong>
+        <span class="subhead">{{ desc }}</span>
+      </div>
+      {% if not loop.last %}<i class="ph ph-arrow-down step-arrow"></i>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>Stage 状态全景</h2>
+    <p>所有阶段实验 · 按生命周期分组着色</p>
+  </div>
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3 style="color:var(--positive);"><i class="ph-fill ph-check-circle"></i> 已上线（Promoted）</h3>
+        <span class="tag tag-success">{{ summary.promoted_stages|length }} 个</span>
+      </div>
+      <p class="footnote-text">当前在生产环境运行，影响每日预测输出。</p>
+      <div class="stage-list">
+        {% for code, desc in summary.promoted_stages %}
+        <div class="stage-pill is-promoted">
+          <span class="stage-code">{{ code }}</span>
+          <span class="stage-desc">{{ desc }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3 style="color:var(--shadow-color);"><i class="ph ph-moon-stars"></i> 影子候选（Shadow）</h3>
+        <span class="tag tag-shadow">{{ summary.shadow_stages|length }} 个</span>
+      </div>
+      <p class="footnote-text">paper-trade 中，≥20 期且 5 项 Gate 全过才能 promote。</p>
+      <div class="stage-list">
+        {% for code, desc in summary.shadow_stages %}
+        <div class="stage-pill is-shadow">
+          <span class="stage-code">{{ code }}</span>
+          <span class="stage-desc">{{ desc }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2 style="color:var(--negative);"><i class="ph-fill ph-x-circle"></i> 已证伪信号清单</h2>
+    <p>这些方向已被严格统计检验否决，<strong>请勿重做</strong></p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <p class="footnote-text" style="margin-bottom:14px;">
+      所有否决都基于 walk-forward OOS + paired bootstrap（n_boot=5000），不是单次 in-sample 评估。
+      若有新信号想测试，先回查这张表 + 数学下界，避免重复踩坑。
+    </p>
+    <div class="falsified-grid">
+      {% for f in summary.falsified %}
+      <div class="falsified-item">
+        <div class="falsified-name">
+          <i class="ph-fill ph-prohibit-inset"></i>
+          <strong>{{ f.name }}</strong>
+        </div>
+        <dl>
+          <div><dt>证伪手段</dt><dd>{{ f.by }}</dd></div>
+          <div><dt>结论</dt><dd>{{ f.conclusion }}</dd></div>
+        </dl>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2><i class="ph ph-function"></i> 数学下界 / 不可绕过事实</h2>
+    <p>这些数字是物理常量，任何"算法优化"都改不动</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div class="math-grid">
+      {% for label, value in summary.math_facts %}
+      <div class="math-fact">
+        <div class="math-label">{{ label }}</div>
+        <div class="math-value">{{ value }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2 style="color:var(--warning);"><i class="ph-fill ph-warning-octagon"></i> "DO NOT" 清单</h2>
+    <p>避免重复踩坑的硬规则</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div class="donot-list">
+      {% for rule, why in summary.do_not %}
+      <div class="donot-row">
+        <i class="ph-fill ph-prohibit"></i>
+        <div>
+          <strong>{{ rule }}</strong>
+          <span class="subhead">原因：{{ why }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="docs-layout" style="margin-top:24px;">
+  <aside class="docs-toc material-regular depth-1">
+    <header>
+      <i class="ph ph-list-bullets"></i>
+      <span>原文目录</span>
+    </header>
+    <nav id="docs-toc-nav">
+      {% if toc %}
+      <ul class="docs-toc-list">
+        {% for h in toc if h.level <= 3 %}
+        <li class="docs-toc-l{{ h.level }}"><a href="#{{ h.slug }}">{{ h.text }}</a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="docs-toc-empty">无目录</p>
+      {% endif %}
+    </nav>
+  </aside>
+
+  <article class="material-regular depth-1 card docs-body" id="docs-body">
+    {{ body | safe }}
+  </article>
+</section>
+
+<section class="docs-foot material-thin">
+  <div>
+    <span class="footnote">
+      <i class="ph ph-floppy-disk"></i>
+      源文件: <code>{{ source_file }}</code>
+    </span>
+    <span class="footnote">
+      <i class="ph ph-info"></i>
+      新 Stage promoted / falsified 后请在 markdown 追加一行
+    </span>
+  </div>
+  <a href="/docs/spec" class="btn-plain">
+    <i class="ph ph-book"></i><span>查看项目说明书 →</span>
+  </a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/docs.js"></script>
+{% endblock %}

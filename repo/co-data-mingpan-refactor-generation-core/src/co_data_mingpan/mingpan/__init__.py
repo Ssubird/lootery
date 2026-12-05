@@ -1,0 +1,2 @@
+"""Mingpan chart generation services."""
+

@@ -1,0 +1,249 @@
+{
+  "settled": [
+    {
+      "target": "2026321",
+      "track": "pick3__conditional_set_attention",
+      "hits": 1,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick3__same_attention_listwise_control",
+      "hits": 1,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick3__cardinality_bayes_switch",
+      "hits": 2,
+      "cost": 2,
+      "payout": 3.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick3__payout_adaptive_hybrid",
+      "hits": 2,
+      "cost": 2,
+      "payout": 3.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick4__conditional_set_attention",
+      "hits": 1,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick4__same_attention_listwise_control",
+      "hits": 1,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick4__cardinality_bayes_switch",
+      "hits": 2,
+      "cost": 2,
+      "payout": 3.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick4__payout_adaptive_hybrid",
+      "hits": 2,
+      "cost": 2,
+      "payout": 3.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick5_cover6__conditional_set_attention",
+      "hits": 1,
+      "cost": 12,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick5_cover6__same_attention_listwise_control",
+      "hits": 1,
+      "cost": 12,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick5_cover6__cardinality_bayes_switch",
+      "hits": 2,
+      "cost": 12,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick5_cover6__payout_adaptive_hybrid",
+      "hits": 2,
+      "cost": 12,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick10__conditional_set_attention",
+      "hits": 2,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick10__same_attention_listwise_control",
+      "hits": 2,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick10__cardinality_bayes_switch",
+      "hits": 3,
+      "cost": 2,
+      "payout": 0.0
+    },
+    {
+      "target": "2026321",
+      "track": "pick10__payout_adaptive_hybrid",
+      "hits": 3,
+      "cost": 2,
+      "payout": 0.0
+    }
+  ],
+  "tracks": {
+    "pick3__conditional_set_attention": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": -7.771561172376096e-16,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick3__same_attention_listwise_control": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": -7.771561172376096e-16,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick3__cardinality_bayes_switch": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 3.0,
+      "log_e": 0.06442578189097325,
+      "net": 1.0,
+      "rtp": 1.5
+    },
+    "pick3__payout_adaptive_hybrid": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 3.0,
+      "log_e": 0.028081279019172012,
+      "net": 1.0,
+      "rtp": 1.5
+    },
+    "pick4__conditional_set_attention": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": -4.884981308350689e-15,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick4__same_attention_listwise_control": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": -4.884981308350689e-15,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick4__cardinality_bayes_switch": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 3.0,
+      "log_e": 0.04935101299251787,
+      "net": 1.0,
+      "rtp": 1.5
+    },
+    "pick4__payout_adaptive_hybrid": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 3.0,
+      "log_e": 0.010315875629111515,
+      "net": 1.0,
+      "rtp": 1.5
+    },
+    "pick5_cover6__conditional_set_attention": {
+      "n": 1,
+      "cost": 12.0,
+      "payout": 0.0,
+      "log_e": -4.6629367034256575e-15,
+      "net": -12.0,
+      "rtp": 0.0
+    },
+    "pick5_cover6__same_attention_listwise_control": {
+      "n": 1,
+      "cost": 12.0,
+      "payout": 0.0,
+      "log_e": -4.6629367034256575e-15,
+      "net": -12.0,
+      "rtp": 0.0
+    },
+    "pick5_cover6__cardinality_bayes_switch": {
+      "n": 1,
+      "cost": 12.0,
+      "payout": 0.0,
+      "log_e": 0.021455089243273218,
+      "net": -12.0,
+      "rtp": 0.0
+    },
+    "pick5_cover6__payout_adaptive_hybrid": {
+      "n": 1,
+      "cost": 12.0,
+      "payout": 0.0,
+      "log_e": 0.007448479913911177,
+      "net": -12.0,
+      "rtp": 0.0
+    },
+    "pick10__conditional_set_attention": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": -4.440892098500626e-16,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick10__same_attention_listwise_control": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": -4.440892098500626e-16,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick10__cardinality_bayes_switch": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": 0.018812330681114986,
+      "net": -2.0,
+      "rtp": 0.0
+    },
+    "pick10__payout_adaptive_hybrid": {
+      "n": 1,
+      "cost": 2.0,
+      "payout": 0.0,
+      "log_e": 0.007030957298481688,
+      "net": -2.0,
+      "rtp": 0.0
+    }
+  },
+  "family_mixture_log_e": 0.013113228353408807,
+  "family_mixture_e": 1.013199583785657,
+  "label": "paper predictions; an e-value tests uniform hits, not profitability; timestamps are locally recorded"
+}

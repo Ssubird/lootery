@@ -1,0 +1,50 @@
+[
+  {
+    "target": "2026318",
+    "track": "champion",
+    "written": "2026-11-28T01:00:04",
+    "top5_hits": 3
+  },
+  {
+    "target": "2026318",
+    "track": "adaptive",
+    "written": "2026-11-28T01:04:43",
+    "top5_hits": 1
+  },
+  {
+    "target": "2026318",
+    "track": "behind365",
+    "written": "2026-11-28T01:12:40",
+    "top5_hits": 1
+  },
+  {
+    "target": "2026318",
+    "track": "autostage",
+    "written": "2026-11-28T02:04:38",
+    "plays": {
+      "选5 六码复式": {
+        "hits": 1,
+        "payout": 0.0,
+        "cost": 12
+      },
+      "选4 单注": {
+        "hits": 1,
+        "payout": 0.0,
+        "cost": 2
+      },
+      "选3 单注": {
+        "hits": 2,
+        "payout": 3.0,
+        "cost": 2
+      },
+      "选10 单注": {
+        "hits": 3,
+        "payout": 0.0,
+        "cost": 2
+      }
+    },
+    "cost": 18,
+    "payout": 3.0,
+    "net": -15.0
+  }
+]

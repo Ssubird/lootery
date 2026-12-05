@@ -1,0 +1,241 @@
+{
+ "logit_C0.02_wall": {
+  "kind": "logit",
+  "C": 0.02,
+  "window": null
+ },
+ "logit_C0.02_w300": {
+  "kind": "logit",
+  "C": 0.02,
+  "window": 300
+ },
+ "logit_C1.0_wall": {
+  "kind": "logit",
+  "C": 1.0,
+  "window": null
+ },
+ "online_0.002": {
+  "kind": "online_logit",
+  "lr": 0.002
+ },
+ "online_0.02": {
+  "kind": "online_logit",
+  "lr": 0.02
+ },
+ "lgb00": {
+  "kind": "lgb",
+  "objective": "rank",
+  "n_estimators": 120,
+  "learning_rate": 0.02,
+  "num_leaves": 7,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 50.0,
+  "features": "base",
+  "window": 200
+ },
+ "lgb01": {
+  "kind": "lgb",
+  "objective": "rank",
+  "n_estimators": 200,
+  "learning_rate": 0.02,
+  "num_leaves": 15,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 50.0,
+  "features": "new",
+  "window": 800
+ },
+ "lgb02": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 120,
+  "learning_rate": 0.02,
+  "num_leaves": 7,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 1.0,
+  "features": "new",
+  "window": 200
+ },
+ "lgb03": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 120,
+  "learning_rate": 0.02,
+  "num_leaves": 15,
+  "min_child_samples": 100,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 50.0,
+  "features": "base",
+  "window": 200
+ },
+ "lgb04": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 120,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 50.0,
+  "features": "all",
+  "window": 400
+ },
+ "lgb05": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 120,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "features": "new",
+  "window": 400
+ },
+ "lgb06": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 60,
+  "learning_rate": 0.02,
+  "num_leaves": 7,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 50.0,
+  "features": "base",
+  "window": 200
+ },
+ "lgb07": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 60,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 100,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 10.0,
+  "features": "new",
+  "window": 800
+ },
+ "lgb08": {
+  "kind": "lgb",
+  "objective": "rank",
+  "n_estimators": 60,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 10.0,
+  "features": "project",
+  "window": 400
+ },
+ "lgb09": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 120,
+  "learning_rate": 0.05,
+  "num_leaves": 7,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 1.0,
+  "features": "project",
+  "window": null
+ },
+ "lgb10": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 60,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "features": "project",
+  "window": null
+ },
+ "lgb11": {
+  "kind": "lgb",
+  "objective": "rank",
+  "n_estimators": 200,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 1.0,
+  "features": "new",
+  "window": 200
+ },
+ "lgb12": {
+  "kind": "lgb",
+  "objective": "rank",
+  "n_estimators": 60,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 10.0,
+  "features": "all",
+  "window": null
+ },
+ "lgb13": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 60,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 50.0,
+  "features": "all",
+  "window": null
+ },
+ "lgb14": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 120,
+  "learning_rate": 0.05,
+  "num_leaves": 7,
+  "min_child_samples": 100,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 10.0,
+  "features": "base",
+  "window": null
+ },
+ "lgb15": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 200,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 10.0,
+  "features": "base",
+  "window": null
+ },
+ "lgb16": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 60,
+  "learning_rate": 0.02,
+  "num_leaves": 31,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.5,
+  "reg_lambda": 1.0,
+  "features": "project",
+  "window": null
+ },
+ "lgb17": {
+  "kind": "lgb",
+  "objective": "binary",
+  "n_estimators": 200,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 300,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 50.0,
+  "features": "all",
+  "window": null
+ }
+}

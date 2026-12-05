@@ -1,0 +1,44 @@
+paths:
+  raw_history: data/sample/keno8_history.sample.json
+  predict_data: data/predict/keno8_predict_data.sample.generated.json
+  charts_lite: data/sample/keno8_charts_lite.sample.json
+  charts_full: data/sample/keno8_charts_full.sample.json
+  interim_charts: data/sample/keno8_charts_lite.sample.json
+  reports_dir: reports
+  codex_stage2_reports_dir: reports/archive_inputs/codex_stage2
+  archive_daily_report: reports/archive_inputs/keno8_daily_prediction_report.json
+  archive_daily_history_dir: reports/archive_inputs/daily_history
+  archive_three_line_report: reports/archive_inputs/keno8_mingpan12_data_line_fusion.json
+  next_chart: data/predict/keno8_next_chart.sample.generated.json
+  generated_charts_full: data/full/keno8_charts_full.json
+  generated_charts_lite: data/full/keno8_charts_lite.json
+  iztro_root: vendor/iztro
+features:
+  enabled_sources:
+    - mingpan
+    - codex_stage2
+    - cold
+    - state
+    - residual
+fusion:
+  validation_window: 40
+  selection_window: 16
+three_lines:
+  mode: archive
+  archive:
+    role: production
+evaluation:
+  lockbox:
+    size: 20
+    audit_log: logs/lockbox_audit.sample.jsonl
+  calibration:
+    holdout_size: 5
+    ece_threshold: 0.20
+    relative_limit: 1.50
+    bins: 5
+mingpan:
+  time_index: 11
+  gender: male
+  calendar: solar
+  language: zh-CN
+  astro_type: heaven

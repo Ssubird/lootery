@@ -1,0 +1,41 @@
+name: evidence-boundaries
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install package and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Evidence boundary tests
+        run: >-
+          python -m pytest -q
+          tests/test_analysis_refresh_pipeline.py
+          tests/test_daily_decision_gate.py
+          tests/test_evaluation_safety.py
+          tests/test_experiment_manifest.py
+          tests/test_lockbox_evidence.py
+          tests/test_source_set_metadata.py
+          tests/test_generation_domain.py
+          tests/test_gated_history_boundary.py
+          tests/test_fixed_lambda_source_weighting.py
+          tests/test_non_inferiority.py
+          tests/test_no_new_stage_filenames.py
+          tests/test_reconcile_prediction_artifacts.py
+          tests/test_reconcile_fusion_lines.py
+          tests/test_stage_aliases.py
+          tests/test_focused_anchor_model.py
+          tests/webapp/test_reconciliation_overview.py
+          tests/webapp/test_worker_derivative_refresh.py
+      - name: Compile production sources
+        run: python -m compileall -q src scripts
+      - name: Check whitespace
+        run: git diff --check

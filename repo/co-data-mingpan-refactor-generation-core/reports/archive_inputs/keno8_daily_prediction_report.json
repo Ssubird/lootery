@@ -1,0 +1,5015 @@
+{
+  "generated_at": "2026-05-12 09:51:40",
+  "target": {
+    "period": "2026122",
+    "date": "2026-05-12",
+    "chineseDate": "丙午 癸巳 丙戌 己亥",
+    "daily_energy": {
+      "stem": "丙",
+      "branch": "戌",
+      "mutagen": [
+        "天同",
+        "天机",
+        "文昌",
+        "廉贞"
+      ]
+    },
+    "hourly_energy": {
+      "stem": "己",
+      "branch": "亥",
+      "mutagen": [
+        "武曲",
+        "贪狼",
+        "天梁",
+        "文曲"
+      ]
+    }
+  },
+  "data_scope": {
+    "history_count": 1932,
+    "same_chart_count": 31,
+    "same_mutagen_count": 194,
+    "primary_tails": [
+      5,
+      1,
+      3
+    ],
+    "drift_tails": [
+      6,
+      2,
+      4
+    ]
+  },
+  "three_lines": [
+    {
+      "key": "mingpan",
+      "label": "命盘线",
+      "pool12": [
+        65,
+        43,
+        5,
+        14,
+        27,
+        36,
+        50,
+        6,
+        1,
+        32,
+        3,
+        4
+      ],
+      "pick5": [
+        65,
+        43,
+        5,
+        14,
+        27
+      ],
+      "validation": {
+        "n": 40,
+        "avg": 3.375,
+        "ge3": 32,
+        "ge4": 17,
+        "ge5": 6,
+        "zero": 0,
+        "min": 1,
+        "max": 6,
+        "hit_rate": 1.0,
+        "all_hit": true,
+        "exact": {
+          "1": 2,
+          "2": 6,
+          "3": 15,
+          "4": 11,
+          "5": 4,
+          "6": 2
+        }
+      },
+      "calibration": {
+        "n": 60,
+        "avg": 3.0167,
+        "ge3": 39,
+        "ge4": 22,
+        "ge5": 8,
+        "zero": 0,
+        "min": 1,
+        "max": 6,
+        "hit_rate": 1.0,
+        "all_hit": true,
+        "exact": {
+          "1": 10,
+          "2": 11,
+          "3": 17,
+          "4": 14,
+          "5": 6,
+          "6": 2
+        }
+      }
+    },
+    {
+      "key": "data",
+      "label": "数据线",
+      "pool12": [
+        18,
+        8,
+        9,
+        69,
+        19,
+        39,
+        20,
+        48,
+        33,
+        7,
+        1,
+        2
+      ],
+      "pick5": [
+        18,
+        8,
+        9,
+        69,
+        19
+      ],
+      "validation": {
+        "n": 40,
+        "avg": 3.6,
+        "ge3": 31,
+        "ge4": 22,
+        "ge5": 9,
+        "zero": 0,
+        "min": 1,
+        "max": 6,
+        "hit_rate": 1.0,
+        "all_hit": true,
+        "exact": {
+          "1": 1,
+          "2": 8,
+          "3": 9,
+          "4": 13,
+          "5": 6,
+          "6": 3
+        }
+      },
+      "calibration": {
+        "n": 60,
+        "avg": 3.8833,
+        "ge3": 47,
+        "ge4": 34,
+        "ge5": 20,
+        "zero": 1,
+        "min": 0,
+        "max": 10,
+        "hit_rate": 0.9833,
+        "all_hit": false,
+        "exact": {
+          "0": 1,
+          "1": 4,
+          "2": 8,
+          "3": 13,
+          "4": 14,
+          "5": 11,
+          "6": 5,
+          "7": 1,
+          "8": 2,
+          "10": 1
+        }
+      }
+    },
+    {
+      "key": "fusion",
+      "label": "融合线",
+      "pool12": [
+        18,
+        19,
+        9,
+        8,
+        7,
+        20,
+        69,
+        6,
+        39,
+        17,
+        33,
+        43
+      ],
+      "pick5": [
+        18,
+        19,
+        9,
+        8,
+        7
+      ],
+      "validation": {
+        "n": 40,
+        "avg": 3.925,
+        "ge3": 32,
+        "ge4": 23,
+        "ge5": 13,
+        "zero": 0,
+        "min": 1,
+        "max": 7,
+        "hit_rate": 1.0,
+        "all_hit": true,
+        "exact": {
+          "1": 2,
+          "2": 6,
+          "3": 9,
+          "4": 10,
+          "5": 5,
+          "6": 5,
+          "7": 3
+        }
+      },
+      "calibration": {
+        "n": 60,
+        "avg": 4.0667,
+        "ge3": 46,
+        "ge4": 39,
+        "ge5": 26,
+        "zero": 0,
+        "min": 1,
+        "max": 8,
+        "hit_rate": 1.0,
+        "all_hit": true,
+        "exact": {
+          "1": 3,
+          "2": 11,
+          "3": 7,
+          "4": 13,
+          "5": 15,
+          "6": 8,
+          "7": 1,
+          "8": 2
+        }
+      }
+    }
+  ],
+  "recommendations": {
+    "pool12_primary": [
+      18,
+      19,
+      9,
+      8,
+      7,
+      20,
+      69,
+      6,
+      39,
+      17,
+      33,
+      43
+    ],
+    "pool10_primary": [
+      18,
+      19,
+      9,
+      8,
+      7,
+      20,
+      69,
+      6,
+      39,
+      17
+    ],
+    "single5_primary": [
+      35,
+      15,
+      20,
+      43,
+      34
+    ],
+    "single5_consensus": [
+      35,
+      6,
+      15,
+      20,
+      36
+    ],
+    "pick3_low_cost": [
+      35,
+      6,
+      15
+    ],
+    "dantuo20_primary": {
+      "dan": [
+        6,
+        35
+      ],
+      "tuo": [
+        15,
+        20,
+        43,
+        36,
+        34,
+        51,
+        8,
+        76,
+        46,
+        72
+      ],
+      "dan_count": 2,
+      "tuo_count": 10
+    },
+    "cold50": {
+      "target_period": "2026122",
+      "latest_known_period": "2026121",
+      "cold_top20": [
+        {
+          "number": 22,
+          "count": 7
+        },
+        {
+          "number": 28,
+          "count": 7
+        },
+        {
+          "number": 47,
+          "count": 7
+        },
+        {
+          "number": 19,
+          "count": 8
+        },
+        {
+          "number": 78,
+          "count": 8
+        },
+        {
+          "number": 79,
+          "count": 8
+        },
+        {
+          "number": 9,
+          "count": 9
+        },
+        {
+          "number": 43,
+          "count": 9
+        },
+        {
+          "number": 60,
+          "count": 9
+        },
+        {
+          "number": 65,
+          "count": 9
+        },
+        {
+          "number": 73,
+          "count": 9
+        },
+        {
+          "number": 16,
+          "count": 10
+        },
+        {
+          "number": 40,
+          "count": 10
+        },
+        {
+          "number": 49,
+          "count": 10
+        },
+        {
+          "number": 55,
+          "count": 10
+        },
+        {
+          "number": 56,
+          "count": 10
+        },
+        {
+          "number": 59,
+          "count": 10
+        },
+        {
+          "number": 1,
+          "count": 11
+        },
+        {
+          "number": 3,
+          "count": 11
+        },
+        {
+          "number": 7,
+          "count": 11
+        }
+      ],
+      "hot_top10": [
+        {
+          "number": 33,
+          "count": 19
+        },
+        {
+          "number": 39,
+          "count": 19
+        },
+        {
+          "number": 57,
+          "count": 18
+        },
+        {
+          "number": 71,
+          "count": 18
+        },
+        {
+          "number": 38,
+          "count": 17
+        },
+        {
+          "number": 46,
+          "count": 17
+        },
+        {
+          "number": 69,
+          "count": 17
+        },
+        {
+          "number": 2,
+          "count": 16
+        },
+        {
+          "number": 44,
+          "count": 16
+        },
+        {
+          "number": 45,
+          "count": 16
+        }
+      ],
+      "base_single5": [
+        1,
+        2,
+        24,
+        20,
+        77
+      ],
+      "cold5": [
+        22,
+        28,
+        47,
+        19,
+        78
+      ],
+      "micro_replace1": [
+        1,
+        2,
+        24,
+        20,
+        22
+      ],
+      "micro_replace2": [
+        1,
+        2,
+        24,
+        22,
+        28
+      ]
+    },
+    "best_route_dantuo": {
+      "ticket": {
+        "shape": "3d5t",
+        "dan": [
+          2,
+          1,
+          24
+        ],
+        "tuo": [
+          42,
+          40,
+          20,
+          56,
+          3
+        ],
+        "ticket_count": 10
+      },
+      "metric": {
+        "n": 34,
+        "avg": 2.4118,
+        "ge3": 16,
+        "ge4": 6,
+        "ge5": 2,
+        "payout": 7476.0,
+        "cost": 680.0,
+        "net": 6796.0,
+        "roi": 10.9941,
+        "exact": {
+          "0": 1,
+          "1": 8,
+          "2": 9,
+          "3": 10,
+          "4": 4,
+          "5": 2
+        }
+      }
+    },
+    "ledger_gate_dantuo": {
+      "ticket": {
+        "dan": [
+          18,
+          19
+        ],
+        "tuo": [
+          9,
+          8,
+          7,
+          20,
+          69
+        ],
+        "ticket_count": 10
+      },
+      "metric": {
+        "n": 40,
+        "avg": 2.55,
+        "ge3": 21,
+        "ge4": 8,
+        "ge5": 2,
+        "max": 5,
+        "exact": {
+          "0": 1,
+          "1": 7,
+          "2": 11,
+          "3": 13,
+          "4": 6,
+          "5": 2
+        },
+        "roi": 7.3712
+      },
+      "selected_line": "three_line_primary"
+    },
+    "best_reference_pool12": [
+      {
+        "source": "residual",
+        "label": "残差注意力线",
+        "ticket": {
+          "pool12": [
+            77,
+            56,
+            80,
+            2,
+            79,
+            60,
+            61,
+            78,
+            23,
+            42,
+            48,
+            75
+          ],
+          "pool10": [
+            77,
+            56,
+            80,
+            2,
+            79,
+            60,
+            61,
+            78,
+            23,
+            42
+          ],
+          "pick5": [
+            77,
+            56,
+            80,
+            2,
+            79
+          ],
+          "dantuo20": {
+            "dan": [
+              77,
+              56
+            ],
+            "tuo": [
+              80,
+              2,
+              79,
+              60,
+              61
+            ],
+            "ticket_count": 10
+          }
+        },
+        "pool12_metric": {
+          "n": 34,
+          "avg": 3.7059,
+          "ge3": 25,
+          "ge4": 18,
+          "ge5": 10,
+          "max": 8,
+          "exact": {
+            "1": 4,
+            "2": 5,
+            "3": 7,
+            "4": 8,
+            "5": 3,
+            "6": 6,
+            "8": 1
+          }
+        }
+      }
+    ]
+  },
+  "experiment_lines": [
+    {
+      "source": "multimodel_pool12",
+      "type": "pool12_ge5",
+      "ticket": {
+        "pool12": [
+          2,
+          1,
+          23,
+          20,
+          24,
+          42,
+          40,
+          41,
+          56,
+          3,
+          5,
+          77
+        ],
+        "pool10": [
+          2,
+          1,
+          23,
+          20,
+          24,
+          42,
+          40,
+          41,
+          56,
+          3
+        ],
+        "pick5": [
+          2,
+          1,
+          23,
+          20,
+          24
+        ],
+        "dantuo20": {
+          "dan": [
+            2,
+            1
+          ],
+          "tuo": [
+            23,
+            20,
+            24,
+            42,
+            40
+          ],
+          "ticket_count": 10
+        },
+        "config": {
+          "kind": "equal",
+          "weights": {
+            "backend_dantuo": 1.0,
+            "backend_live_single": 1.0
+          },
+          "support": 0.0
+        }
+      },
+      "pool12_metric": {
+        "n": 34,
+        "avg": 3.6471,
+        "ge3": 26,
+        "ge4": 15,
+        "ge5": 10,
+        "zero": 0,
+        "min": 1,
+        "max": 8,
+        "hit_rate": 1.0,
+        "all_hit": true,
+        "exact": {
+          "1": 3,
+          "2": 5,
+          "3": 11,
+          "4": 5,
+          "5": 4,
+          "6": 5,
+          "8": 1
+        }
+      },
+      "pick5_metric": {
+        "n": 34,
+        "avg": 1.8235,
+        "ge3": 8,
+        "ge4": 4,
+        "ge5": 0,
+        "zero": 4,
+        "min": 0,
+        "max": 4,
+        "hit_rate": 0.8824,
+        "all_hit": false,
+        "exact": {
+          "0": 4,
+          "1": 10,
+          "2": 12,
+          "3": 4,
+          "4": 4
+        }
+      },
+      "dantuo20_metric": {
+        "n": 34,
+        "avg": 2.3529,
+        "ge3": 13,
+        "ge4": 6,
+        "ge5": 4,
+        "zero": 2,
+        "min": 0,
+        "max": 5,
+        "hit_rate": 0.9412,
+        "all_hit": false,
+        "exact": {
+          "0": 2,
+          "1": 7,
+          "2": 12,
+          "3": 7,
+          "4": 2,
+          "5": 4
+        },
+        "payout": 7721.0,
+        "cost": 680.0,
+        "net": 7041.0,
+        "roi": 11.3544
+      },
+      "label": "多模型12码融合",
+      "group": "12码池参考",
+      "source_note": "命盘、数据、状态、冷号、结构池等多专家投票",
+      "usage": "看大池覆盖，不直接当选5顺序"
+    },
+    {
+      "source": "state_source_router",
+      "type": "pool12_ge5",
+      "ticket": {
+        "pool12": [
+          6,
+          20,
+          35,
+          34,
+          15,
+          19,
+          36,
+          7,
+          43,
+          8,
+          33,
+          69
+        ],
+        "pool10": [
+          6,
+          20,
+          35,
+          34,
+          15,
+          19,
+          36,
+          7,
+          43,
+          8
+        ],
+        "pick5": [
+          6,
+          20,
+          35,
+          34,
+          15
+        ],
+        "dantuo20": {
+          "dan": [
+            6,
+            20
+          ],
+          "tuo": [
+            35,
+            34,
+            15,
+            19,
+            36
+          ],
+          "ticket_count": 10
+        },
+        "chosen_sources": [
+          {
+            "name": "base:backend_live_single",
+            "weight": 1.6347,
+            "window": {
+              "avg": 4.1667,
+              "ge5_rate": 0.4167,
+              "ge4_rate": 0.5667,
+              "std": 1.6948
+            }
+          },
+          {
+            "name": "base:ms_main_pick",
+            "weight": 1.544,
+            "window": {
+              "avg": 4.0,
+              "ge5_rate": 0.3667,
+              "ge4_rate": 0.5833,
+              "std": 1.5275
+            }
+          },
+          {
+            "name": "base:main_state10",
+            "weight": 1.5402,
+            "window": {
+              "avg": 4.0333,
+              "ge5_rate": 0.3833,
+              "ge4_rate": 0.5667,
+              "std": 1.6829
+            }
+          }
+        ]
+      },
+      "pool12_metric": {
+        "n": 40,
+        "avg": 3.85,
+        "ge3": 33,
+        "ge4": 23,
+        "ge5": 12,
+        "max": 7,
+        "exact": {
+          "0": 1,
+          "1": 1,
+          "2": 5,
+          "3": 10,
+          "4": 11,
+          "5": 6,
+          "6": 3,
+          "7": 3
+        }
+      },
+      "pick5_metric": {
+        "n": 40,
+        "avg": 2.0,
+        "ge3": 9,
+        "ge4": 5,
+        "ge5": 0,
+        "max": 4,
+        "exact": {
+          "0": 2,
+          "1": 10,
+          "2": 19,
+          "3": 4,
+          "4": 5
+        }
+      },
+      "dantuo20_metric": {
+        "n": 40,
+        "avg": 2.55,
+        "ge3": 21,
+        "ge4": 8,
+        "ge5": 2,
+        "max": 5,
+        "exact": {
+          "0": 1,
+          "1": 7,
+          "2": 11,
+          "3": 13,
+          "4": 6,
+          "5": 2
+        },
+        "roi": 7.435
+      },
+      "label": "状态路由线",
+      "group": "12码池参考",
+      "source_note": "按近期状态选择 kernel/main-state/backend 等数据源",
+      "usage": "数据线强弱的对照线"
+    },
+    {
+      "source": "ledger_router",
+      "type": "pool12_ge5",
+      "ticket": {
+        "pool12": [
+          6,
+          20,
+          7,
+          19,
+          35,
+          34,
+          15,
+          8,
+          36,
+          33,
+          43,
+          69
+        ],
+        "pool10": [
+          6,
+          20,
+          7,
+          19,
+          35,
+          34,
+          15,
+          8,
+          36,
+          33
+        ],
+        "pick5": [
+          6,
+          20,
+          7,
+          19,
+          35
+        ],
+        "dantuo20": {
+          "dan": [
+            6,
+            20
+          ],
+          "tuo": [
+            7,
+            19,
+            35,
+            34,
+            15
+          ],
+          "ticket_count": 10
+        },
+        "template": "front5",
+        "config": {
+          "window": 18,
+          "topk": 3,
+          "objective": "pick5_avg",
+          "weight_mode": "score",
+          "support_weight": 0.25,
+          "number_memory": 0.35,
+          "tail_memory": 0.0,
+          "neighbor_weight": 0.0,
+          "tail_cap": 2,
+          "zone_cap": 6,
+          "template": "front5"
+        },
+        "chosen_sources": [
+          {
+            "name": "state_router:pool12_avg",
+            "weight": 2.3056
+          },
+          {
+            "name": "constrained:pool12_ge5",
+            "weight": 2.3056
+          },
+          {
+            "name": "state_router:pool12_ge5",
+            "weight": 2.2917
+          }
+        ]
+      },
+      "pool12_metric": {
+        "n": 40,
+        "avg": 3.925,
+        "ge3": 33,
+        "ge4": 25,
+        "ge5": 15,
+        "max": 7,
+        "exact": {
+          "1": 3,
+          "2": 4,
+          "3": 8,
+          "4": 10,
+          "5": 10,
+          "6": 3,
+          "7": 2
+        }
+      },
+      "pick5_metric": {
+        "n": 40,
+        "avg": 2.025,
+        "ge3": 10,
+        "ge4": 7,
+        "ge5": 0,
+        "max": 4,
+        "exact": {
+          "0": 3,
+          "1": 10,
+          "2": 17,
+          "3": 3,
+          "4": 7
+        },
+        "template": "front5"
+      },
+      "dantuo20_metric": {
+        "n": 40,
+        "avg": 2.575,
+        "ge3": 20,
+        "ge4": 10,
+        "ge5": 1,
+        "max": 5,
+        "exact": {
+          "0": 1,
+          "1": 6,
+          "2": 13,
+          "3": 10,
+          "4": 9,
+          "5": 1
+        },
+        "template": "front5",
+        "roi": 6.11
+      },
+      "label": "账本路由线",
+      "group": "12码池参考",
+      "source_note": "用历史预测账本模拟下一期该信哪条线",
+      "usage": "用于真实历史 gate，不是单独神线"
+    },
+    {
+      "source": "residual_attention",
+      "type": "pool12_ge5",
+      "ticket": {
+        "pool12": [
+          2,
+          42,
+          40,
+          24,
+          56,
+          23,
+          1,
+          41,
+          3,
+          77,
+          10,
+          4
+        ],
+        "pool10": [
+          2,
+          42,
+          40,
+          24,
+          56,
+          23,
+          1,
+          41,
+          3,
+          77
+        ],
+        "pick5": [
+          2,
+          42,
+          40,
+          24,
+          56
+        ],
+        "dantuo20": {
+          "dan": [
+            2,
+            42
+          ],
+          "tuo": [
+            40,
+            24,
+            56,
+            23,
+            1
+          ],
+          "ticket_count": 10
+        },
+        "model": "extra_full",
+        "variant": "full"
+      },
+      "pool12_metric": {
+        "n": 34,
+        "avg": 3.5882,
+        "ge3": 24,
+        "ge4": 16,
+        "ge5": 10,
+        "max": 7,
+        "exact": {
+          "1": 4,
+          "2": 6,
+          "3": 8,
+          "4": 6,
+          "5": 4,
+          "6": 4,
+          "7": 2
+        }
+      },
+      "pick5_metric": {
+        "n": 34,
+        "avg": 1.7353,
+        "ge3": 8,
+        "ge4": 1,
+        "ge5": 0,
+        "max": 4,
+        "exact": {
+          "0": 3,
+          "1": 12,
+          "2": 11,
+          "3": 7,
+          "4": 1
+        }
+      },
+      "dantuo20_metric": {
+        "n": 34,
+        "avg": 2.2941,
+        "ge3": 15,
+        "ge4": 7,
+        "ge5": 1,
+        "max": 5,
+        "exact": {
+          "0": 2,
+          "1": 9,
+          "2": 8,
+          "3": 8,
+          "4": 6,
+          "5": 1
+        },
+        "roi": 2.4074
+      },
+      "label": "残差注意力线",
+      "group": "12码池参考",
+      "source_note": "观察主线遗漏和偏差后的补偿池",
+      "usage": "优先看能否补主线漏号"
+    },
+    {
+      "source": "deep_mystic",
+      "type": "pool12_ge5",
+      "ticket": {
+        "pool12": [
+          2,
+          1,
+          24,
+          40,
+          42,
+          20,
+          56,
+          3,
+          23,
+          41,
+          39,
+          19
+        ],
+        "pool10": [
+          2,
+          1,
+          24,
+          40,
+          42,
+          20,
+          56,
+          3,
+          23,
+          41
+        ],
+        "pick5": [
+          2,
+          1,
+          24,
+          40,
+          42
+        ],
+        "dantuo20": {
+          "dan": [
+            2,
+            1
+          ],
+          "tuo": [
+            24,
+            40,
+            42,
+            20,
+            56
+          ],
+          "ticket_count": 10
+        },
+        "config": {
+          "name": "micro_swap_primary_deep_deep_near1_primary_gap_r2",
+          "mode": "micro_swap",
+          "source": "primary",
+          "tail_mode": "deep_deep",
+          "offset_mode": "near1",
+          "gate_mode": "primary_gap",
+          "replace_count": 2
+        }
+      },
+      "pool12_metric": {
+        "n": 34,
+        "avg": 3.8529,
+        "ge3": 28,
+        "ge4": 18,
+        "ge5": 11,
+        "max": 8,
+        "exact": {
+          "1": 3,
+          "2": 3,
+          "3": 10,
+          "4": 7,
+          "5": 7,
+          "6": 1,
+          "7": 1,
+          "8": 2
+        }
+      },
+      "pick5_metric": {
+        "n": 34,
+        "avg": 1.6471,
+        "ge3": 7,
+        "ge4": 2,
+        "ge5": 0,
+        "max": 4,
+        "exact": {
+          "0": 4,
+          "1": 13,
+          "2": 10,
+          "3": 5,
+          "4": 2
+        }
+      },
+      "dantuo20_metric": {
+        "n": 34,
+        "avg": 2.2647,
+        "ge3": 12,
+        "ge4": 7,
+        "ge5": 2,
+        "max": 5,
+        "exact": {
+          "0": 2,
+          "1": 8,
+          "2": 12,
+          "3": 5,
+          "4": 5,
+          "5": 2
+        },
+        "roi": 4.0397
+      },
+      "label": "玄学尾数/邻号线",
+      "group": "12码池参考",
+      "source_note": "命盘理论标签、尾数、邻号偏移综合实验",
+      "usage": "做尾数和差1修正参考"
+    },
+    {
+      "source": "route_dantuo_segment",
+      "type": "play",
+      "ticket": {
+        "shape": "3d5t",
+        "dan": [
+          2,
+          1,
+          24
+        ],
+        "tuo": [
+          42,
+          40,
+          20,
+          56,
+          3
+        ],
+        "ticket_count": 10
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.4118,
+        "ge3": 16,
+        "ge4": 6,
+        "ge5": 2,
+        "payout": 7476.0,
+        "cost": 680.0,
+        "net": 6796.0,
+        "roi": 10.9941,
+        "exact": {
+          "0": 1,
+          "1": 8,
+          "2": 9,
+          "3": 10,
+          "4": 4,
+          "5": 2
+        }
+      },
+      "label": "路由专家胆拖",
+      "group": "选5/胆拖实验",
+      "source_note": "route_play_selector 从路由专家和外部源分段挑胆拖",
+      "usage": "当前较激进的胆拖参考"
+    },
+    {
+      "source": "route_ml_dantuo",
+      "type": "play",
+      "ticket": {
+        "shape": "3d5t",
+        "dan": [
+          19,
+          16,
+          68
+        ],
+        "tuo": [
+          76,
+          1,
+          15,
+          17,
+          2
+        ],
+        "ticket_count": 10
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.5588,
+        "ge3": 18,
+        "ge4": 8,
+        "ge5": 1,
+        "payout": 1659.0,
+        "cost": 680.0,
+        "net": 979.0,
+        "roi": 2.4397,
+        "exact": {
+          "0": 1,
+          "1": 6,
+          "2": 9,
+          "3": 10,
+          "4": 7,
+          "5": 1
+        }
+      },
+      "label": "机器学习胆拖",
+      "group": "选5/胆拖实验",
+      "source_note": "route_play_ml_selector 用路由专家特征训练选号",
+      "usage": "看 ML 是否能修正路由票"
+    },
+    {
+      "source": "intersection_dantuo",
+      "type": "play",
+      "ticket": {
+        "dan": [
+          2,
+          40,
+          3
+        ],
+        "tuo": [
+          4,
+          23,
+          5,
+          6,
+          8
+        ],
+        "ticket_count": 10
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.1176,
+        "ge3": 14,
+        "ge4": 3,
+        "ge5": 0,
+        "payout": 279.0,
+        "cost": 680.0,
+        "net": -401.0,
+        "roi": 0.4103,
+        "exact": {
+          "0": 2,
+          "1": 9,
+          "2": 9,
+          "3": 11,
+          "4": 3
+        }
+      },
+      "label": "交集分段胆拖",
+      "group": "选5/胆拖实验",
+      "source_note": "主线、路由线、外部源的交集/非交集分段",
+      "usage": "避免只按总排名锁死"
+    },
+    {
+      "source": "position_cluster_dantuo",
+      "type": "play",
+      "ticket": {
+        "dan": [
+          2,
+          42
+        ],
+        "tuo": [
+          1,
+          40,
+          56,
+          77,
+          41
+        ],
+        "ticket_count": 10
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.2353,
+        "ge3": 14,
+        "ge4": 6,
+        "ge5": 0,
+        "roi": 0.8235,
+        "exact": {
+          "0": 1,
+          "1": 10,
+          "2": 9,
+          "3": 8,
+          "4": 6
+        },
+        "selected_top": [
+          {
+            "name": "constrained_pick5:cluster_2d5t_d1-4_t2-5-7-9-10",
+            "n": 12
+          },
+          {
+            "name": "kernel10:cluster_2d5t_d1-7_t2-3-5-8-9",
+            "n": 5
+          },
+          {
+            "name": "ms_main_pick:cluster_2d5t_d2-7_t1-4-5-8-10",
+            "n": 5
+          },
+          {
+            "name": "kernel10:cluster_2d5t_d1-8_t2-3-6-7-9",
+            "n": 3
+          },
+          {
+            "name": "ms_main_pick:cluster_2d5t_d2-5_t1-4-7-8-12",
+            "n": 3
+          }
+        ]
+      },
+      "label": "位置簇胆拖",
+      "group": "选5/胆拖实验",
+      "source_note": "读取12码命中位置结构，测试分段与连续簇模板",
+      "usage": "只作胆拖补位参考；选5簇未跑赢前排基线"
+    },
+    {
+      "source": "strong_pool12_pick5",
+      "type": "play",
+      "ticket": [
+        13,
+        5,
+        19,
+        16,
+        4
+      ],
+      "play_metric": {
+        "n": 34,
+        "avg": 1.9412,
+        "min": 0,
+        "max": 4,
+        "zero": 3,
+        "ge1": 31,
+        "ge2": 23,
+        "ge3": 9,
+        "ge4": 3,
+        "ge5": 0,
+        "exact": {
+          "0": 3,
+          "1": 8,
+          "2": 14,
+          "3": 6,
+          "4": 3
+        }
+      },
+      "label": "强池最终融合5码",
+      "group": "选号组合实验",
+      "source_note": "先筛强pool12，再选2-3张强票，最后优化融合成一张5码",
+      "usage": "直接看最终融合票指标，不再用组合里best票代替"
+    },
+    {
+      "source": "strong_pool12_pick5_ml",
+      "type": "play",
+      "ticket": [
+        5,
+        45,
+        63,
+        4,
+        13
+      ],
+      "play_metric": {
+        "n": 34,
+        "avg": 1.8824,
+        "min": 0,
+        "max": 4,
+        "zero": 2,
+        "ge1": 32,
+        "ge2": 22,
+        "ge3": 8,
+        "ge4": 2,
+        "ge5": 0,
+        "exact": {
+          "0": 2,
+          "1": 10,
+          "2": 14,
+          "3": 6,
+          "4": 2
+        }
+      },
+      "label": "强池ML压缩5码",
+      "group": "选号组合实验",
+      "source_note": "只在强pool12内部训练号码级二次排序",
+      "usage": "看ML能否修正池内压缩，不直接替代主票"
+    },
+    {
+      "source": "strong_pool12_pair_union10",
+      "type": "union",
+      "ticket": [
+        5,
+        13,
+        12,
+        8,
+        4,
+        19,
+        16,
+        78,
+        68,
+        76
+      ],
+      "play_metric": {
+        "n": 34,
+        "avg": 2.2353,
+        "min": 0,
+        "max": 4,
+        "zero": 3,
+        "ge3": 14,
+        "ge4": 6,
+        "ge5": 0,
+        "ge6": 0,
+        "exact": {
+          "0": 3,
+          "1": 6,
+          "2": 11,
+          "3": 8,
+          "4": 6
+        },
+        "avg_best": 2.1176,
+        "avg_sum": 3.9412,
+        "avg_shared_hit": 1.7059,
+        "avg_union_size": 5.8824,
+        "avg_ticket_overlap": 4.1176,
+        "avg_individual": [
+          1.9706,
+          1.9706
+        ]
+      },
+      "label": "强池两票Union10",
+      "group": "选号组合实验",
+      "source_note": "只看当前三张差异选5票两两合并后的10码覆盖",
+      "usage": "回答两张强票合并能否冲到avg=4，不是最终5码票"
+    },
+    {
+      "source": "strong_pool12_pool10_union10",
+      "type": "union",
+      "ticket": [
+        16,
+        78,
+        19,
+        76,
+        4,
+        8,
+        12,
+        13,
+        7
+      ],
+      "play_metric": {
+        "n": 33,
+        "avg": 2.6364,
+        "min": 0,
+        "max": 5,
+        "zero": 2,
+        "ge1": 31,
+        "ge2": 27,
+        "ge3": 17,
+        "ge4": 9,
+        "ge5": 3,
+        "exact": {
+          "0": 2,
+          "1": 4,
+          "2": 10,
+          "3": 8,
+          "4": 6,
+          "5": 3
+        },
+        "block_avg": 2.6364,
+        "block_ge4": 2,
+        "avg_union_size": 8.2727
+      },
+      "label": "强池Pool10 Union10",
+      "group": "选号组合实验",
+      "source_note": "先缩成pool10，再选强5，最后看两票union10覆盖",
+      "usage": "更贴近pool12 -> pool10 -> pick5 -> union10的目标链路"
+    },
+    {
+      "source": "strong_pool12_direct_union10",
+      "type": "union",
+      "ticket": [
+        68,
+        76,
+        1,
+        2,
+        5,
+        19,
+        16,
+        78,
+        13,
+        4
+      ],
+      "play_metric": {
+        "n": 33,
+        "avg": 2.8485,
+        "min": 0,
+        "max": 5,
+        "zero": 2,
+        "ge1": 31,
+        "ge2": 29,
+        "ge3": 20,
+        "ge4": 9,
+        "ge5": 5,
+        "exact": {
+          "0": 2,
+          "1": 2,
+          "2": 9,
+          "3": 11,
+          "4": 4,
+          "5": 5
+        },
+        "block_avg": 2.8485,
+        "block_ge4": 1,
+        "avg_union_size": 9.1818
+      },
+      "label": "强池Direct Union10",
+      "group": "选号组合实验",
+      "source_note": "绕过pool10，直接从强pool12枚举互补选5，再做两票union10",
+      "usage": "验证pool12过早缩水是否丢失覆盖，并看短段持有能否提升"
+    },
+    {
+      "source": "direct_union10_breakdown_pick3",
+      "type": "pick3",
+      "ticket": {
+        "dan": [
+          68,
+          76,
+          12
+        ],
+        "tuo": [],
+        "ticket": [
+          68,
+          76,
+          12
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 0.9412,
+        "ge3": 1,
+        "ge4": 0,
+        "ge5": 0,
+        "zero": 12,
+        "payout": 77.0,
+        "cost": 68.0,
+        "net": 9.0,
+        "roi": 1.1324,
+        "exact": {
+          "0": 12,
+          "1": 13,
+          "2": 8,
+          "3": 1
+        }
+      },
+      "label": "Direct Union选3分解",
+      "group": "选号组合实验",
+      "source_note": "从强池Direct Union10里按严格校准拆出低成本选3",
+      "usage": "看10码覆盖能否落成低成本结构"
+    },
+    {
+      "source": "direct_union10_breakdown_pick4",
+      "type": "pick4",
+      "ticket": {
+        "dan": [
+          8,
+          4,
+          78,
+          68
+        ],
+        "tuo": [],
+        "ticket": [
+          8,
+          4,
+          78,
+          68
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 1.4118,
+        "ge3": 7,
+        "ge4": 0,
+        "ge5": 0,
+        "zero": 6,
+        "payout": 53.0,
+        "cost": 68.0,
+        "net": -15.0,
+        "roi": 0.7794,
+        "exact": {
+          "0": 6,
+          "1": 15,
+          "2": 6,
+          "3": 7
+        }
+      },
+      "label": "Direct Union选4分解",
+      "group": "选号组合实验",
+      "source_note": "从强池Direct Union10里按严格校准拆出选4",
+      "usage": "看比选5更小的压缩是否更稳"
+    },
+    {
+      "source": "direct_union10_breakdown_pick5",
+      "type": "pick5",
+      "ticket": {
+        "dan": [
+          8,
+          13,
+          4,
+          78,
+          68
+        ],
+        "tuo": [],
+        "ticket": [
+          8,
+          13,
+          4,
+          78,
+          68
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 1.7353,
+        "ge3": 11,
+        "ge4": 3,
+        "ge5": 0,
+        "zero": 4,
+        "payout": 84.0,
+        "cost": 68.0,
+        "net": 16.0,
+        "roi": 1.2353,
+        "exact": {
+          "0": 4,
+          "1": 15,
+          "2": 4,
+          "3": 8,
+          "4": 3
+        }
+      },
+      "label": "Direct Union选5分解",
+      "group": "选号组合实验",
+      "source_note": "从强池Direct Union10里按严格校准压回单式选5",
+      "usage": "直接判断10码覆盖压回5码后有没有提升"
+    },
+    {
+      "source": "direct_union10_breakdown_best",
+      "type": "2d5t",
+      "ticket": {
+        "dan": [
+          8,
+          78
+        ],
+        "tuo": [
+          13,
+          4,
+          7,
+          68,
+          76
+        ],
+        "ticket": [
+          8,
+          78,
+          13,
+          4,
+          7,
+          68,
+          76
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.2059,
+        "ge3": 14,
+        "ge4": 5,
+        "ge5": 2,
+        "zero": 3,
+        "payout": 2554.0,
+        "cost": 680.0,
+        "net": 1874.0,
+        "roi": 3.7559,
+        "exact": {
+          "0": 3,
+          "1": 8,
+          "2": 9,
+          "3": 9,
+          "4": 3,
+          "5": 2
+        }
+      },
+      "label": "Direct Union最佳分解",
+      "group": "选号组合实验",
+      "source_note": "从强池Direct Union10的选3/4/5/胆拖里按严格校准选择ROI最优结构",
+      "usage": "当前更适合作为10码分解后的实践观察行"
+    },
+    {
+      "source": "direct_union10_breakdown_3d5t",
+      "type": "3d5t",
+      "ticket": {
+        "dan": [
+          8,
+          4,
+          78
+        ],
+        "tuo": [
+          13,
+          7,
+          1,
+          68,
+          76
+        ],
+        "ticket": [
+          8,
+          4,
+          78,
+          13,
+          7,
+          1,
+          68,
+          76
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.3529,
+        "ge3": 14,
+        "ge4": 5,
+        "ge5": 2,
+        "zero": 3,
+        "payout": 2538.0,
+        "cost": 680.0,
+        "net": 1858.0,
+        "roi": 3.7324,
+        "exact": {
+          "0": 3,
+          "1": 3,
+          "2": 14,
+          "3": 9,
+          "4": 3,
+          "5": 2
+        }
+      },
+      "label": "Direct Union三胆五拖",
+      "group": "选号组合实验",
+      "source_note": "从强池Direct Union10里按严格校准拆成3胆5拖",
+      "usage": "看更重胆位结构的命中和回报稳定性"
+    },
+    {
+      "source": "direct_union10_dynamic_best",
+      "type": "3d5t",
+      "ticket": {
+        "dan": [
+          8,
+          4,
+          78
+        ],
+        "tuo": [
+          13,
+          7,
+          20,
+          68,
+          76
+        ],
+        "ticket": [
+          8,
+          4,
+          78,
+          13,
+          7,
+          20,
+          68,
+          76
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 2.5,
+        "ge3": 17,
+        "ge4": 8,
+        "ge5": 2,
+        "zero": 3,
+        "payout": 2555.0,
+        "cost": 680.0,
+        "net": 1875.0,
+        "roi": 3.7574,
+        "exact": {
+          "0": 3,
+          "1": 4,
+          "2": 10,
+          "3": 9,
+          "4": 6,
+          "5": 2
+        },
+        "block_avg": 2.5,
+        "block_count": 34
+      },
+      "label": "Direct Union动态分解",
+      "group": "选号组合实验",
+      "source_note": "每期只用前置短窗表现，从Direct Union10分解候选里动态选择结构",
+      "usage": "检验3-16期短窗进化选择是否比固定结构更稳"
+    },
+    {
+      "source": "direct_union10_dynamic_pick5",
+      "type": "pick5",
+      "ticket": {
+        "dan": [
+          13,
+          4,
+          78,
+          68,
+          76
+        ],
+        "tuo": [],
+        "ticket": [
+          13,
+          4,
+          78,
+          68,
+          76
+        ]
+      },
+      "play_metric": {
+        "n": 34,
+        "avg": 1.6765,
+        "ge3": 9,
+        "ge4": 2,
+        "ge5": 0,
+        "zero": 7,
+        "payout": 61.0,
+        "cost": 68.0,
+        "net": -7.0,
+        "roi": 0.8971,
+        "exact": {
+          "0": 7,
+          "1": 8,
+          "2": 10,
+          "3": 7,
+          "4": 2
+        },
+        "block_avg": 1.6765,
+        "block_count": 34
+      },
+      "label": "Direct Union动态选5",
+      "group": "选号组合实验",
+      "source_note": "只允许Direct Union10候选压回单式选5，再用短窗动态选择",
+      "usage": "专门判断选5指标能不能被短窗动态窗口救起来"
+    },
+    {
+      "source": "strong_pool12_union_subset5",
+      "type": "play",
+      "ticket": [
+        13,
+        5,
+        4,
+        16,
+        19
+      ],
+      "play_metric": {
+        "n": 34,
+        "avg": 2,
+        "min": 0,
+        "max": 4,
+        "zero": 3,
+        "ge1": 31,
+        "ge2": 24,
+        "ge3": 10,
+        "ge4": 3,
+        "ge5": 0,
+        "exact": {
+          "0": 3,
+          "1": 7,
+          "2": 14,
+          "3": 7,
+          "4": 3
+        }
+      },
+      "label": "强池Union压缩5码",
+      "group": "选号组合实验",
+      "source_note": "当前三张强票先两两/三票做union，再按动态窗口从union中压回一张5码",
+      "usage": "直接看最终5码holdout，判断短窗高union能否落成稳定单票"
+    },
+    {
+      "source": "dynamic_window_diverse_pick5",
+      "type": "play",
+      "ticket": [
+        16,
+        8,
+        78,
+        5,
+        45
+      ],
+      "play_metric": {
+        "n": 34,
+        "avg": 1.8235,
+        "min": 0,
+        "zero": 1,
+        "ge1": 33,
+        "ge2": 19,
+        "ge3": 8,
+        "ge4": 1,
+        "ge5": 1,
+        "exact": {
+          "0": 1,
+          "1": 14,
+          "2": 11,
+          "3": 7,
+          "4": 0,
+          "5": 1
+        }
+      },
+      "label": "动态窗口差异选5",
+      "group": "选号组合实验",
+      "source_note": "按参考窗口动态选候选，再做2/3票融合成最终5码",
+      "usage": "看短窗有效性和长期holdout能否兼容"
+    },
+    {
+      "source": "two_ticket_union10",
+      "type": "union",
+      "ticket": [
+        5,
+        12,
+        45,
+        8,
+        11,
+        79,
+        9,
+        16,
+        47,
+        49
+      ],
+      "play_metric": {
+        "n": 12,
+        "avg": 2.6667,
+        "min": 0,
+        "max": 6,
+        "zero": 1,
+        "ge3": 6,
+        "ge4": 3,
+        "ge5": 1,
+        "ge6": 1,
+        "exact": {
+          "0": 1,
+          "1": 1,
+          "2": 4,
+          "3": 3,
+          "4": 2,
+          "6": 1
+        },
+        "avg_best": 1.75,
+        "avg_sum": 2.75,
+        "avg_shared_hit": 0.0833,
+        "avg_union_size": 9.6667
+      },
+      "label": "两票Union10覆盖",
+      "group": "选号组合实验",
+      "source_note": "149条规则空间先找两张强选5，再合并成10码观察覆盖",
+      "usage": "看两张票互补覆盖，不是最终5码票"
+    },
+    {
+      "source": "two_ticket_union_compressed5",
+      "type": "play",
+      "ticket": [
+        5,
+        8,
+        11,
+        45,
+        12
+      ],
+      "play_metric": {
+        "n": 12,
+        "avg": 1.5,
+        "min": 0,
+        "max": 3,
+        "zero": 2,
+        "ge3": 3,
+        "ge4": 0,
+        "ge5": 0,
+        "ge6": 0,
+        "exact": {
+          "0": 2,
+          "1": 5,
+          "2": 2,
+          "3": 3
+        }
+      },
+      "label": "Union压缩最终5码",
+      "group": "选号组合实验",
+      "source_note": "先做两票Union10，再用支持度/位置/配额策略压回一张5码",
+      "usage": "直接看压回5码后的严格验证指标"
+    },
+    {
+      "source": "dantuo_structure_strict",
+      "type": "play",
+      "ticket": {
+        "shape": "2d5t",
+        "dan": [
+          3,
+          23
+        ],
+        "tuo": [
+          2,
+          41,
+          22,
+          24,
+          1
+        ],
+        "dan_pos": [
+          2,
+          3
+        ],
+        "tuo_pos": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ticket_count": 10
+      },
+      "play_metric": {
+        "n": 12,
+        "avg": 2.4167,
+        "ge3": 6,
+        "ge4": 4,
+        "ge5": 0,
+        "payout": 278.0,
+        "cost": 240.0,
+        "net": 38.0,
+        "roi": 1.1583,
+        "exact": {
+          "0": 1,
+          "1": 3,
+          "2": 2,
+          "3": 2,
+          "4": 4
+        }
+      },
+      "label": "胆拖结构搜索",
+      "group": "选5/胆拖实验",
+      "source_note": "按胆数、拖数和位置模板做 strict 搜索",
+      "usage": "看结构是否比具体号码更稳"
+    },
+    {
+      "source": "dantuo_offset_strict",
+      "type": "play",
+      "ticket": {
+        "shape": "2d5t",
+        "dan": [
+          3,
+          23
+        ],
+        "tuo": [
+          41,
+          22,
+          24,
+          1,
+          44
+        ],
+        "ticket_count": 10
+      },
+      "play_metric": {
+        "n": 12,
+        "avg": 2.4167,
+        "ge3": 6,
+        "ge4": 2,
+        "ge5": 0,
+        "payout": 195.0,
+        "cost": 240.0,
+        "net": -45.0,
+        "roi": 0.8125,
+        "exact": {
+          "0": 1,
+          "1": 1,
+          "2": 4,
+          "3": 4,
+          "4": 2
+        }
+      },
+      "label": "偏移胆拖搜索",
+      "group": "选5/胆拖实验",
+      "source_note": "专门吸收差1、差2的邻号偏移错误",
+      "usage": "用于修正差1差2没中的情况"
+    },
+    {
+      "source": "single5_cold_strict",
+      "type": "play",
+      "ticket": [
+        3,
+        23,
+        41,
+        24,
+        1
+      ],
+      "play_metric": {
+        "n": 12,
+        "avg": 1.8333,
+        "ge3": 3,
+        "ge4": 1,
+        "ge5": 0,
+        "payout": 26.0,
+        "cost": 24.0,
+        "net": 2.0,
+        "roi": 1.0833,
+        "exact": {
+          "0": 1,
+          "1": 4,
+          "2": 4,
+          "3": 2,
+          "4": 1
+        }
+      },
+      "label": "冷号选5搜索",
+      "group": "选5/胆拖实验",
+      "source_note": "选5模板中加入 Cold50 冷号补位",
+      "usage": "偏冷补位，不能当主票"
+    },
+    {
+      "source": "cold50",
+      "type": "cold_reference",
+      "ticket": [
+        22,
+        28,
+        47,
+        19,
+        78
+      ],
+      "play_metric": {
+        "n": 1892,
+        "avg": 1.2542,
+        "ge2": 689,
+        "ge3": 193,
+        "ge4": 22,
+        "ge5": 3,
+        "full": 3,
+        "payout": 3893.0,
+        "cost": 3784.0,
+        "net": 109.0,
+        "roi": 1.0288,
+        "max": 5,
+        "drawdown": 1876.0,
+        "dry": 48,
+        "exact": {
+          "0": 426,
+          "1": 777,
+          "2": 496,
+          "3": 171,
+          "4": 19,
+          "5": 3
+        }
+      },
+      "recent12_metric": {
+        "n": 12,
+        "avg": 1.5,
+        "ge2": 5,
+        "ge3": 3,
+        "ge4": 0,
+        "ge5": 0,
+        "full": 0,
+        "payout": 9.0,
+        "cost": 24.0,
+        "net": -15.0,
+        "roi": 0.375,
+        "max": 3,
+        "drawdown": 16.0,
+        "dry": 5,
+        "exact": {
+          "0": 2,
+          "1": 5,
+          "2": 2,
+          "3": 3,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "label": "Cold50冷号",
+      "group": "冷号补位",
+      "source_note": "近50期遗漏/冷态号码池",
+      "usage": "只做补位和反向观察"
+    }
+  ],
+  "ledger": {
+    "live_gate": {
+      "enabled": true,
+      "source": "historical_recent_window_simulation",
+      "settled_snapshot_count": 6,
+      "real_ledger_min_settled": 3,
+      "selected_line": "three_line_primary",
+      "selected_by": {
+        "selected_line": "three_line_primary",
+        "window": 5,
+        "mode": "pick5_avg"
+      },
+      "evidence": {
+        "real_ledger": {
+          "n": 6,
+          "pool12_avg": 3.3333,
+          "pick5_avg": 1.5,
+          "dantuo_avg": 2,
+          "dantuo_roi": 0.175,
+          "miss_reason_tags": {
+            "primary": 37,
+            "ms_main_dt": 34,
+            "kernel10": 32,
+            "ms_main_pick": 32,
+            "main_state10": 31,
+            "adaptive_regime1": 31,
+            "adaptive_static": 30,
+            "backend_base": 30,
+            "backend_dantuo": 30,
+            "backend_live_single": 30,
+            "adaptive_clean": 29,
+            "backend_single": 29
+          }
+        },
+        "simulated_window": {
+          "window": 5,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 4.025,
+              "ge3": 34,
+              "ge4": 25,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 4,
+                "3": 9,
+                "4": 10,
+                "5": 8,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.9,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 12,
+                "2": 13,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 21,
+              "ge4": 8,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 13,
+                "4": 6,
+                "5": 2
+              },
+              "roi": 7.3712
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 7,
+            "ledger_router_ge5": 15,
+            "ledger_router_pick5": 3,
+            "state_router_ge5": 5,
+            "three_line_primary": 3
+          }
+        }
+      },
+      "ticket": {
+        "pool12": [
+          18,
+          19,
+          9,
+          8,
+          7,
+          20,
+          69,
+          6,
+          39,
+          17,
+          33,
+          43
+        ],
+        "pool10": [
+          18,
+          19,
+          9,
+          8,
+          7,
+          20,
+          69,
+          6,
+          39,
+          17
+        ],
+        "pick5": [
+          18,
+          19,
+          9,
+          8,
+          7
+        ],
+        "dantuo20": {
+          "dan": [
+            18,
+            19
+          ],
+          "tuo": [
+            9,
+            8,
+            7,
+            20,
+            69
+          ],
+          "ticket_count": 10
+        }
+      }
+    },
+    "recent_gate_experiment": {
+      "windows": [
+        {
+          "window": 1,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.875,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 4,
+                "3": 10,
+                "4": 10,
+                "5": 7,
+                "6": 3,
+                "7": 3
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.975,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 11,
+                "2": 15,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.475,
+              "ge3": 21,
+              "ge4": 8,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 9,
+                "2": 9,
+                "3": 13,
+                "4": 7,
+                "5": 1
+              },
+              "roi": 5.8037
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 5,
+            "constrained_ge5": 8,
+            "ledger_router_ge5": 5,
+            "state_router_ge5": 8,
+            "three_line_primary": 14
+          }
+        },
+        {
+          "window": 1,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.875,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 4,
+                "3": 10,
+                "4": 10,
+                "5": 7,
+                "6": 3,
+                "7": 3
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.975,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 11,
+                "2": 15,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.475,
+              "ge3": 21,
+              "ge4": 8,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 9,
+                "2": 9,
+                "3": 13,
+                "4": 7,
+                "5": 1
+              },
+              "roi": 5.8037
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 5,
+            "constrained_ge5": 8,
+            "ledger_router_ge5": 5,
+            "state_router_ge5": 8,
+            "three_line_primary": 14
+          }
+        },
+        {
+          "window": 1,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.775,
+              "ge3": 32,
+              "ge4": 22,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 2,
+                "2": 5,
+                "3": 10,
+                "4": 9,
+                "5": 7,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 9,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 10,
+                "2": 18,
+                "3": 4,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.525,
+              "ge3": 20,
+              "ge4": 8,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 6,
+                "2": 13,
+                "3": 12,
+                "4": 7,
+                "5": 1
+              },
+              "roi": 5.8537
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 3,
+            "constrained_ge5": 8,
+            "ledger_router_ge5": 3,
+            "ledger_router_pick5": 3,
+            "state_router_ge5": 7,
+            "three_line_primary": 16
+          }
+        },
+        {
+          "window": 1,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.95,
+              "ge3": 34,
+              "ge4": 24,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 4,
+                "3": 10,
+                "4": 10,
+                "5": 9,
+                "6": 2,
+                "7": 3
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.975,
+              "ge3": 10,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 9,
+                "2": 17,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.525,
+              "ge3": 20,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 12,
+                "3": 11,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.84
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 6,
+            "constrained_ge5": 6,
+            "ledger_router_ge5": 6,
+            "ledger_router_pick5": 1,
+            "state_router_ge5": 8,
+            "three_line_primary": 13
+          }
+        },
+        {
+          "window": 1,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.925,
+              "ge3": 34,
+              "ge4": 24,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 3,
+                "3": 10,
+                "4": 10,
+                "5": 9,
+                "6": 2,
+                "7": 3
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 10,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 11,
+                "2": 16,
+                "3": 5,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.5,
+              "ge3": 21,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 9,
+                "2": 9,
+                "3": 12,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.8513
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 6,
+            "ledger_router_ge5": 7,
+            "state_router_ge5": 7,
+            "three_line_primary": 13
+          }
+        },
+        {
+          "window": 2,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.95,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 6,
+                "3": 10,
+                "4": 9,
+                "5": 8,
+                "6": 3,
+                "7": 3
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 9,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 11,
+                "2": 17,
+                "3": 3,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.5,
+              "ge3": 19,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 13,
+                "3": 10,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.875
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 10,
+            "ledger_router_ge5": 6,
+            "ledger_router_pick5": 2,
+            "state_router_ge5": 7,
+            "three_line_primary": 8
+          }
+        },
+        {
+          "window": 2,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.95,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 6,
+                "3": 10,
+                "4": 9,
+                "5": 8,
+                "6": 3,
+                "7": 3
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 9,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 11,
+                "2": 17,
+                "3": 3,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.5,
+              "ge3": 19,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 13,
+                "3": 10,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.875
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 10,
+            "ledger_router_ge5": 7,
+            "ledger_router_pick5": 1,
+            "state_router_ge5": 7,
+            "three_line_primary": 8
+          }
+        },
+        {
+          "window": 2,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.75,
+              "ge3": 32,
+              "ge4": 20,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "2": 7,
+                "3": 12,
+                "4": 7,
+                "5": 8,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.85,
+              "ge3": 10,
+              "ge4": 3,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 11,
+                "2": 15,
+                "3": 7,
+                "4": 3
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.6,
+              "ge3": 21,
+              "ge4": 8,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 5,
+                "2": 13,
+                "3": 13,
+                "4": 6,
+                "5": 2
+              },
+              "roi": 7.2213
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 9,
+            "ledger_router_ge5": 7,
+            "ledger_router_pick5": 5,
+            "state_router_ge5": 8,
+            "three_line_primary": 4
+          }
+        },
+        {
+          "window": 2,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.925,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 6,
+                "3": 10,
+                "4": 9,
+                "5": 8,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.975,
+              "ge3": 10,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 9,
+                "2": 17,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 20,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 6,
+                "2": 13,
+                "3": 11,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.285
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 4,
+            "constrained_ge5": 8,
+            "ledger_router_ge5": 8,
+            "ledger_router_pick5": 3,
+            "state_router_ge5": 10,
+            "three_line_primary": 7
+          }
+        },
+        {
+          "window": 2,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.9,
+              "ge3": 32,
+              "ge4": 24,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 7,
+                "3": 8,
+                "4": 9,
+                "5": 11,
+                "6": 2,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.875,
+              "ge3": 9,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 11,
+                "2": 16,
+                "3": 4,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.45,
+              "ge3": 19,
+              "ge4": 8,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 8,
+                "2": 12,
+                "3": 11,
+                "4": 7,
+                "5": 1
+              },
+              "roi": 5.85
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 8,
+            "constrained_ge5": 10,
+            "ledger_router_ge5": 6,
+            "ledger_router_pick5": 2,
+            "state_router_ge5": 7,
+            "three_line_primary": 7
+          }
+        },
+        {
+          "window": 3,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.775,
+              "ge3": 32,
+              "ge4": 23,
+              "ge5": 11,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 6,
+                "3": 9,
+                "4": 12,
+                "5": 6,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.05,
+              "ge3": 12,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 11,
+                "2": 15,
+                "3": 7,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 23,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 6,
+                "2": 9,
+                "3": 14,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.8975
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 9,
+            "ledger_router_ge5": 9,
+            "ledger_router_pick5": 3,
+            "state_router_ge5": 7,
+            "three_line_primary": 5
+          }
+        },
+        {
+          "window": 3,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.8,
+              "ge3": 32,
+              "ge4": 24,
+              "ge5": 11,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 6,
+                "3": 8,
+                "4": 13,
+                "5": 6,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.025,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 11,
+                "2": 16,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 22,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 6,
+                "2": 10,
+                "3": 13,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.8937
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 9,
+            "ledger_router_ge5": 11,
+            "ledger_router_pick5": 1,
+            "state_router_ge5": 7,
+            "three_line_primary": 5
+          }
+        },
+        {
+          "window": 3,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.875,
+              "ge3": 31,
+              "ge4": 23,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 8,
+                "3": 8,
+                "4": 8,
+                "5": 10,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 12,
+              "ge4": 4,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 10,
+                "2": 14,
+                "3": 8,
+                "4": 4
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.65,
+              "ge3": 22,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 5,
+                "2": 12,
+                "3": 13,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.1937
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 8,
+            "constrained_ge5": 10,
+            "ledger_router_ge5": 11,
+            "ledger_router_pick5": 4,
+            "state_router_ge5": 5,
+            "three_line_primary": 2
+          }
+        },
+        {
+          "window": 3,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.875,
+              "ge3": 31,
+              "ge4": 23,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 8,
+                "3": 8,
+                "4": 10,
+                "5": 6,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.05,
+              "ge3": 11,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 7,
+                "2": 18,
+                "3": 5,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.65,
+              "ge3": 21,
+              "ge4": 10,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "1": 7,
+                "2": 12,
+                "3": 11,
+                "4": 8,
+                "5": 2
+              },
+              "roi": 7.325
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 5,
+            "constrained_ge5": 6,
+            "ledger_router_ge5": 12,
+            "ledger_router_pick5": 4,
+            "state_router_ge5": 10,
+            "three_line_primary": 3
+          }
+        },
+        {
+          "window": 3,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.85,
+              "ge3": 31,
+              "ge4": 25,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 6,
+                "3": 6,
+                "4": 12,
+                "5": 7,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.0,
+              "ge3": 13,
+              "ge4": 4,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 9,
+                "2": 14,
+                "3": 9,
+                "4": 4
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 23,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 7,
+                "2": 8,
+                "3": 14,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.2838
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 6,
+            "constrained_ge5": 9,
+            "ledger_router_ge5": 10,
+            "ledger_router_pick5": 2,
+            "state_router_ge5": 9,
+            "three_line_primary": 4
+          }
+        },
+        {
+          "window": 5,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.8,
+              "ge3": 31,
+              "ge4": 23,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 7,
+                "3": 8,
+                "4": 10,
+                "5": 8,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.05,
+              "ge3": 12,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 12,
+                "2": 14,
+                "3": 6,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 22,
+              "ge4": 10,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 6,
+                "2": 10,
+                "3": 12,
+                "4": 9,
+                "5": 1
+              },
+              "roi": 6.08
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 8,
+            "ledger_router_ge5": 9,
+            "ledger_router_pick5": 2,
+            "state_router_ge5": 10,
+            "three_line_primary": 4
+          }
+        },
+        {
+          "window": 5,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.85,
+              "ge3": 32,
+              "ge4": 24,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 6,
+                "3": 8,
+                "4": 11,
+                "5": 8,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.025,
+              "ge3": 11,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 12,
+                "2": 15,
+                "3": 5,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 21,
+              "ge4": 10,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 6,
+                "2": 11,
+                "3": 11,
+                "4": 9,
+                "5": 1
+              },
+              "roi": 6.0762
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 8,
+            "constrained_ge5": 8,
+            "ledger_router_ge5": 12,
+            "state_router_ge5": 9,
+            "three_line_primary": 3
+          }
+        },
+        {
+          "window": 5,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 4.025,
+              "ge3": 34,
+              "ge4": 25,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 4,
+                "3": 9,
+                "4": 10,
+                "5": 8,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.9,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 12,
+                "2": 13,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 21,
+              "ge4": 8,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 13,
+                "4": 6,
+                "5": 2
+              },
+              "roi": 7.3712
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 7,
+            "ledger_router_ge5": 15,
+            "ledger_router_pick5": 3,
+            "state_router_ge5": 5,
+            "three_line_primary": 3
+          }
+        },
+        {
+          "window": 5,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.9,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 5,
+                "3": 10,
+                "4": 9,
+                "5": 8,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.025,
+              "ge3": 10,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 9,
+                "2": 18,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 21,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 12,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.4525
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 5,
+            "constrained_ge5": 1,
+            "ledger_router_ge5": 12,
+            "ledger_router_pick5": 5,
+            "state_router_ge5": 15,
+            "three_line_primary": 2
+          }
+        },
+        {
+          "window": 5,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.8,
+              "ge3": 32,
+              "ge4": 23,
+              "ge5": 12,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 6,
+                "3": 9,
+                "4": 11,
+                "5": 7,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.0,
+              "ge3": 12,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 9,
+                "2": 15,
+                "3": 7,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 21,
+              "ge4": 10,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 6,
+                "2": 11,
+                "3": 11,
+                "4": 9,
+                "5": 1
+              },
+              "roi": 6.0938
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 6,
+            "constrained_ge5": 4,
+            "ledger_router_ge5": 10,
+            "ledger_router_pick5": 2,
+            "state_router_ge5": 12,
+            "three_line_primary": 6
+          }
+        },
+        {
+          "window": 8,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.875,
+              "ge3": 33,
+              "ge4": 22,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 6,
+                "3": 11,
+                "4": 9,
+                "5": 7,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.05,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 8,
+                "2": 18,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.65,
+              "ge3": 22,
+              "ge4": 10,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 4,
+                "2": 12,
+                "3": 12,
+                "4": 8,
+                "5": 2
+              },
+              "roi": 7.4612
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 10,
+            "constrained_ge5": 6,
+            "ledger_router_ge5": 11,
+            "state_router_ge5": 11,
+            "three_line_primary": 2
+          }
+        },
+        {
+          "window": 8,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.975,
+              "ge3": 33,
+              "ge4": 24,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 1,
+                "2": 6,
+                "3": 9,
+                "4": 10,
+                "5": 7,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.025,
+              "ge3": 10,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 7,
+                "2": 19,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.625,
+              "ge3": 21,
+              "ge4": 11,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 2,
+                "1": 5,
+                "2": 12,
+                "3": 10,
+                "4": 9,
+                "5": 2
+              },
+              "roi": 7.5325
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 8,
+            "constrained_ge5": 6,
+            "ledger_router_ge5": 14,
+            "state_router_ge5": 11,
+            "three_line_primary": 1
+          }
+        },
+        {
+          "window": 8,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.9,
+              "ge3": 32,
+              "ge4": 26,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 5,
+                "3": 6,
+                "4": 12,
+                "5": 9,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 12,
+              "ge4": 4,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 3,
+                "1": 12,
+                "2": 13,
+                "3": 8,
+                "4": 4
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.5,
+              "ge3": 20,
+              "ge4": 8,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 12,
+                "3": 12,
+                "4": 7,
+                "5": 1
+              },
+              "roi": 5.94
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 1,
+            "constrained_ge5": 9,
+            "ledger_router_ge5": 22,
+            "ledger_router_pick5": 4,
+            "state_router_ge5": 2,
+            "three_line_primary": 2
+          }
+        },
+        {
+          "window": 8,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.925,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 5,
+                "3": 10,
+                "4": 9,
+                "5": 7,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 10,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 5,
+                "1": 7,
+                "2": 18,
+                "3": 5,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 21,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 12,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.4525
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 6,
+            "ledger_router_ge5": 15,
+            "ledger_router_pick5": 5,
+            "state_router_ge5": 14
+          }
+        },
+        {
+          "window": 8,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.925,
+              "ge3": 33,
+              "ge4": 23,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "2": 7,
+                "3": 10,
+                "4": 10,
+                "5": 7,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.025,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 7,
+                "2": 18,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.625,
+              "ge3": 22,
+              "ge4": 8,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "1": 7,
+                "2": 11,
+                "3": 14,
+                "4": 6,
+                "5": 2
+              },
+              "roi": 7.3887
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 6,
+            "constrained_ge5": 5,
+            "ledger_router_ge5": 12,
+            "state_router_ge5": 13,
+            "three_line_primary": 4
+          }
+        },
+        {
+          "window": 12,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.9,
+              "ge3": 34,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 4,
+                "3": 11,
+                "4": 9,
+                "5": 9,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.1,
+              "ge3": 12,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 9,
+                "2": 17,
+                "3": 7,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 20,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 12,
+                "3": 11,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.4287
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 5,
+            "constrained_ge5": 3,
+            "ledger_router_ge5": 14,
+            "state_router_ge5": 12,
+            "three_line_primary": 6
+          }
+        },
+        {
+          "window": 12,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 4.0,
+              "ge3": 34,
+              "ge4": 24,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 2,
+                "2": 4,
+                "3": 10,
+                "4": 9,
+                "5": 8,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.075,
+              "ge3": 11,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 10,
+                "2": 17,
+                "3": 5,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.625,
+              "ge3": 21,
+              "ge4": 11,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 10,
+                "4": 9,
+                "5": 2
+              },
+              "roi": 7.5325
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 9,
+            "constrained_ge5": 1,
+            "ledger_router_ge5": 18,
+            "state_router_ge5": 10,
+            "three_line_primary": 2
+          }
+        },
+        {
+          "window": 12,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.9,
+              "ge3": 33,
+              "ge4": 24,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 4,
+                "3": 9,
+                "4": 9,
+                "5": 10,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.9,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 12,
+                "2": 13,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 20,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 6,
+                "2": 13,
+                "3": 11,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 6.0362
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 4,
+            "constrained_ge5": 7,
+            "ledger_router_ge5": 22,
+            "ledger_router_pick5": 2,
+            "state_router_ge5": 1,
+            "three_line_primary": 4
+          }
+        },
+        {
+          "window": 12,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.85,
+              "ge3": 33,
+              "ge4": 22,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 1,
+                "2": 5,
+                "3": 11,
+                "4": 8,
+                "5": 8,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.875,
+              "ge3": 10,
+              "ge4": 3,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 5,
+                "1": 8,
+                "2": 17,
+                "3": 7,
+                "4": 3
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.525,
+              "ge3": 20,
+              "ge4": 8,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 12,
+                "3": 12,
+                "4": 6,
+                "5": 2
+              },
+              "roi": 7.2775
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 3,
+            "constrained_ge5": 3,
+            "ledger_router_ge5": 18,
+            "ledger_router_pick5": 1,
+            "state_router_ge5": 15
+          }
+        },
+        {
+          "window": 12,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.925,
+              "ge3": 34,
+              "ge4": 23,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 1,
+                "2": 4,
+                "3": 11,
+                "4": 9,
+                "5": 7,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.025,
+              "ge3": 12,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 8,
+                "2": 16,
+                "3": 7,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.575,
+              "ge3": 21,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 12,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.4713
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 3,
+            "constrained_ge5": 4,
+            "ledger_router_ge5": 11,
+            "state_router_ge5": 16,
+            "three_line_primary": 6
+          }
+        },
+        {
+          "window": 18,
+          "mode": "pool12_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.8,
+              "ge3": 32,
+              "ge4": 24,
+              "ge5": 12,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 1,
+                "2": 6,
+                "3": 8,
+                "4": 12,
+                "5": 7,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.05,
+              "ge3": 12,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 11,
+                "2": 15,
+                "3": 7,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.6,
+              "ge3": 22,
+              "ge4": 9,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 10,
+                "3": 13,
+                "4": 7,
+                "5": 2
+              },
+              "roi": 7.4437
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 2,
+            "constrained_ge5": 5,
+            "ledger_router_ge5": 11,
+            "state_router_ge5": 16,
+            "three_line_primary": 6
+          }
+        },
+        {
+          "window": 18,
+          "mode": "pool12_ge5",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.9,
+              "ge3": 34,
+              "ge4": 22,
+              "ge5": 14,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 1,
+                "2": 4,
+                "3": 12,
+                "4": 8,
+                "5": 7,
+                "6": 5,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 2.075,
+              "ge3": 10,
+              "ge4": 6,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 2,
+                "1": 9,
+                "2": 19,
+                "3": 4,
+                "4": 6
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.625,
+              "ge3": 21,
+              "ge4": 11,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 7,
+                "2": 11,
+                "3": 10,
+                "4": 9,
+                "5": 2
+              },
+              "roi": 7.525
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 6,
+            "ledger_router_ge5": 16,
+            "state_router_ge5": 15,
+            "three_line_primary": 3
+          }
+        },
+        {
+          "window": 18,
+          "mode": "pick5_avg",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.775,
+              "ge3": 32,
+              "ge4": 20,
+              "ge5": 15,
+              "max": 7,
+              "exact": {
+                "1": 3,
+                "2": 5,
+                "3": 12,
+                "4": 5,
+                "5": 10,
+                "6": 3,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 10,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 9,
+                "2": 17,
+                "3": 5,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.625,
+              "ge3": 21,
+              "ge4": 10,
+              "ge5": 2,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 6,
+                "2": 12,
+                "3": 11,
+                "4": 8,
+                "5": 2
+              },
+              "roi": 7.4925
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 7,
+            "constrained_ge5": 3,
+            "ledger_router_ge5": 22,
+            "state_router_ge5": 3,
+            "three_line_primary": 5
+          }
+        },
+        {
+          "window": 18,
+          "mode": "dantuo_roi",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.775,
+              "ge3": 33,
+              "ge4": 20,
+              "ge5": 13,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 1,
+                "2": 5,
+                "3": 13,
+                "4": 7,
+                "5": 7,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 10,
+              "ge4": 4,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 8,
+                "2": 18,
+                "3": 6,
+                "4": 4
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.55,
+              "ge3": 20,
+              "ge4": 9,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 6,
+                "2": 13,
+                "3": 11,
+                "4": 8,
+                "5": 1
+              },
+              "roi": 5.9275
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 8,
+            "constrained_ge5": 2,
+            "ledger_router_ge5": 15,
+            "state_router_ge5": 15
+          }
+        },
+        {
+          "window": 18,
+          "mode": "balanced",
+          "metric": {
+            "pool12": {
+              "n": 40,
+              "avg": 3.8,
+              "ge3": 33,
+              "ge4": 22,
+              "ge5": 12,
+              "max": 7,
+              "exact": {
+                "0": 1,
+                "1": 1,
+                "2": 5,
+                "3": 11,
+                "4": 10,
+                "5": 6,
+                "6": 4,
+                "7": 2
+              }
+            },
+            "pick5": {
+              "n": 40,
+              "avg": 1.95,
+              "ge3": 11,
+              "ge4": 5,
+              "ge5": 0,
+              "max": 4,
+              "exact": {
+                "0": 4,
+                "1": 10,
+                "2": 15,
+                "3": 6,
+                "4": 5
+              }
+            },
+            "dantuo20": {
+              "n": 40,
+              "avg": 2.625,
+              "ge3": 22,
+              "ge4": 10,
+              "ge5": 1,
+              "max": 5,
+              "exact": {
+                "0": 1,
+                "1": 6,
+                "2": 11,
+                "3": 12,
+                "4": 9,
+                "5": 1
+              },
+              "roi": 6.005
+            }
+          },
+          "selected_counts": {
+            "constrained_dantuo": 8,
+            "constrained_ge5": 2,
+            "ledger_router_ge5": 11,
+            "state_router_ge5": 12,
+            "three_line_primary": 7
+          }
+        }
+      ],
+      "recommended": {
+        "window": 5,
+        "mode": "pick5_avg",
+        "metric": {
+          "pool12": {
+            "n": 40,
+            "avg": 4.025,
+            "ge3": 34,
+            "ge4": 25,
+            "ge5": 15,
+            "max": 7,
+            "exact": {
+              "1": 2,
+              "2": 4,
+              "3": 9,
+              "4": 10,
+              "5": 8,
+              "6": 5,
+              "7": 2
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 1.9,
+            "ge3": 11,
+            "ge4": 5,
+            "ge5": 0,
+            "max": 4,
+            "exact": {
+              "0": 4,
+              "1": 12,
+              "2": 13,
+              "3": 6,
+              "4": 5
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.55,
+            "ge3": 21,
+            "ge4": 8,
+            "ge5": 2,
+            "max": 5,
+            "exact": {
+              "0": 1,
+              "1": 7,
+              "2": 11,
+              "3": 13,
+              "4": 6,
+              "5": 2
+            },
+            "roi": 7.3712
+          }
+        },
+        "selected_counts": {
+          "constrained_dantuo": 7,
+          "constrained_ge5": 7,
+          "ledger_router_ge5": 15,
+          "ledger_router_pick5": 3,
+          "state_router_ge5": 5,
+          "three_line_primary": 3
+        }
+      },
+      "current_choice": {
+        "selected_line": "three_line_primary",
+        "window": 5,
+        "mode": "pick5_avg"
+      },
+      "baseline": {
+        "three_line_primary": {
+          "pool12": {
+            "n": 40,
+            "avg": 3.925,
+            "ge3": 32,
+            "ge4": 23,
+            "ge5": 13,
+            "max": 7,
+            "exact": {
+              "1": 2,
+              "2": 6,
+              "3": 9,
+              "4": 10,
+              "5": 5,
+              "6": 5,
+              "7": 3
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 1.975,
+            "ge3": 10,
+            "ge4": 4,
+            "ge5": 0,
+            "max": 4,
+            "exact": {
+              "0": 3,
+              "1": 9,
+              "2": 18,
+              "3": 6,
+              "4": 4
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.575,
+            "ge3": 21,
+            "ge4": 8,
+            "ge5": 1,
+            "max": 5,
+            "exact": {
+              "1": 7,
+              "2": 12,
+              "3": 13,
+              "4": 7,
+              "5": 1
+            },
+            "roi": 5.9212
+          }
+        },
+        "constrained_ge5": {
+          "pool12": {
+            "n": 40,
+            "avg": 3.875,
+            "ge3": 31,
+            "ge4": 22,
+            "ge5": 13,
+            "max": 7,
+            "exact": {
+              "1": 1,
+              "2": 8,
+              "3": 9,
+              "4": 9,
+              "5": 5,
+              "6": 6,
+              "7": 2
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 1.825,
+            "ge3": 12,
+            "ge4": 3,
+            "ge5": 0,
+            "max": 4,
+            "exact": {
+              "0": 5,
+              "1": 12,
+              "2": 11,
+              "3": 9,
+              "4": 3
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.35,
+            "ge3": 17,
+            "ge4": 6,
+            "ge5": 1,
+            "max": 5,
+            "exact": {
+              "0": 2,
+              "1": 6,
+              "2": 15,
+              "3": 11,
+              "4": 5,
+              "5": 1
+            },
+            "roi": 1.9563
+          }
+        },
+        "constrained_dantuo": {
+          "pool12": {
+            "n": 40,
+            "avg": 3.975,
+            "ge3": 32,
+            "ge4": 24,
+            "ge5": 15,
+            "max": 7,
+            "exact": {
+              "2": 8,
+              "3": 8,
+              "4": 9,
+              "5": 9,
+              "6": 4,
+              "7": 2
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 1.975,
+            "ge3": 10,
+            "ge4": 3,
+            "ge5": 1,
+            "max": 5,
+            "exact": {
+              "0": 3,
+              "1": 9,
+              "2": 18,
+              "3": 7,
+              "4": 2,
+              "5": 1
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.5,
+            "ge3": 19,
+            "ge4": 7,
+            "ge5": 1,
+            "max": 5,
+            "exact": {
+              "1": 7,
+              "2": 14,
+              "3": 12,
+              "4": 6,
+              "5": 1
+            },
+            "roi": 1.9062
+          }
+        },
+        "state_router_ge5": {
+          "pool12": {
+            "n": 40,
+            "avg": 3.85,
+            "ge3": 33,
+            "ge4": 23,
+            "ge5": 12,
+            "max": 7,
+            "exact": {
+              "0": 1,
+              "1": 1,
+              "2": 5,
+              "3": 10,
+              "4": 11,
+              "5": 6,
+              "6": 3,
+              "7": 3
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 2.0,
+            "ge3": 9,
+            "ge4": 5,
+            "ge5": 0,
+            "max": 4,
+            "exact": {
+              "0": 2,
+              "1": 10,
+              "2": 19,
+              "3": 4,
+              "4": 5
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.55,
+            "ge3": 21,
+            "ge4": 8,
+            "ge5": 2,
+            "max": 5,
+            "exact": {
+              "0": 1,
+              "1": 7,
+              "2": 11,
+              "3": 13,
+              "4": 6,
+              "5": 2
+            },
+            "roi": 7.435
+          }
+        },
+        "ledger_router_ge5": {
+          "pool12": {
+            "n": 40,
+            "avg": 3.925,
+            "ge3": 33,
+            "ge4": 25,
+            "ge5": 15,
+            "max": 7,
+            "exact": {
+              "1": 3,
+              "2": 4,
+              "3": 8,
+              "4": 10,
+              "5": 10,
+              "6": 3,
+              "7": 2
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 2.025,
+            "ge3": 10,
+            "ge4": 7,
+            "ge5": 0,
+            "max": 4,
+            "exact": {
+              "0": 3,
+              "1": 10,
+              "2": 17,
+              "3": 3,
+              "4": 7
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.575,
+            "ge3": 20,
+            "ge4": 10,
+            "ge5": 1,
+            "max": 5,
+            "exact": {
+              "0": 1,
+              "1": 6,
+              "2": 13,
+              "3": 10,
+              "4": 9,
+              "5": 1
+            },
+            "roi": 6.11
+          }
+        },
+        "ledger_router_pick5": {
+          "pool12": {
+            "n": 40,
+            "avg": 3.625,
+            "ge3": 31,
+            "ge4": 19,
+            "ge5": 10,
+            "max": 7,
+            "exact": {
+              "1": 2,
+              "2": 7,
+              "3": 12,
+              "4": 9,
+              "5": 5,
+              "6": 3,
+              "7": 2
+            }
+          },
+          "pick5": {
+            "n": 40,
+            "avg": 1.9,
+            "ge3": 11,
+            "ge4": 2,
+            "ge5": 1,
+            "max": 5,
+            "exact": {
+              "0": 3,
+              "1": 12,
+              "2": 14,
+              "3": 9,
+              "4": 1,
+              "5": 1
+            }
+          },
+          "dantuo20": {
+            "n": 40,
+            "avg": 2.525,
+            "ge3": 22,
+            "ge4": 8,
+            "ge5": 2,
+            "max": 5,
+            "exact": {
+              "0": 2,
+              "1": 7,
+              "2": 9,
+              "3": 14,
+              "4": 6,
+              "5": 2
+            },
+            "roi": 3.5463
+          }
+        }
+      }
+    },
+    "settled_snapshot_count": 6,
+    "pending_snapshot_count": 0
+  },
+  "references": {
+    "每日预测报告": "F:\\桌面\\彩票预测\\gemini_action_predict\\reports\\daily_keno8\\keno8_daily_prediction_report.md",
+    "每日历史归档": "F:\\桌面\\彩票预测\\gemini_action_predict\\reports\\daily_keno8\\history",
+    "历史预测账本": "F:\\桌面\\彩票预测\\gemini_action_predict\\reports\\daily_keno8\\ledger\\keno8_prediction_ledger_report.md",
+    "完整长报告": "F:\\桌面\\彩票预测\\gemini_action_predict\\reports\\fusion_meta_experiment\\keno8_integrated_live_report.md",
+    "账本路由实验": "F:\\桌面\\彩票预测\\gemini_action_predict\\reports\\fusion_meta_experiment\\keno8_ledger_driven_router.md",
+    "实验报告目录": "F:\\桌面\\彩票预测\\gemini_action_predict\\reports\\fusion_meta_experiment"
+  }
+}

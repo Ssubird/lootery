@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+{% from "components.html" import help_tip, term_chip, term_label %}
+{% block title %}模型管理 · LotteryGPT{% endblock %}
+{% block content %}
+
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-promoted"><i class="ph ph-brain"></i> 模型管理</span>
+    <span>查看当前模型 · 影子候选 · 任务队列</span>
+  </div>
+  <h1>模型与训练</h1>
+  <p class="subhead" style="font-size:14px;">
+    所有"上线 / 影子 / 训练 / 弃用"动作都在这里观察。
+    新候选必须先在<strong>影子</strong>跑满 20 期且 5 项 Gate 全过，才能被替换上线。
+  </p>
+</section>
+
+<!-- ============ 看页指南 ============ -->
+<section class="material-thick depth-1 card model-guide" style="margin-bottom:18px;">
+  <div class="card-topline">
+    <h2><i class="ph ph-question"></i> 这页怎么看？</h2>
+    <span class="tag tag-info">三分钟看懂</span>
+  </div>
+  <div class="model-guide-grid">
+    <div>
+      <span class="model-guide-num">1</span>
+      <strong>影子候选区</strong>
+      <p>新训练出来的模型先进这里跑"纸面模拟"，<u>不会自动替换线上模型</u>。等满 20 期 + 5 项 Gate 全过才显示 <span class="tag tag-success" style="font-size:10px;">ready</span>。</p>
+    </div>
+    <div>
+      <span class="model-guide-num">2</span>
+      <strong>3 层训练节奏</strong>
+      <p>T1 实时 / T2 每天 / T3 基础链可手动重训。绿点=运行正常；橙点=有异常或没跑过。</p>
+    </div>
+    <div>
+      <span class="model-guide-num">3</span>
+      <strong>实验产物表</strong>
+      <p>按"发布频道"分组列出所有实验输出。带 <span class="tag tag-promoted" style="font-size:10px;">已上线</span> 即当前在用，其他都是历史版本。点 <code>artifact_id</code> 可定位实验报告。</p>
+    </div>
+    <div>
+      <span class="model-guide-num">4</span>
+      <strong>任务队列</strong>
+      <p>底部可手动入队任务（刷新数据 / 触发预测 / 重训验证器）。worker 进程会依次执行。任意时刻只跑一个，进度看任务表 <code>状态</code> 列。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Shadow Candidates ============ -->
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      影子候选
+      <span class="help-tip" tabindex="0" data-tooltip="Shadow Candidates · 新模型在正式上线前先跑 paper-trade，必须满足 5 项 Gate 才能被允许 promote">?</span>
+    </h2>
+    <p>每个候选必须 paper-trade ≥ 20 期且 5 项 Gate 全过才能被 promote 上线</p>
+  </div>
+  {% if shadow_gates %}
+  <div class="grid two-col">
+    {% for sg in shadow_gates %}
+    {% set c = sg.candidate %}
+    {% set g = sg.gate %}
+    {% set min_periods = c.promotion_criteria.get('min_shadow_periods', 20) %}
+    {% set pct = ((c.shadow_period_count / min_periods) * 100)|round(1) %}
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <div>
+          <h3>{{ c.stage or c.candidate_id }}</h3>
+          <div class="caption-1"><code>{{ c.candidate_id }}</code></div>
+        </div>
+        {% if g.ready_for_promotion %}
+          <span class="tag tag-success"><i class="ph-fill ph-check-circle"></i> 已可上线</span>
+        {% else %}
+          <span class="tag tag-shadow"><i class="ph ph-moon-stars"></i> 影子运行中</span>
+        {% endif %}
+      </div>
+
+      <p class="subhead" style="margin-top:8px;">
+        影子进度 · <strong>{{ c.shadow_period_count }}/{{ min_periods }}</strong> 期
+        <span class="help-tip" tabindex="0" data-tooltip="候选模型已经在不影响线上的情况下，对最近若干期做了"纸面预测"的次数。必须达到下方 min_shadow_periods 才能算合格。">?</span>
+      </p>
+      <div class="progress"><div class="progress-fill" style="--w: {{ pct if pct < 100 else 100 }}%"></div></div>
+      <div class="progress-meta">
+        <span>0</span>
+        <span>
+          {% if c.shadow_period_count < min_periods %}
+            还差 {{ min_periods - c.shadow_period_count }} 期
+          {% else %}
+            ✓ 已达标
+          {% endif %}
+        </span>
+        <span>{{ min_periods }}</span>
+      </div>
+
+      <p class="subhead" style="margin-top:16px;">
+        5 项 Gate 检查
+        <span class="help-tip" tabindex="0" data-tooltip="必须 5 项全通过 ✓ 才能 promote 上线。哪一项 ✗ 都意味着这个候选还不够稳，留在影子继续观察。">?</span>
+      </p>
+      <div class="checklist">
+        {% set gate_labels = {
+          'min_shadow_periods': ('影子运行期数', '至少 20 期 paper-trade'),
+          'block5_wilson_lb': ('5 期块下界', '滚动 5 期命中率的 95% 置信下界 ≥ 0.18'),
+          'roi_no5': ('去 hit5 回报率', '剔除大奖后的 ROI ≥ -0.10'),
+          'drawdown_roi': ('最大回撤', '净值回撤 ≤ 0.35'),
+          'stage26_adj_p': ('置乱检验 p 值', 'Stage26 null permutation 调整后 p ≥ 0.10，证明效果不是巧合'),
+        } %}
+        {% for check in g.checks %}
+        {% set label_info = gate_labels.get(check.criterion, (check.criterion, check.criterion)) %}
+        <div>
+          {% if check.passed %}
+            <i class="ph-fill ph-check-circle pass"></i>
+          {% elif check.observed is none %}
+            <i class="ph ph-circle wait"></i>
+          {% else %}
+            <i class="ph-fill ph-x-circle fail"></i>
+          {% endif %}
+          <span class="label">
+            {{ label_info[0] }}
+            <span class="help-tip" tabindex="0" data-tooltip="{{ check.criterion }} · {{ label_info[1] }}">?</span>
+          </span>
+          <b>{{ check.observed if check.observed is not none else "—" }} / {{ check.required }}</b>
+        </div>
+        {% endfor %}
+      </div>
+      {% if c.note %}<p class="footnote" style="margin-top:14px;"><i class="ph ph-note"></i> {{ c.note }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <article class="material-regular depth-1 card">
+    <p class="empty">
+      暂无影子候选。
+      <strong>重训验证器</strong>任务完成后会自动注册为影子候选（不会自动上线）。
+    </p>
+  </article>
+  {% endif %}
+</section>
+
+<!-- ============ Model lifecycle ============ -->
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      训练节奏 · 3 层
+      <span class="help-tip" tabindex="0" data-tooltip="模型按 3 个时间尺度更新：T1 实时推理 / T2 验证器微调 / T3 主线基础链重训">?</span>
+    </h2>
+    <p>T1 实时 / T2 验证器（每天） / T3 基础链重训（手动）</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    {% set tier_labels = {
+      'T1': ('T1 · 实时推理', '每期触发，秒级'),
+      'T2': ('T2 · 验证器微调', '每天，分钟级 (可在下方手动触发)'),
+      'T3': ('T3 · backbone 基础链', '手动重训，当前实测约 2 分钟'),
+    } %}
+    <div class="tier-strip">
+      {% for tier, info in model_state["tiers"].items() %}
+      {% set lbl = tier_labels.get(tier, (tier, '')) %}
+      <div class="tier-tile">
+        <div class="tier-name">
+          <span class="status-dot {% if info['last_status'] == 'success' %}status-promoted{% elif info['last_status'] %}status-warning{% else %}{% endif %}"></span>
+          {{ lbl[0] }}
+        </div>
+        <div class="tier-cadence">{{ lbl[1] or info["description"] or "—" }}</div>
+        <div class="tier-meta">
+          上次运行：{{ info["last_run_at"] or "—" }}<br>
+          状态：<strong>{{ tcn('task_state_' + (info["last_status"] or 'pending')) if info["last_status"] else "未运行" }}</strong>
+        </div>
+        {% if info.get("last_artifact_id") %}
+        <div class="tier-meta">产物 ID：<code style="font-size:10px;">{{ info["last_artifact_id"] }}</code></div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <p class="footnote" style="margin-top:14px;">
+      <i class="ph ph-info"></i>
+      绿点 = 上次运行成功；橙点 = 失败或从未运行；当前可手动更新的是主线 backbone 基础链。
+    </p>
+  </article>
+</section>
+
+<!-- ============ Mainline backbone ============ -->
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      主线基模
+      <span class="help-tip" tabindex="0" data-tooltip="重建主线使用的 base_events、residual augmenter 和 xuan5 policy rows，再刷新 live GBM forecast 输出。">?</span>
+    </h2>
+    <p>当前生产主线的基础模型更新入口</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <div>
+        <h3>派生产物更新</h3>
+        <p class="footnote-text" style="margin-top:4px;">按钮会入队 <code>refresh_mainline_derivatives</code>：重拟合 base events、residual memory 和 policy rows，然后立即重跑 live GBM forecast 主线；不会重训核心 checkpoint。</p>
+        <p class="footnote-text" style="margin-top:6px;color:var(--text-warning,#b26a00);">
+          <i class="ph ph-warning"></i>
+          它<strong>不拉新开奖</strong>、不做结算、不重建 live forecast。
+          刚开奖后请用「一键全更新」；此按钮只在数据已经是新的、只想重算主线时用。
+        </p>
+      </div>
+      <form method="POST" action="/tasks/enqueue" class="inline" style="gap:8px;align-items:center;">
+        <input type="hidden" name="kind" value="refresh_mainline_derivatives">
+        <button class="btn-warn" type="submit"><i class="ph ph-arrow-clockwise"></i><span>立即更新派生产物并刷新主线</span></button>
+      </form>
+    </div>
+  </article>
+</section>
+
+<!-- ============ Artifact Registry ============ -->
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      实验产物 · 按发布频道分组
+      <span class="help-tip" tabindex="0" data-tooltip="每次实验跑完会生成一份 artifact（包含模型 + 报告）。按"频道"分组就像广播频段，每个频道维护一条历史，最上面带"已上线"的是当前生效版本。">?</span>
+    </h2>
+    <p>每个频道的当前上线版本和所有历史版本</p>
+  </div>
+  {% for channel, items in by_channel.items() %}
+  <article class="material-regular depth-1 card" style="margin-bottom:14px;">
+    <div class="card-topline">
+      <h3>
+        频道：<code>{{ channel }}</code>
+        <span class="help-tip" tabindex="0" data-tooltip="不同频道是不同的产物类别（如 cadence / verifier / portfolio）。每个频道独立维护版本和上线状态。">?</span>
+      </h3>
+      {% if promoted_ids.get(channel) %}<span class="tag tag-promoted"><i class="ph-fill ph-crown"></i> 当前上线：{{ promoted_ids[channel] }}</span>{% endif %}
+    </div>
+    <table class="data">
+      <thead>
+        <tr>
+          <th>产物 ID</th>
+          <th>阶段</th>
+          <th>状态</th>
+          <th>生成时间</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in items %}
+        <tr>
+          <td><code>{{ a.artifact_id }}</code></td>
+          <td>{{ a.stage }}</td>
+          <td>
+            {% set st = a.promotion_status %}
+            <span class="tag tag-{{ st }}" data-tooltip="{{ ttip(st) }}">
+              {{ tcn(st) }}
+            </span>
+          </td>
+          <td class="footnote-text">{{ a.created_at or "—" }}</td>
+          <td class="footnote-text">{{ a.note or "" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  {% endfor %}
+</section>
+
+<!-- ============ Task Queue ============ -->
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      任务队列 · 最近 20 条
+      <span class="help-tip" tabindex="0" data-tooltip="后台 worker 进程依次执行的任务。点下方下拉框选任务类型 → "入队"。worker 由 python -m webapp.worker 单独启动。">?</span>
+    </h2>
+    <p>worker 由独立进程 <code>python -m webapp.worker</code> 拉起，请确保已运行</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    {% set page_kinds = ["full_refresh", "predict", "data_update", "retrain_verifier", "refresh_mainline_derivatives", "derivative_refresh", "forward_rule_refresh", "init_registry"] %}
+    {% include "_worker_status.html" with context %}
+    <form method="POST" action="/tasks/enqueue" class="inline" style="margin-bottom:14px;gap:8px;align-items:center;">
+      <span class="action-with-help">
+        <select name="kind" style="margin-right:8px;min-width:340px;">
+          <option value="full_refresh">🚀 一键全更新 · 拉数据+结算+派生产物+重建live forecast+打分（最重）</option>
+          <option value="refresh_mainline_derivatives">🔧 只重算派生产物+刷新主线 · 不拉新开奖（= 上方按钮）</option>
+          <option value="data_update">📥 只刷新开奖与三线 · 不动模型</option>
+          <option value="predict">🪄 只触发新预测 · 用现有数据打分</option>
+          <option value="retrain_verifier">⚙ 只重训验证器 · T2，会重置前向证据计数</option>
+          <option value="derivative_refresh">🧪 只重拟合派生产物 · ⚠ 首页停留在旧推荐</option>
+          <option value="forward_rule_refresh">🔁 强规则页面一键更新 · 非生产主推</option>
+          <option value="init_registry">📦 初始化注册表 · ⚠ 仅首次部署用一次</option>
+        </select>
+        {{ help_tip("强度从大到小：full_refresh 是唯一会拉新开奖并结算的完整链；refresh_mainline_derivatives 复用现有数据只重算主线；data_update / predict / retrain_verifier 是单步；derivative_refresh 会让首页停在旧推荐；init_registry 只在新部署时用。") }}
+      </span>
+      <span class="action-with-help">
+        <button class="btn-glass" type="submit"><i class="ph ph-plus-circle"></i><span>入队执行</span></button>
+        {{ help_tip("把所选任务写入后台队列，worker 会按 FIFO 顺序执行。同一时刻只跑一个任务，可下方表格查进度。") }}
+      </span>
+    </form>
+    <table class="data">
+      <thead>
+        <tr>
+          <th>任务 ID</th>
+          <th>任务类型</th>
+          <th>状态</th>
+          <th>开始时间</th>
+          <th>结束时间</th>
+          <th>退出码</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td><code>{{ t.task_id }}</code></td>
+          <td>
+            {% set kind_zh = {'data_update': '刷新数据', 'predict': '触发预测', 'retrain_verifier': '重训验证器', 'refresh_mainline_derivatives': '更新派生产物并刷新主线', 'derivative_refresh': '只重拟合派生产物', 'refresh_purchase_synthesis': '更新实战买法', 'rule_strategy_refresh': '强规则小奖/辅助池刷新', 'forward_rule_refresh': '强规则页面一键更新', 'retrain_buy_strategy': '旧购买策略任务', 'init_registry': '初始化注册表', 'full_refresh': '一键全更新'}.get(t.kind, t.kind) %}
+            {{ kind_zh }}
+            <span class="caption-1" style="display:block;color:var(--text-tertiary);">{{ t.kind }}</span>
+          </td>
+          <td>
+            <span class="tag tag-{{ t.state }}" data-tooltip="{{ ttip('task_state_' + t.state) }}">
+              {{ tcn('task_state_' + t.state) }}
+            </span>
+          </td>
+          <td class="footnote-text">{{ t.started_at or "—" }}</td>
+          <td class="footnote-text">{{ t.finished_at or "—" }}</td>
+          <td>{{ t.exit_code if t.exit_code is not none else "—" }}</td>
+          <td>
+            {% if t.state == 'pending' %}
+            <form method="post" action="/tasks/{{ t.task_id }}/cancel" style="display:inline;"
+                  onsubmit="return confirm('取消这个排队中的任务？');">
+              <button type="submit" class="btn-plain btn-danger"><i class="ph ph-x-circle"></i> 取消</button>
+            </form>
+            {% else %}
+            <a class="btn-plain" href="/tasks/{{ t.task_id }}/view">详情</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty center">尚无任务记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+
+{% endblock %}

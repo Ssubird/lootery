@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ overview.name }} · LotteryGPT{% endblock %}
+{% block content %}
+<section class="page-title"><h1>{{ overview.name }}</h1><p class="footnote-text">当前刷新流程生成的回测、预测留痕和开奖对账。</p></section>
+<section class="section-band"><article class="material-regular depth-1 card">
+  <h2>最近开奖</h2>
+  {% if overview.latest_draw %}<p><strong>{{ overview.latest_draw.period }}</strong> · <code>{{ overview.latest_draw.main|join("-") }}</code>{% if overview.latest_draw.special is not none %} + {{ overview.latest_draw.special }}{% endif %}</p>{% else %}<p>暂无历史数据。</p>{% endif %}
+</article></section>
+{% if overview.predictions.exists %}<section class="section-band"><article class="material-regular depth-1 card" style="overflow-x:auto;">
+  <table class="data-table"><thead><tr><th>期号</th><th>打法</th><th>号码池</th><th>开奖</th><th>奖级</th><th>盈亏</th></tr></thead>
+  <tbody>{% for row in overview.predictions.rows %}<tr><td>{{ row.target_period }}</td><td>{{ row.play }}</td><td><code>{{ row.main_pool|join("-") }}</code></td><td>{% if row.actual_main %}<code>{{ row.actual_main|join("-") }}</code>{% else %}待开奖{% endif %}</td><td>{{ row.best_tier or "-" }}</td><td>{{ row.net_profit if row.net_profit is not none else "-" }}</td></tr>{% endfor %}</tbody></table>
+</article></section>{% endif %}
+{% endblock %}

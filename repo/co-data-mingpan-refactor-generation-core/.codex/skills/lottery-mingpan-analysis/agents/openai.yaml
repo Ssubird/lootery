@@ -1,0 +1,4 @@
+interface:
+  display_name: "彩票命盘分析"
+  short_description: "分析 co-data-mingpan 的 Keno8 三线融合、命盘数据、残差实验和回测结果"
+  default_prompt: "使用新仓 co-data-mingpan 的配置、报告和样本数据，检查 Keno8 三线融合与残差注意力实验的运行情况和迁移口径。"

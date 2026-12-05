@@ -1,0 +1,197 @@
+<section class="section-band">
+  <div class="section-heading">
+    <h2>偏移共识与邻号门控</h2>
+    <p>Stage162-166：回测只显示已开奖期命中；下一期候选只显示号码与训练指标，不显示命中。</p>
+  </div>
+  {% if not repeat_offset.exists %}
+  <article class="material-regular depth-1 card">
+    <h2>报告缺失</h2>
+    <p class="empty">还没有 Stage164+ 输出。点击上方一键更新会生成 Stage162-166。</p>
+  </article>
+  {% else %}
+  {% set recovery = repeat_offset.recovery_gate or {} %}
+  {% set recovery_latest = recovery.latest or {} %}
+  {% set recovery_summary = recovery.summary or {} %}
+  {% set neighbor_six = repeat_offset.neighbor_six or {} %}
+  {% set six_summary = neighbor_six.top_summary or {} %}
+  {% set six_latest = neighbor_six.latest or {} %}
+  <div class="grid three-col">
+    {% for card in repeat_offset.cards %}
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2>
+          {% if card.name == "top50_consensus" %}<i class="ph ph-users-three"></i>
+          {% elif card.name == "fixed_stage162" %}<i class="ph ph-sliders-horizontal"></i>
+          {% else %}<i class="ph ph-chart-line"></i>{% endif %}
+          {{ card.label }}
+        </h2>
+        <span class="tag {% if card.latest.max_hits and card.latest.max_hits >= 4 %}tag-success{% else %}tag-info{% endif %}">
+          max {{ card.latest.max_hits if card.latest.max_hits is number else "—" }}
+        </span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>avg</dt><dd>{{ "%.3f"|format(card.summary.avg_max_hits or 0) }}</dd></div>
+        <div><dt>ge3 / ge4</dt><dd>{{ card.summary.ge3 or 0 }} / {{ card.summary.ge4 or 0 }}</dd></div>
+      </dl>
+      <div style="display:grid;gap:10px;margin-top:10px;">
+        {% for ticket in card.latest.tickets %}
+        <div>
+          {{ balls(ticket.numbers) }}
+          <div class="footnote-text" style="margin-top:4px;">
+            <code>{{ ticket.source }}|{{ ticket.variant }}</code>
+            {% if ticket.votes is number %} · votes {{ ticket.votes }}{% endif %}
+            {% if ticket.prev_overlap is number %} · prev {{ ticket.prev_overlap }}{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        {% for ticket in card.latest.tickets %}
+        <span class="footnote-text">{{ ticket.copy_text }}</span>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="grid two-col" style="margin-top:16px;">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-git-branch"></i> Stage165 切线门控</h2>
+        <span class="tag tag-research">{{ recovery.period_label or "rolling" }}</span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>规则</dt><dd>{{ recovery.rule_text or "—" }}</dd></div>
+        <div><dt>回测 avg</dt><dd>{{ "%.3f"|format(recovery_summary.avg_max_hits or 0) }}</dd></div>
+        <div><dt>回测 ge3 / ge4</dt><dd>{{ recovery_summary.ge3 or 0 }} / {{ recovery_summary.ge4 or 0 }}</dd></div>
+        <div><dt>最新回测选择</dt><dd>{{ recovery_latest.period or "—" }} · {{ recovery_latest.selected or "—" }}</dd></div>
+      </dl>
+      <div style="display:grid;gap:10px;margin-top:10px;">
+        {% for ticket in recovery_latest.tickets or [] %}
+        <div class="inline" style="gap:8px;align-items:center;flex-wrap:wrap;">
+          {{ balls(ticket.numbers) }}
+          <span class="footnote-text">{{ ticket.copy_text }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-target"></i> Stage166 邻号6码</h2>
+        <span class="tag tag-info">{{ neighbor_six.config_count or 0 }} configs</span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>回测区间</dt><dd>{{ neighbor_six.historical_label or "—" }}</dd></div>
+        <div><dt>随机E / top avg</dt><dd>{{ "%.3f"|format(neighbor_six.random_expectation or 0) }} / {{ "%.3f"|format(six_summary.avg_hits or 0) }}</dd></div>
+        <div><dt>lift / ge3 / ge4</dt><dd>{{ "%+.3f"|format(six_summary.lift_vs_random or 0) }} / {{ six_summary.ge3 or 0 }} / {{ six_summary.ge4 or 0 }}</dd></div>
+        <div><dt>最新回测</dt><dd>{{ six_latest.period or "—" }} · {{ six_latest.copy_text or "—" }}{% if six_latest.hits is number %} / hit={{ six_latest.hits }}{% endif %}</dd></div>
+      </dl>
+      <div class="footnote-text" style="margin-top:8px;">下一期 {{ neighbor_six.future_period or "—" }} 候选，括号里的 avg/lift 是该配置滚动回测指标。</div>
+      <div style="display:grid;gap:10px;margin-top:10px;">
+        {% for row in neighbor_six.next_predictions or [] %}
+        {% set row_summary = row.summary or {} %}
+        <div style="display:grid;gap:4px;">
+          <div class="inline" style="gap:8px;align-items:center;flex-wrap:wrap;">
+          {{ balls(row.numbers) }}
+          <span class="footnote-text">{{ row.copy_text }}</span>
+          </div>
+          <div class="footnote-text">
+            <code>{{ row.name }}</code> · avg {{ "%.3f"|format(row_summary.avg_hits or 0) }} · lift {{ "%+.3f"|format(row_summary.lift_vs_random or 0) }}
+            {% if row.source_text %} · 来源 {{ row.source_text }}{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+
+  {% if recovery.user_ticket_audit %}
+  <article class="material-regular depth-1 card" style="margin-top:16px;">
+    <div class="card-topline">
+      <h2><i class="ph ph-ruler"></i> 你的票邻近审计</h2>
+      <span class="tag tag-info">exact / soft</span>
+    </div>
+    <p class="footnote-text" style="margin:8px 0 0 0;">exact 是真命中；±1/±2 是环形距离不超过 1/2 的邻近命中，包含 exact。</p>
+    <div style="overflow-x:auto;">
+      <table class="data" style="width:100%;font-size:12px;">
+        <thead><tr><th>标签</th><th>票</th><th>exact</th><th>±1</th><th>±2</th><th>nearest</th></tr></thead>
+        <tbody>
+          {% for row in recovery.user_ticket_audit %}
+          <tr>
+            <td><code>{{ row.label }}</code></td>
+            <td><code>{{ row.ticket }}</code></td>
+            <td>{{ row.exact }}</td>
+            <td>{{ row.soft1 }}</td>
+            <td>{{ row.soft2 }}</td>
+            <td><code>{{ row.nearest }}</code></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+  {% endif %}
+
+  <div class="grid two-col" style="margin-top:16px;">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-gauge"></i> 参数稳定性</h2>
+        <span class="tag tag-research">{{ repeat_offset.config_count }} configs</span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>最新 4+4</dt><dd>{{ repeat_stability.latest_both_ge4_count or 0 }} / {{ repeat_stability.config_count or 0 }}</dd></div>
+        <div><dt>最新至少一张4</dt><dd>{{ repeat_stability.latest_max_ge4_count or 0 }} / {{ repeat_stability.config_count or 0 }}</dd></div>
+        <div><dt>4+4 比例</dt><dd>{{ "%.1f%%"|format((repeat_stability.both_rate or 0) * 100) }}</dd></div>
+        <div><dt>目标期</dt><dd>{{ repeat_offset.latest_period or "—" }}</dd></div>
+      </dl>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-repeat"></i> 上期重叠桶</h2>
+        <span class="tag tag-info">ticket prev overlap</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>重叠</th><th>样本</th><th>avg</th><th>ge3</th><th>ge4</th></tr></thead>
+          <tbody>
+            {% for row in repeat_offset.overlap_buckets %}
+            <tr>
+              <td>{{ row.bucket }}</td>
+              <td>{{ row.count }}</td>
+              <td>{{ "%.3f"|format(row.avg_hits or 0) }}</td>
+              <td>{{ row.ge3 }}</td>
+              <td>{{ row.ge4 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+
+  <article class="material-regular depth-1 card" style="margin-top:16px;">
+    <div class="card-topline">
+      <h2><i class="ph ph-crosshair"></i> 最新触发候选</h2>
+      <span class="tag tag-info">{{ repeat_offset.latest_candidates|length }}条</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data" style="width:100%;font-size:12px;">
+        <thead><tr><th>来源</th><th>号码</th><th>命中</th><th>prev</th><th>near</th></tr></thead>
+        <tbody>
+          {% for row in repeat_offset.latest_candidates %}
+          <tr>
+            <td><code>{{ row.source }}|{{ row.variant }}</code></td>
+            <td>{{ balls(row.numbers) }}</td>
+            <td>{{ row.hits }}</td>
+            <td>{{ row.prev_overlap }}</td>
+            <td>{{ row.prev_neighbor }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+  {% endif %}
+</section>

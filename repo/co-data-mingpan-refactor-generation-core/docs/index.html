@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONEMASTER // 快乐8·双色球 纯数据遥测与对冲控制台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d;
+      --surface: #0c1017;
+      --surface-2: #111620;
+      --border: rgba(226, 232, 240, 0.09);
+      --border-strong: rgba(226, 232, 240, 0.18);
+      --text: #edf2f7;
+      --muted: #7c899e;
+      --dim: #495468;
+      --amber: #e5a93c;
+      --amber-soft: rgba(229, 169, 60, 0.14);
+      --emerald: #2dd4a8;
+      --emerald-soft: rgba(45, 212, 168, 0.13);
+      --cobalt: #5ea0f7;
+      --cobalt-soft: rgba(94, 160, 247, 0.14);
+      --vermilion: #f0655b;
+      --vermilion-soft: rgba(240, 101, 91, 0.14);
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --sans: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Subtle aerospace telemetry coordinate grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(226, 232, 240, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(226, 232, 240, 0.024) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Top Flight-Deck Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .reticle {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+    }
+    .reticle::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+    }
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: var(--mono);
+    }
+    .telemetry-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .pill {
+      padding: 6px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill strong { color: var(--text); font-weight: 600; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-live { background: var(--emerald); }
+    .dot-warn { background: var(--amber); }
+
+    /* Layout Grids */
+    .grid-hero {
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1024px) {
+      .grid-hero, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .shell { padding: 14px 14px 48px; }
+    }
+
+    /* Instrument Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      position: relative;
+    }
+    .panel::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--border-strong);
+      border-left: 2px solid var(--border-strong);
+      pointer-events: none;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 4px 0 0;
+      letter-spacing: -0.01em;
+    }
+    .panel-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* KPI Strip */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+    }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 600;
+      margin: 6px 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .c-emerald { color: var(--emerald); }
+    .c-amber { color: var(--amber); }
+    .c-cobalt { color: var(--cobalt); }
+    .c-vermilion { color: var(--vermilion); }
+
+    /* Ball Tokens */
+    .ball-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .ball {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .ball-sm { width: 27px; height: 27px; font-size: 11px; }
+    .ball-core { border-color: var(--amber); background: var(--amber-soft); color: #fde68a; }
+    .ball-cold { border-color: var(--cobalt); background: var(--cobalt-soft); color: #bfdbfe; }
+    .ball-res  { border-color: #cbd5e1; background: rgba(226,232,240,0.12); color: #ffffff; }
+    .ball-nb   { border: 1px dashed var(--vermilion); background: var(--vermilion-soft); color: #fecaca; }
+    .ball-hit  { border-color: var(--emerald); background: var(--emerald-soft); color: #a7f3d0; }
+    .ball-near { border: 1px dashed var(--amber); background: rgba(229,169,60,0.10); color: #fcd34d; }
+    .ball-blue { border-color: var(--cobalt); background: rgba(94,160,247,0.22); color: #dbeafe; }
+
+    /* Ticket Cards inside Hero */
+    .ticket-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .ticket-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+    .ticket-name { font-size: 13px; font-weight: 600; }
+    .ticket-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+    }
+    .btn-copy {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: transparent;
+      color: var(--amber);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      padding: 4px 10px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+    .btn-copy:hover { background: var(--amber-soft); }
+
+    .dipole-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) { .dipole-grid { grid-template-columns: 1fr; } }
+    .dipole-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: rgba(7, 9, 13, 0.65);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* 80-Ball Orbital Radar Matrix */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+    .radar-cell {
+      aspect-ratio: 1 / 0.86;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      background: rgba(17, 22, 32, 0.6);
+      border: 1px solid rgba(226, 232, 240, 0.05);
+      position: relative;
+      user-select: none;
+    }
+    .radar-cell.is-core { color: #fde68a; border-color: var(--amber); background: var(--amber-soft); font-weight: 600; }
+    .radar-cell.is-cold { color: #bfdbfe; border-color: var(--cobalt); background: var(--cobalt-soft); font-weight: 600; }
+    .radar-cell.is-res  { color: #fff; border-color: #cbd5e1; background: rgba(226,232,240,0.16); font-weight: 600; }
+    .radar-cell.is-nb   { color: #fecaca; border: 1px dashed var(--vermilion); background: var(--vermilion-soft); font-weight: 600; }
+    .radar-cell.is-prev::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 4px;
+      height: 4px;
+      background: var(--emerald);
+      opacity: 0.7;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; display: inline-block; border: 1px solid var(--border-strong); }
+
+    /* Semi-Monthly Tabs & Bars */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .bar-track {
+      height: 8px;
+      background: rgba(226, 232, 240, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--amber); }
+    .advice-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .advice-list li {
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border-left: 2px solid var(--amber);
+      color: #cbd5e1;
+    }
+
+    /* Data Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    th, td {
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      background: rgba(17, 22, 32, 0.7);
+    }
+    tr:hover td { background: rgba(226, 232, 240, 0.02); }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+    }
+    .badge-pos { border-color: rgba(45,212,168,0.4); color: var(--emerald); background: var(--emerald-soft); }
+    .badge-near { border-color: rgba(240,101,91,0.4); color: var(--vermilion); background: var(--vermilion-soft); }
+
+    .chart-box {
+      width: 100%;
+      height: 210px;
+      background: rgba(7, 9, 13, 0.55);
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="reticle"></div>
+        <div>
+          <div class="brand-title">ONEMASTER // ORBITAL TELEMETRY</div>
+          <div class="brand-sub" id="engine-tag">LOADING TELEMETRY STREAM...</div>
+        </div>
+      </div>
+      <div class="telemetry-pills">
+        <div class="pill"><span class="dot dot-live"></span>目标期 <strong id="pill-target">—</strong></div>
+        <div class="pill">最新开奖 <strong id="pill-latest">—</strong></div>
+        <div class="pill"><span class="dot dot-warn" id="gate-dot"></span>变点门控 <strong id="pill-gate">—</strong></div>
+        <div class="pill">同步时间 <strong id="pill-updated">—</strong></div>
+      </div>
+    </header>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="grid-4" id="kpi-strip"></section>
+
+    <!-- Hero Command Matrix + 80-Ball Radar -->
+    <section class="grid-hero">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-kicker">PRIMARY DIRECTIVE · 唯一主线与邻号对冲</div>
+            <h2 class="panel-title">今日出号与 ±1 偶极子对冲矩阵</h2>
+          </div>
+          <div class="panel-meta" id="hero-meta">—</div>
+        </div>
+
+        <div class="ticket-block">
+          <div class="ticket-row-head">
+            <span class="ticket-name">核心母票 6 码（纯数据3 ＋ 三源冷号2 ＋ 扩散协同1 · 零命盘）</span>
+            <button class="btn-copy" onclick="copyText('wheel6')">COPY 6</button>
+          </div>
+          <div class="ball-strip" id="balls-wheel6"></div>
+          <div style="margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--muted);" id="slot-breakdown"></div>
+        </div>
+
+        <div class="ticket-block">
+          <div class="ticket-row-head">
+            <span class="ticket-name">★ 主推：9码偶极子 ±1 邻号对冲矩阵（6注选5 = ¥12）</span>
+            <button class="btn-copy" onclick="copyText('dipole9')">COPY 6×5</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+            将核心 6 码与其最强 3 个定向 ±1 邻号编入正交区组：同样 12 元，有奖率翻倍（32.2% vs 16.5%），直接捕捉 ±1 偏移。
+          </div>
+          <div class="ball-strip" id="balls-dipole9"></div>
+          <div class="dipole-grid" id="dipole-tickets"></div>
+        </div>
+
+        <div class="ticket-block" style="margin-bottom:0;">
+          <div class="ticket-row-head">
+            <span class="ticket-name">嵌套衍生票（选3 / 选4 / 选10 / ±1 邻号选3副票 ¥4）</span>
+            <button class="btn-copy" onclick="copyText('all')">COPY ALL</button>
+          </div>
+          <div style="display:grid;gap:8px;font-family:var(--mono);font-size:12px;" id="nested-plays"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-kicker">80-BALL SPATIAL RADAR</div>
+            <h2 class="panel-title">80 球空间分布与 ±1 邻号耦合图</h2>
+          </div>
+          <div class="panel-meta" id="radar-meta">上期绿点 · 虚线红框为±1对冲</div>
+        </div>
+        <div class="radar-grid" id="radar-grid"></div>
+        <div class="legend">
+          <span><i class="swatch" style="border-color:var(--amber);background:var(--amber-soft)"></i>核心3码</span>
+          <span><i class="swatch" style="border-color:var(--cobalt);background:var(--cobalt-soft)"></i>三源冷号2码</span>
+          <span><i class="swatch" style="border-color:#cbd5e1;background:rgba(226,232,240,0.16)"></i>协同残差1码</span>
+          <span><i class="swatch" style="border:1px dashed var(--vermilion);background:var(--vermilion-soft)"></i>定向±1对冲3码</span>
+          <span><i class="swatch" style="background:var(--emerald);width:6px;height:6px;border:none"></i>上期开奖号</span>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <div class="panel-kicker" style="margin-bottom:8px;">±1 邻号映射明细（自动规避与核心6码重复）</div>
+          <div id="neighbor-map" style="display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:11px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Semi-Monthly 15-Day Review + Cumulative Equity Curve -->
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-kicker">SEMI-MONTHLY DIAGNOSTIC · 每 15 期自动复盘</div>
+            <h2 class="panel-title">半月度槽位归因与自动调参建议</h2>
+          </div>
+          <div class="panel-meta">15-DRAW CYCLE ENGINE</div>
+        </div>
+        <div class="tabs" id="cycle-tabs"></div>
+        <div id="cycle-body"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-kicker">TELEMETRY CURVE &amp; ABLATION EVIDENCE</div>
+            <h2 class="panel-title">近 45 期策略累计返还率轨迹 &amp; 双色球月度守号</h2>
+          </div>
+          <div class="panel-meta" id="chart-meta">偶极子9码(绿) vs 传统六码(琥珀)</div>
+        </div>
+        <div class="chart-box" id="rtp-chart"></div>
+        <div style="margin-top:14px;padding:13px 14px;background:var(--surface-2);border:1px solid var(--border);" id="ssq-panel"></div>
+      </div>
+    </section>
+
+    <!-- Detailed Daily Ledger -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">IMMUTABLE SETTLEMENT LOG · 每日出号与开奖逐期核对</div>
+          <h2 class="panel-title">历史出号、开奖实况、±1 邻号偏移与各策略逐期结算明细</h2>
+        </div>
+        <div class="panel-meta">绿框=直接命中 · 琥珀虚线=差±1命中邻号</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>期号 / 日期</th>
+              <th>核心6码（绿=直中 / 虚框=±1邻中）</th>
+              <th>±1对冲3码</th>
+              <th>直中 / ±1邻中</th>
+              <th>传统六码 ¥12</th>
+              <th>偶极子9码 ¥12</th>
+              <th>偶极子+邻选3 ¥16</th>
+              <th>选3 / 选4</th>
+              <th>当期开奖20球</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>ONEMASTER PURE-DATA TELEMETRY · ZERO-MINGPAN ARCHITECTURE · GITHUB ACTIONS DAILY AUTOMATION</span>
+      <span>客观统计边界：单注固定赔率彩票长期期望为负；本控制台用于多源融合、±1 对冲结构、半月度复盘与 3D 硬上限阶段控仓研究。</span>
+    </footer>
+  </div>
+
+  <script>
+    let STATE = null;
+    const pad = n => String(n).padStart(2, '0');
+
+    function copyText(mode) {
+      if (!STATE) return;
+      const t = STATE.live_target.tickets;
+      let txt = '';
+      if (mode === 'wheel6') txt = t.wheel6.map(pad).join(' ');
+      else if (mode === 'dipole9') txt = t.dipole9_tickets_6x2y.map((r, i) => `注${i+1}: ${r.map(pad).join(' ')}`).join('\n');
+      else txt = [
+        `期号 ${STATE.live_target.period}`,
+        `选3: ${t.pick3.map(pad).join(' ')}`,
+        `选4: ${t.pick4.map(pad).join(' ')}`,
+        `六码复式: ${t.wheel6.map(pad).join(' ')}`,
+        `偶极子9码6注:\n` + t.dipole9_tickets_6x2y.map((r, i) => `  注${i+1}: ${r.map(pad).join(' ')}`).join('\n'),
+        `邻号选3副票: ${t.neighbor_pick3_hedge.map(r => r.map(pad).join(' ')).join(' | ')}`,
+        `选10: ${t.pick10.map(pad).join(' ')}`,
+      ].join('\n');
+      navigator.clipboard.writeText(txt);
+    }
+
+    function renderCycle(idx) {
+      const reviews = STATE.semi_monthly_reviews || [];
+      if (!reviews.length) return;
+      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const rv = reviews[idx];
+      const sm = rv.slot_means;
+      const rtp = rv.strategy_rtp;
+      const bar = (label, val, ref, maxV, color) => {
+        const pct = Math.min(100, Math.max(4, (val / maxV) * 100));
+        return `<div class="bar-row">
+          <span style="color:var(--muted)">${label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+          <span style="text-align:right">${val.toFixed(2)} <span style="color:var(--dim)">/${ref}</span></span>
+        </div>`;
+      };
+      document.getElementById('cycle-body').innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px;">
+          <span>周期：${rv.period_range} (${rv.date_range})</span>
+          <span>样本 ${rv.n_draws} 期 · ±1失手邻中率 <strong class="c-vermilion">${(sm.pm1_near_miss_rate*100).toFixed(1)}%</strong></span>
+        </div>
+        ${bar('核心槽 3码', sm['core3_vs_0.75'], '0.75', 1.4, 'var(--amber)')}
+        ${bar('冷号槽 2码', sm['cold2_vs_0.50'], '0.50', 1.0, 'var(--cobalt)')}
+        ${bar('协同残差 1码', sm['res1_vs_0.25'], '0.25', 0.6, '#cbd5e1')}
+        ${bar('±1对冲 3码', sm['neighbor3_vs_0.75'], '0.75', 1.4, 'var(--vermilion)')}
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-family:var(--mono);font-size:12px;">
+          <div class="kpi" style="padding:10px;"><div class="kpi-label">偶极子9码 RTP</div><div class="kpi-val c-emerald" style="font-size:18px;">${(rtp.dipole9_12y*100).toFixed(1)}%</div><div class="kpi-sub">返 ¥${rv.payouts_yuan.dipole9_12y} / ¥${rv.payouts_yuan.cost12}</div></div>
+          <div class="kpi" style="padding:10px;"><div class="kpi-label">传统六码 RTP</div><div class="kpi-val c-amber" style="font-size:18px;">${(rtp.wheel6_12y*100).toFixed(1)}%</div><div class="kpi-sub">返 ¥${rv.payouts_yuan.wheel6_12y} / ¥${rv.payouts_yuan.cost12}</div></div>
+          <div class="kpi" style="padding:10px;"><div class="kpi-label">偶极子+邻选3</div><div class="kpi-val c-cobalt" style="font-size:18px;">${(rtp.dipole9_plus_nb3_16y*100).toFixed(1)}%</div><div class="kpi-sub">返 ¥${rv.payouts_yuan.dipole9_plus_nb3_16y} / ¥${rv.payouts_yuan.cost16}</div></div>
+        </div>
+        <ul class="advice-list">${rv.tuning_advice.map(a => `<li>${a}</li>`).join('')}</ul>
+      `;
+    }
+
+    function renderChart(recentDesc) {
+      const rows = [...recentDesc].reverse();
+      if (!rows.length) return;
+      let cw6 = 0, cd9 = 0;
+      const ptsW6 = [], ptsD9 = [];
+      rows.forEach((r, i) => {
+        cw6 += r.settlement.payouts.wheel6_12y;
+        cd9 += r.settlement.payouts.dipole9_12y;
+        const cost = 12 * (i + 1);
+        ptsW6.push(cw6 / cost);
+        ptsD9.push(cd9 / cost);
+      });
+      const maxY = Math.max(1.2, ...ptsW6, ...ptsD9) * 1.08;
+      const W = 560, H = 186, padL = 38, padR = 12, padT = 12, padB = 22;
+      const x = i => padL + (i / Math.max(1, rows.length - 1)) * (W - padL - padR);
+      const y = v => H - padB - (v / maxY) * (H - padT - padB);
+      const poly = arr => arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      const y100 = y(1.0);
+      const y57 = y(0.575);
+      document.getElementById('rtp-chart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none">
+          <line x1="${padL}" y1="${y100}" x2="${W-padR}" y2="${y100}" stroke="rgba(45,212,168,0.28)" stroke-dasharray="4 4"/>
+          <text x="4" y="${y100+4}" fill="#2dd4a8" font-size="9" font-family="IBM Plex Mono">100%</text>
+          <line x1="${padL}" y1="${y57}" x2="${W-padR}" y2="${y57}" stroke="rgba(226,232,240,0.14)" stroke-dasharray="2 3"/>
+          <text x="4" y="${y57+4}" fill="#7c899e" font-size="9" font-family="IBM Plex Mono">57.5%</text>
+          <polyline fill="none" stroke="#e5a93c" stroke-width="1.8" points="${poly(ptsW6)}" />
+          <polyline fill="none" stroke="#2dd4a8" stroke-width="2.2" points="${poly(ptsD9)}" />
+          <text x="${padL}" y="${H-5}" fill="#7c899e" font-size="9" font-family="IBM Plex Mono">${rows[0].period}</text>
+          <text x="${W-56}" y="${H-5}" fill="#7c899e" font-size="9" font-family="IBM Plex Mono">${rows[rows.length-1].period}</text>
+        </svg>`;
+    }
+
+    async function boot() {
+      const resp = await fetch('./data/dashboard.json?t=' + Date.now());
+      STATE = await resp.json();
+      const lt = STATE.live_target;
+      const kpi = STATE.kpi_recent;
+      const ab = STATE.ablation_benchmarks;
+
+      document.getElementById('engine-tag').textContent = STATE.engine_version;
+      document.getElementById('pill-target').textContent = `${lt.period} (${lt.date})`;
+      document.getElementById('pill-latest').textContent = `${STATE.latest_settled_kl8.period} (${STATE.latest_settled_kl8.date})`;
+      document.getElementById('pill-gate').textContent = lt.regime.gate_active ? `ACTIVE · E[r]=${lt.regime.expected_run_length}` : `STANDBY · 低分化`;
+      document.getElementById('gate-dot').className = lt.regime.gate_active ? 'dot dot-live' : 'dot dot-warn';
+      document.getElementById('pill-updated').textContent = STATE.updated_at_beijing.replace('T', ' ').slice(0, 16);
+
+      document.getElementById('kpi-strip').innerHTML = `
+        <div class="kpi"><div class="kpi-label">去命盘消融验证 (1318期)</div><div class="kpi-val c-emerald">+8.7%</div><div class="kpi-sub">纯数据 RTP ${(ab.pure_data_full1318_rtp*100).toFixed(1)}% vs 含命盘 ${(ab.with_mingpan_full1318_rtp*100).toFixed(1)}% (命盘AUC ${ab.mingpan_full1318_auc.toFixed(4)})</div></div>
+        <div class="kpi"><div class="kpi-label">偶极子9码对冲全史 / 2026</div><div class="kpi-val c-amber">${(ab.dipole9_full1318_rtp*100).toFixed(1)}% / ${(ab.dipole9_2026_rtp*100).toFixed(1)}%</div><div class="kpi-sub">近${kpi.n_settled}期有奖率 ${(kpi.dipole9_any_prize_rate*100).toFixed(1)}% · 加邻选3达 ${(kpi.dipole16_any_prize_rate*100).toFixed(1)}%</div></div>
+        <div class="kpi"><div class="kpi-label">近 ${kpi.n_settled} 期六码均命中</div><div class="kpi-val c-cobalt">${kpi.mean_wheel6_hits.toFixed(3)}</div><div class="kpi-sub">随机基准 1.500 · 定向±1邻号3码均中 ${kpi.mean_neighbor3_hits.toFixed(3)}</div></div>
+        <div class="kpi"><div class="kpi-label">双色球65维反拥挤 / 3D硬上限</div><div class="kpi-val">${ab.ssq_super_crowd_2026_spearman.toFixed(3)}</div><div class="kpi-sub">2026秩相关 0.585 · 3D硬上限理论收正率 ${(ab.hardcap360_stage_profit_theory*100).toFixed(1)}%</div></div>
+      `;
+
+      const coreSet = new Set(lt.slots.core3);
+      const coldSet = new Set(lt.slots.cold2);
+      const resSet  = new Set(lt.slots.residual1);
+      const nbSet   = new Set(lt.slots.neighbor_hedge3);
+      const prevSet = new Set(STATE.latest_settled_kl8.numbers);
+
+      document.getElementById('hero-meta').textContent = `期号 ${lt.period} · 权重 Data/BOCPD/Ridge = ${lt.weights.core_Data_BOCPD_Ridge.join(' / ')}`;
+      document.getElementById('balls-wheel6').innerHTML = lt.tickets.wheel6.map(n => {
+        const cls = coreSet.has(n) ? 'ball-core' : coldSet.has(n) ? 'ball-cold' : 'ball-res';
+        return `<span class="ball ${cls}">${pad(n)}</span>`;
+      }).join('');
+      document.getElementById('slot-breakdown').textContent =
+        `核心3: [${lt.slots.core3.map(pad).join(', ')}]  ·  三源冷号2: [${lt.slots.cold2.map(pad).join(', ')}]  ·  协同残差1: [${lt.slots.residual1.map(pad).join(', ')}]`;
+
+      document.getElementById('balls-dipole9').innerHTML = lt.tickets.dipole9_pool.map(n => {
+        const cls = nbSet.has(n) ? 'ball-nb' : coreSet.has(n) ? 'ball-core' : coldSet.has(n) ? 'ball-cold' : 'ball-res';
+        return `<span class="ball ${cls}">${pad(n)}</span>`;
+      }).join('');
+
+      document.getElementById('dipole-tickets').innerHTML = lt.tickets.dipole9_tickets_6x2y.map((tk, i) => `
+        <div class="dipole-item">
+          <span style="color:var(--muted)">TICKET 0${i+1}</span>
+          <span>${tk.map(n => `<span style="margin-left:5px;color:${nbSet.has(n)?'var(--vermilion)':'var(--text)'}">${pad(n)}</span>`).join('')}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('nested-plays').innerHTML = `
+        <div><span style="color:var(--muted)">唯一选3 (¥2)：</span> <strong class="c-amber">${lt.tickets.pick3.map(pad).join(' ')}</strong></div>
+        <div><span style="color:var(--muted)">唯一选4 (¥2)：</span> <strong class="c-amber">${lt.tickets.pick4.map(pad).join(' ')}</strong></div>
+        <div><span style="color:var(--muted)">±1邻号选3副票 (¥4)：</span> <strong class="c-vermilion">${lt.tickets.neighbor_pick3_hedge.map(r => r.map(pad).join(' ')).join('  |  ')}</strong></div>
+        <div><span style="color:var(--muted)">唯一选10 (¥2)：</span> <strong>${lt.tickets.pick10.map(pad).join(' ')}</strong></div>
+      `;
+
+      // 80-Ball Radar Grid
+      let radarHtml = '';
+      for (let i = 1; i <= 80; i++) {
+        const classes = ['radar-cell'];
+        if (coreSet.has(i)) classes.push('is-core');
+        else if (coldSet.has(i)) classes.push('is-cold');
+        else if (resSet.has(i)) classes.push('is-res');
+        else if (nbSet.has(i)) classes.push('is-nb');
+        if (prevSet.has(i)) classes.push('is-prev');
+        radarHtml += `<div class="${classes.join(' ')}" title="号码 ${pad(i)}">${pad(i)}</div>`;
+      }
+      document.getElementById('radar-grid').innerHTML = radarHtml;
+
+      document.getElementById('neighbor-map').innerHTML = (lt.slots.neighbor_pairs || []).map((p, idx) => `
+        <span class="pill" style="padding:4px 8px;border-color:${idx<3?'rgba(240,101,91,0.45)':'var(--border)'}">
+          ${pad(p.from_core)} <span style="color:var(--vermilion)">${p.shift}</span> → <strong>${pad(p.neighbor)}</strong>
+        </span>
+      `).join('');
+
+      // Semi-Monthly Review Tabs
+      const tabsEl = document.getElementById('cycle-tabs');
+      tabsEl.innerHTML = (STATE.semi_monthly_reviews || []).map((rv, i) => `
+        <button class="tab-btn ${i===0?'active':''}" onclick="renderCycle(${i})">周期#${rv.cycle_id} · ${rv.period_range}</button>
+      `).join('');
+      renderCycle(0);
+
+      // Chart
+      renderChart(STATE.recent_ledger || []);
+
+      // SSQ Panel
+      const ssq = STATE.ssq;
+      const bestRed = (ssq.recommended_red_sets_synced || [])[0] || {reds: [], predicted_crowding_ratio: 0};
+      document.getElementById('ssq-panel').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:13px;font-weight:600;">双色球月度反拥挤守号 · 6红 + 10蓝（¥20 卡派奖门槛）</span>
+          <span class="ticket-tag">奖池 ${ssq.pool_billion} 亿 · 至 ${ssq.latest_official_period} 期</span>
+        </div>
+        <div class="ball-strip" style="margin-bottom:8px;">
+          ${bestRed.reds.map(n => `<span class="ball ball-sm ball-nb">${pad(n)}</span>`).join('')}
+          <span style="color:var(--dim);margin:0 4px;">+</span>
+          ${(ssq.recommended_10_blues_synced || []).map(n => `<span class="ball ball-sm ball-blue">${pad(n)}</span>`).join('')}
+        </div>
+        <div style="font-size:12px;color:var(--muted);">${ssq.promo_note}（预测分摊系数 ${bestRed.predicted_crowding_ratio}，相对热门组合奖金分摊优势 >2.1x）</div>
+      `;
+
+      // Ledger Table
+      document.getElementById('ledger-tbody').innerHTML = (STATE.recent_ledger || []).map(r => {
+        const aset = new Set(r.actual_numbers || []);
+        const nearSet = new Set(r.settlement.hits.wheel6_pm1_near_miss_balls || []);
+        const pay = r.settlement.payouts;
+        const w6Html = r.tickets.wheel6.map(n => {
+          const cls = aset.has(n) ? 'ball-hit' : nearSet.has(n) ? 'ball-near' : '';
+          return `<span class="ball ball-sm ${cls}">${pad(n)}</span>`;
+        }).join('');
+        const nbHtml = r.slots.neighbor_hedge3.map(n => {
+          const cls = aset.has(n) ? 'ball-hit' : 'ball-nb';
+          return `<span class="ball ball-sm ${cls}">${pad(n)}</span>`;
+        }).join('');
+        return `<tr>
+          <td><strong>${r.period}</strong><br/><span style="color:var(--muted);font-size:11px;">${r.date}</span></td>
+          <td><div class="ball-strip" style="gap:4px;">${w6Html}</div></td>
+          <td><div class="ball-strip" style="gap:4px;">${nbHtml}</div></td>
+          <td>
+            <span class="badge ${r.settlement.hits.wheel6>=3?'badge-pos':''}">直中 ${r.settlement.hits.wheel6}/6</span>
+            <span class="badge badge-near" style="margin-left:4px;">±1邻 ${r.settlement.hits.wheel6_pm1_near_miss_count}</span>
+          </td>
+          <td class="${pay.wheel6_12y>=12?'c-emerald':''}">¥${pay.wheel6_12y}</td>
+          <td class="${pay.dipole9_12y>=12?'c-emerald':''}"><strong>¥${pay.dipole9_12y}</strong></td>
+          <td class="${pay.dipole9_plus_nb3_16y>=16?'c-emerald':''}">¥${pay.dipole9_plus_nb3_16y}</td>
+          <td>¥${pay.pick3_2y} / ¥${pay.pick4_2y}</td>
+          <td style="color:var(--muted);max-width:260px;line-height:1.5;">${(r.actual_numbers||[]).map(pad).join(' ')}</td>
+        </tr>`;
+      }).join('');
+    }
+    boot();
+  </script>
+</body>
+</html>

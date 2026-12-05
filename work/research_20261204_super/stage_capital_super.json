@@ -1,0 +1,397 @@
+{
+  "theoretical_uniform_reach_prob": {
+    "hard_cap360_target_plus12": 0.6728603268897192,
+    "hard_cap360_target_plus36": 0.5688864069516287,
+    "wallet360_target_plus50": 0.5572593716160424
+  },
+  "replay_all_43_stages": {
+    "n_stages": 43,
+    "streams": {
+      "true_bocpd": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.06976744186046512,
+          "target_hit_rate": 0.06976744186046512,
+          "mean_net": -199.25581395348837,
+          "median_net": -272.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.44651162790697674
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.6976744186046512,
+          "target_hit_rate": 0.6976744186046512,
+          "mean_net": -76.65116279069767,
+          "median_net": 12.0,
+          "mean_staked": 160.32558139534885,
+          "max_staked": 360.0,
+          "realized_rtp": 0.5219031041485349
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.6511627906976745,
+          "target_hit_rate": 0.6511627906976745,
+          "mean_net": -42.58139534883721,
+          "median_net": 38.0,
+          "mean_staked": 197.30232558139534,
+          "max_staked": 360.0,
+          "realized_rtp": 0.7841819896275342
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.627906976744186,
+          "target_hit_rate": 0.627906976744186,
+          "mean_net": -93.34883720930233,
+          "median_net": 53.0,
+          "mean_staked": 250.0,
+          "max_staked": 510.0,
+          "realized_rtp": 0.6266046511627907
+        }
+      },
+      "super_meta": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.11627906976744186,
+          "target_hit_rate": 0.11627906976744186,
+          "mean_net": -148.4418604651163,
+          "median_net": -272.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.5876614987080103
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.627906976744186,
+          "target_hit_rate": 0.627906976744186,
+          "mean_net": -92.81395348837209,
+          "median_net": 12.0,
+          "mean_staked": 179.2093023255814,
+          "max_staked": 360.0,
+          "realized_rtp": 0.48209187645990137
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.5116279069767442,
+          "target_hit_rate": 0.5116279069767442,
+          "mean_net": -112.46511627906976,
+          "median_net": 36.0,
+          "mean_staked": 215.02325581395348,
+          "max_staked": 360.0,
+          "realized_rtp": 0.47696301103179756
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.5581395348837209,
+          "target_hit_rate": 0.5581395348837209,
+          "mean_net": -120.27906976744185,
+          "median_net": 51.0,
+          "mean_staked": 276.74418604651163,
+          "max_staked": 548.0,
+          "realized_rtp": 0.5653781512605042
+        }
+      },
+      "home_synergy": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.09302325581395349,
+          "target_hit_rate": 0.09302325581395349,
+          "mean_net": -57.116279069767444,
+          "median_net": -281.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.841343669250646
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.7441860465116279,
+          "target_hit_rate": 0.7441860465116279,
+          "mean_net": -57.395348837209305,
+          "median_net": 14.0,
+          "mean_staked": 164.46511627906978,
+          "max_staked": 360.0,
+          "realized_rtp": 0.6510180995475113
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.6976744186046512,
+          "target_hit_rate": 0.6976744186046512,
+          "mean_net": -51.372093023255815,
+          "median_net": 40.0,
+          "mean_staked": 181.06976744186048,
+          "max_staked": 360.0,
+          "realized_rtp": 0.7162856408939121
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.6511627906976745,
+          "target_hit_rate": 0.6511627906976745,
+          "mean_net": -81.11627906976744,
+          "median_net": 51.0,
+          "mean_staked": 208.6046511627907,
+          "max_staked": 530.0,
+          "realized_rtp": 0.6111482720178373
+        }
+      },
+      "home321_priority": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.16279069767441862,
+          "target_hit_rate": 0.16279069767441862,
+          "mean_net": 129.51162790697674,
+          "median_net": -263.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 1.3597545219638243
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.6744186046511628,
+          "target_hit_rate": 0.6744186046511628,
+          "mean_net": -56.69767441860465,
+          "median_net": 12.0,
+          "mean_staked": 187.02325581395348,
+          "max_staked": 360.0,
+          "realized_rtp": 0.6968415816960954
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.5348837209302325,
+          "target_hit_rate": 0.5348837209302325,
+          "mean_net": -106.5813953488372,
+          "median_net": 37.0,
+          "mean_staked": 226.88372093023256,
+          "max_staked": 360.0,
+          "realized_rtp": 0.5302378023780238
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.5116279069767442,
+          "target_hit_rate": 0.5116279069767442,
+          "mean_net": -125.02325581395348,
+          "median_net": 50.0,
+          "mean_staked": 296.83720930232556,
+          "max_staked": 554.0,
+          "realized_rtp": 0.5788154183641492
+        }
+      },
+      "uniform_random": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.11627906976744186,
+          "target_hit_rate": 0.11627906976744186,
+          "mean_net": -156.3953488372093,
+          "median_net": -290.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.5655684754521964
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.5581395348837209,
+          "target_hit_rate": 0.5581395348837209,
+          "mean_net": -98.90697674418605,
+          "median_net": 12.0,
+          "mean_staked": 199.2093023255814,
+          "max_staked": 360.0,
+          "realized_rtp": 0.5035022180714452
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.5116279069767442,
+          "target_hit_rate": 0.5116279069767442,
+          "mean_net": -118.34883720930233,
+          "median_net": 36.0,
+          "mean_staked": 217.06976744186048,
+          "max_staked": 360.0,
+          "realized_rtp": 0.4547889436468824
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.4418604651162791,
+          "target_hit_rate": 0.4418604651162791,
+          "mean_net": -173.95348837209303,
+          "median_net": -359.0,
+          "mean_staked": 293.6279069767442,
+          "max_staked": 516.0,
+          "realized_rtp": 0.4075716774908918
+        }
+      }
+    }
+  },
+  "replay_2026_10_stages": {
+    "n_stages": 10,
+    "streams": {
+      "true_bocpd": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.3,
+          "target_hit_rate": 0.3,
+          "mean_net": 80.8,
+          "median_net": -219.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 1.2244444444444444
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.9,
+          "target_hit_rate": 0.9,
+          "mean_net": -9.9,
+          "median_net": 17.0,
+          "mean_staked": 103.2,
+          "max_staked": 360.0,
+          "realized_rtp": 0.9040697674418605
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.9,
+          "target_hit_rate": 0.9,
+          "mean_net": 11.0,
+          "median_net": 41.5,
+          "mean_staked": 110.0,
+          "max_staked": 360.0,
+          "realized_rtp": 1.1
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.9,
+          "target_hit_rate": 0.9,
+          "mean_net": 20.7,
+          "median_net": 62.0,
+          "mean_staked": 171.0,
+          "max_staked": 410.0,
+          "realized_rtp": 1.1210526315789473
+        }
+      },
+      "super_meta": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.2,
+          "target_hit_rate": 0.2,
+          "mean_net": -30.5,
+          "median_net": -215.5,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.9152777777777777
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.8,
+          "target_hit_rate": 0.8,
+          "mean_net": -42.0,
+          "median_net": 13.0,
+          "mean_staked": 124.6,
+          "max_staked": 360.0,
+          "realized_rtp": 0.6629213483146067
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.8,
+          "target_hit_rate": 0.8,
+          "mean_net": -25.7,
+          "median_net": 43.5,
+          "mean_staked": 151.8,
+          "max_staked": 360.0,
+          "realized_rtp": 0.8306982872200264
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.6,
+          "target_hit_rate": 0.6,
+          "mean_net": -76.4,
+          "median_net": 54.5,
+          "mean_staked": 241.2,
+          "max_staked": 516.0,
+          "realized_rtp": 0.6832504145936982
+        }
+      },
+      "home_synergy": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.2,
+          "target_hit_rate": 0.2,
+          "mean_net": -70.7,
+          "median_net": -276.5,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.8036111111111112
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.5,
+          "target_hit_rate": 0.5,
+          "mean_net": -123.1,
+          "median_net": -125.0,
+          "mean_staked": 247.6,
+          "max_staked": 360.0,
+          "realized_rtp": 0.502827140549273
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.5,
+          "target_hit_rate": 0.5,
+          "mean_net": -48.6,
+          "median_net": -115.0,
+          "mean_staked": 263.8,
+          "max_staked": 360.0,
+          "realized_rtp": 0.8157695223654283
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.7,
+          "target_hit_rate": 0.7,
+          "mean_net": -70.4,
+          "median_net": 51.0,
+          "mean_staked": 285.2,
+          "max_staked": 518.0,
+          "realized_rtp": 0.7531556802244039
+        }
+      },
+      "home321_priority": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.2,
+          "target_hit_rate": 0.2,
+          "mean_net": -45.7,
+          "median_net": -254.0,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.8730555555555556
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.8,
+          "target_hit_rate": 0.8,
+          "mean_net": -45.7,
+          "median_net": 12.0,
+          "mean_staked": 124.4,
+          "max_staked": 360.0,
+          "realized_rtp": 0.632636655948553
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.7,
+          "target_hit_rate": 0.7,
+          "mean_net": -43.6,
+          "median_net": 40.5,
+          "mean_staked": 204.2,
+          "max_staked": 360.0,
+          "realized_rtp": 0.7864838393731636
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.5,
+          "target_hit_rate": 0.5,
+          "mean_net": -145.3,
+          "median_net": -154.0,
+          "mean_staked": 341.2,
+          "max_staked": 534.0,
+          "realized_rtp": 0.5741500586166471
+        }
+      },
+      "uniform_random": {
+        "flat_pick5_cover6_360": {
+          "stage_profit_rate": 0.2,
+          "target_hit_rate": 0.2,
+          "mean_net": -64.2,
+          "median_net": -249.5,
+          "mean_staked": 360.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.8216666666666667
+        },
+        "hard_cap360_target_plus12": {
+          "stage_profit_rate": 0.7,
+          "target_hit_rate": 0.7,
+          "mean_net": -73.3,
+          "median_net": 18.5,
+          "mean_staked": 206.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.6441747572815534
+        },
+        "hard_cap360_target_plus36": {
+          "stage_profit_rate": 0.6,
+          "target_hit_rate": 0.6,
+          "mean_net": -88.1,
+          "median_net": 37.0,
+          "mean_staked": 169.0,
+          "max_staked": 360.0,
+          "realized_rtp": 0.47869822485207103
+        },
+        "wallet360_target_plus50": {
+          "stage_profit_rate": 0.8,
+          "target_hit_rate": 0.8,
+          "mean_net": -6.6,
+          "median_net": 56.0,
+          "mean_staked": 285.4,
+          "max_staked": 524.0,
+          "realized_rtp": 0.9768745620182201
+        }
+      }
+    }
+  }
+}

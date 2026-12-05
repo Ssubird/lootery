@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}开奖对账 · LotteryGPT{% endblock %}
+{% block content %}
+
+<section class="page-title">
+  <h1>📊 开奖对账历史</h1>
+  <p class="footnote-text">
+    把 <code>reports/archive/&lt;期&gt;/</code> 里的 live GBM forecast/heuristic forecast/四线/规则输出和
+    <code>data/user_purchases/&lt;期&gt;.json</code> 用户购票，跟实际开奖号对照。
+    <code>data_update</code> / <code>一键全更新</code> / <code>触发预测</code> 完成后自动跑一次；也可点
+    dashboard 上的 "📊 开奖对账" 按钮手动触发。
+  </p>
+</section>
+
+{% if not latest %}
+<div class="material-regular depth-1" style="padding:16px;border-radius:12px;background:#fff7e6;border:1px solid #ffd591;">
+  尚无对账报告。请先确保开奖已入库，然后点 dashboard 的 "📊 开奖对账" 按钮，或跑
+  <code>python scripts/run_reconciliation.py --auto-latest</code>。
+</div>
+{% else %}
+
+<section class="section-band" style="margin-top:18px;">
+  <h2>最近对账：期号 {{ latest.period }}</h2>
+  <div style="margin:8px 0;">
+    <strong>实际开奖号：</strong>
+    <code>{{ latest.actual_numbers|join(' ') }}</code>
+  </div>
+
+  {% set artifacts = latest.prediction_artifacts or {} %}
+  {% if artifacts.available %}
+  <h3 style="margin-top:14px;">统一预测命中榜</h3>
+  {% set best = artifacts.best or {} %}
+  <div style="margin:8px 0 10px 0;padding:10px 12px;border-radius:8px;background:#eef7ff;border:1px solid #b6dcff;">
+    <strong>全预测最佳：</strong>
+    <code>{{ best.ticket }}</code>
+    命中 <strong>{{ best.hits }}</strong>/{{ best.size }}
+    · {{ best.source }}/{{ best.bucket }} · {{ best.label }}
+    <span style="color:#667085;font-size:12px;margin-left:8px;">登记 {{ artifacts.row_count }} 条，ge4 {{ artifacts.ge4_count }} 条</span>
+  </div>
+  <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+    <thead>
+      <tr style="background:#eef1f6;text-align:left;">
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">#</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">source</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">bucket</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">label</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">ticket</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">命中</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">命中号</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in artifacts.rows %}
+      <tr>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ loop.index }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.source }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.bucket }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.label }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><code>{{ row.ticket }}</code></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><strong>{{ row.hits }}</strong>/{{ row.size }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><code>{{ row.hit_numbers }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if artifacts.skipped %}
+  <div style="margin-top:10px;padding:10px;border-radius:8px;background:#fffbe6;border:1px dashed #d4b106;font-size:12.5px;">
+    <strong>未纳入对账：</strong>
+    {% for row in artifacts.skipped %}
+      <code>{{ row.source }}</code> {{ row.reason }}{% if row.target_period %} target={{ row.target_period }}{% endif %}{% if not loop.last %} · {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endif %}
+
+  {% if latest.live_gbm_forecast and latest.live_gbm_forecast.available %}
+  <h3 style="margin-top:14px;">live GBM forecast</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:#eef1f6;text-align:left;">
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">#</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">ticket</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">命中</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">xuan5 单倍奖金</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">source_layer</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in latest.live_gbm_forecast.main %}
+      <tr>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">主#{{ loop.index }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><code>{{ row.ticket }}</code></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><strong>{{ row.hits }}</strong></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ "%.0f"|format(row.xuan5_prize_per_unit) }} 元</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.source_layer }}</td>
+      </tr>
+      {% endfor %}
+      {% for row in latest.live_gbm_forecast.exploration %}
+      <tr>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">E#{{ loop.index }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><code>{{ row.ticket }}</code></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><strong>{{ row.hits }}</strong></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ "%.0f"|format(row.xuan5_prize_per_unit) }} 元</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">exploration</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if latest.user_purchases and latest.user_purchases.available %}
+  <h3 style="margin-top:14px;">用户购票</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:#eef1f6;text-align:left;">
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">#</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">ticket</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">玩法</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">倍数</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">花费</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">命中</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">返奖</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">净</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in latest.user_purchases.tickets %}
+      <tr>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ loop.index }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><code>{{ row.ticket }}</code></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.play }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.multiplier }}x</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ "%.0f"|format(row.stake) }} 元</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;"><strong>{{ row.hits }}</strong></td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ "%.0f"|format(row.payout) }} 元</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;color:{% if row.net >= 0 %}#34a853{% else %}#d33a3a{% endif %};">{{ "%+.0f"|format(row.net) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="margin-top:8px;">
+    <strong>合计</strong>：投注 {{ "%.0f"|format(latest.user_purchases.total_stake) }} 元，
+    返奖 {{ "%.0f"|format(latest.user_purchases.total_payout) }} 元，
+    净 <span style="color:{% if latest.user_purchases.total_net >= 0 %}#34a853{% else %}#d33a3a{% endif %};">{{ "%+.0f"|format(latest.user_purchases.total_net) }} 元</span>，
+    ROI {{ "%+.3f"|format(latest.user_purchases.roi) }}
+  </div>
+  {% else %}
+  <div style="margin-top:10px;padding:10px;border-radius:8px;background:#fffbe6;border:1px dashed #d4b106;font-size:13px;">
+    要记录购票，编辑 <code>data/user_purchases/{{ latest.period }}.json</code>：
+    <pre style="margin-top:6px;font-size:11.5px;">[
+  {"ticket": [41, 13, 78, 9, 50], "play": "xuan5", "multiplier": 5, "stake": 10},
+  {"ticket": [41, 11, 80, 8, 51], "play": "xuan5", "multiplier": 5, "stake": 10}
+]</pre>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if history %}
+<section class="section-band" style="margin-top:18px;">
+  <h2>跨期日志（最近 {{ history|length }} 期）</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead>
+      <tr style="background:#eef1f6;text-align:left;">
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">期号</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">全预测最佳</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">ge4</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">主推最佳命中</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">你的净</th>
+        <th style="padding:6px 8px;border:1px solid #d8dce6;">开奖号</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in history %}
+      <tr>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.period }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{% if row.prediction_artifacts_best_hits is defined and row.prediction_artifacts_best_hits is not none %}{{ row.prediction_artifacts_best_hits }} · {{ row.prediction_artifacts_best_source }}{% else %}—{% endif %}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{% if row.prediction_artifacts_ge4_count is defined and row.prediction_artifacts_ge4_count is not none %}{{ row.prediction_artifacts_ge4_count }}{% else %}—{% endif %}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{{ row.live_gbm_main_max_hits if row.live_gbm_main_max_hits is not none else "—" }}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;">{% if row.user_total_net_rmb is not none %}{{ "%+.0f"|format(row.user_total_net_rmb) }} 元{% else %}—{% endif %}</td>
+        <td style="padding:6px 8px;border:1px solid #d8dce6;font-size:11px;"><code>{{ row.actual_numbers|join(' ') }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% endblock %}

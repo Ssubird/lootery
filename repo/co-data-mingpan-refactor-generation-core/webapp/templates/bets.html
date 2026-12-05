@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% from "components.html" import help_tip %}
+{% block title %}我的购买 · LotteryGPT{% endblock %}
+{% block content %}
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-promoted"><i class="ph ph-wallet"></i> 我的购买</span>
+    <span>开奖回填窗口 = {{ window }} 期</span>
+  </div>
+  <h1>我的购买</h1>
+  <p class="footnote-text">这里只做对账：记录真实买了什么号、花了多少钱。开奖后系统自动算命中和净盈亏。不会触发任何预测。</p>
+</section>
+
+<section class="section-band dashboard-grid">
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      已记录 / 已开奖
+      <span class="help-tip" tabindex="0" data-tooltip="左边是窗口内你录入的全部购买记录数；右边是其中已开奖、能自动结算的期数。">?</span>
+    </span>
+    <span class="value">{{ agg.bets_total }}<small style="font-size:18px;color:var(--text-tertiary);font-weight:600;"> / {{ agg.bets_settled }}</small></span>
+    <span class="meta">近 {{ window }} 期</span>
+  </article>
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      总花费
+      <span class="help-tip" tabindex="0" data-tooltip="所有 accepted（已成交）记录的投注金额汇总。被平台拒单或未实际购买的不计入。">?</span>
+    </span>
+    <span class="value">{{ "%.2f"|format(agg.total_stake) }}</span>
+    <span class="meta">已结算金额 {{ "%.2f"|format(agg.settled_stake) }} 元</span>
+  </article>
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      净盈亏
+      <span class="help-tip" tabindex="0" data-tooltip="派彩 − 投注。正数赚、负数亏。">?</span>
+    </span>
+    <span class="value {% if agg.net_profit > 0 %}is-pos{% elif agg.net_profit < 0 %}is-warn{% endif %}">{{ "%+.2f"|format(agg.net_profit) }}</span>
+    <span class="meta">累计派彩 {{ "%.2f"|format(agg.total_payout) }}</span>
+  </article>
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      回报率
+      <span class="help-tip" tabindex="0" data-tooltip="ROI = 净盈亏 / 总投注。-1 = 全亏，0 = 持平，>0 = 赚钱。">?</span>
+    </span>
+    <span class="value">{{ "%.3f"|format(agg.roi) if agg.roi is not none else "—" }}</span>
+    <span class="meta">5中/4中/3中 = {{ agg.hit5_count }}/{{ agg.hit4_count }}/{{ agg.hit3_count }}</span>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="grid two-col">
+    <article class="material-thick depth-2 card">
+      <div class="card-topline">
+        <h2>新增购买记录</h2>
+        <span class="tag tag-research"><i class="ph ph-plus-circle"></i> 表单</span>
+      </div>
+      <form method="POST" action="/bets" class="bet-form" style="display:grid;gap:14px;margin-top:12px;">
+        <label style="display:grid;gap:6px;">
+          <span class="subhead">期号</span>
+          <input type="text" name="period" required placeholder="例如 2026128">
+        </label>
+        <label style="display:grid;gap:6px;">
+          <span class="subhead">5 号票（多张用 <code>;</code> 分隔）</span>
+          <textarea name="tickets" rows="3" required placeholder="01 02 03 04 05; 06 07 08 09 10"></textarea>
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <label style="display:grid;gap:6px;">
+            <span class="subhead">每张金额（元）</span>
+            <input type="number" name="stake_per_ticket" step="0.5" min="0.5" value="2.0" required>
+          </label>
+          <label style="display:grid;gap:6px;">
+            <span class="subhead">购买状态</span>
+            <select name="purchase_status">
+              {% set status_zh = {'accepted':'已成交','rejected_by_platform':'平台拒单','not_bought':'未购买'} %}
+              {% for s in statuses %}<option value="{{ s }}">{{ status_zh.get(s, s) }}（{{ s }}）</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+        <label style="display:grid;gap:6px;">
+          <span class="subhead">购买时间（留空 = 现在）</span>
+          <input type="text" name="purchase_time" placeholder="2026-05-20T08:00:00+00:00">
+        </label>
+        <label style="display:grid;gap:6px;">
+          <span class="subhead">备注</span>
+          <input type="text" name="note" placeholder="可选">
+        </label>
+        <span class="action-with-help">
+          <button type="submit" class="btn-glass"><i class="ph ph-floppy-disk"></i><span>保存记录</span></button>
+          {{ help_tip("保存真实购买记录，用于开奖后自动计算命中数、派彩、净盈亏和回报率；不会触发任何预测。") }}
+        </span>
+      </form>
+      <p class="footnote-text" style="margin-top:14px;">
+        <strong>字段说明：</strong>金额用于花费聚合；时间用于购买节奏。状态有三种：
+        <code>已成交（accepted）</code>计入花费与结算 ·
+        <code>平台拒单（rejected_by_platform）</code>不计花费 ·
+        <code>未购买（not_bought）</code>仅作记录不计入。
+      </p>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2>状态字典</h2>
+        <span class="tag tag-info"><i class="ph ph-info"></i> 三种购买状态</span>
+      </div>
+      <div class="checklist" style="margin-top:12px;">
+        <div>
+          <i class="ph-fill ph-check-circle pass"></i>
+          <span class="label">已成交 <code>accepted</code></span>
+          <b>计入花费 + 结算</b>
+        </div>
+        <div>
+          <i class="ph ph-circle wait"></i>
+          <span class="label">平台拒单 <code>rejected_by_platform</code></span>
+          <b>不计花费</b>
+        </div>
+        <div>
+          <i class="ph ph-circle wait"></i>
+          <span class="label">未购买 <code>not_bought</code></span>
+          <b>仅作记录</b>
+        </div>
+      </div>
+      <p class="footnote-text" style="margin-top:14px;">
+        当开奖号开出且票命中 ≥3 时自动回填派彩（xuan5 玩法：3 中=¥3 / 4 中=¥21 / 5 中=¥1000，2025-12-30 新规）。
+        净盈亏 = 派彩 − 投注。
+      </p>
+      <p class="footnote-text">
+        <strong>注意：</strong>本页只做对账，不会改写预测；预测在首页触发，结果写入 <code>data/runtime/runs/</code>。
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>历史记录</h2>
+    <p>窗口内全部购买记录 · 按记录时间倒序</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>期号</th>
+          <th data-tooltip="本期购买的所有 5 号票">5 号票</th>
+          <th>金额</th>
+          <th>购买时间</th>
+          <th>购买状态</th>
+          <th data-tooltip="actual · 开奖出的 20 个号码">实际开奖</th>
+          <th>命中</th>
+          <th>净盈亏</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bets %}
+        {% set actual_set = (b.actual_numbers or [])|map('int')|list %}
+        <tr>
+          <td><code>{{ b.period }}</code></td>
+          <td>
+            {% for t in b.tickets %}
+            {% set thits = b.tickets_outcome[loop.index0].hits if b.tickets_outcome and loop.index0 < (b.tickets_outcome|length) else None %}
+            <div class="ball-row" style="gap:4px;margin-bottom:4px;">
+              {% for n in t %}
+              <span class="ball ball-xs {% if actual_set and n in actual_set %}{% if thits == 5 %}is-hit5{% else %}is-hit4{% endif %}{% elif thits is not none %}is-miss{% endif %}">
+                <span class="ball-num">{{ "%02d"|format(n) }}</span>
+              </span>
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </td>
+          <td>{{ "%.2f"|format(b.total_stake or 0) }}</td>
+          <td class="footnote-text">{{ b.purchase_time or "—" }}</td>
+          <td>
+            {% set status_zh = {'accepted':'已成交','rejected_by_platform':'平台拒单','not_bought':'未购买'} %}
+            <span class="tag tag-{{ b.purchase_status }}" data-tooltip="{{ ttip('purchase_' + b.purchase_status) }}">{{ status_zh.get(b.purchase_status, b.purchase_status) }}</span>
+          </td>
+          <td>
+            {% if b.actual_numbers %}
+            <div class="ball-row" style="gap:3px;flex-wrap:wrap;max-width:280px;">
+              {% for n in b.actual_numbers[:10] %}<span class="ball ball-xs is-actual"><span class="ball-num">{{ "%02d"|format(n) }}</span></span>{% endfor %}
+              {% if (b.actual_numbers|length) > 10 %}<small class="footnote">+{{ (b.actual_numbers|length) - 10 }}</small>{% endif %}
+            </div>
+            {% else %}<span class="footnote">未开</span>{% endif %}
+          </td>
+          <td>
+            {% if b.tickets_outcome %}
+              {% for o in b.tickets_outcome %}
+                {% if o.hits == 5 %}<span class="tag tag-success"><i class="ph-fill ph-trophy"></i>5</span>
+                {% elif o.hits == 4 %}<span class="tag tag-success">4</span>
+                {% elif o.hits == 3 %}<span class="tag tag-info">3</span>
+                {% else %}<span class="tag tag-pending">{{ o.hits }}</span>{% endif %}
+              {% endfor %}
+            {% else %}<span class="footnote">—</span>{% endif %}
+          </td>
+          <td class="{% if (b.net_profit or 0) > 0 %}pos{% elif (b.net_profit or 0) < 0 %}neg{% endif %}">
+            {{ "%+.2f"|format(b.net_profit) if b.net_profit is not none else "—" }}
+          </td>
+          <td class="footnote-text">{{ b.note or "" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="empty center">尚无购买记录。使用左侧表单提交第一张。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endblock %}

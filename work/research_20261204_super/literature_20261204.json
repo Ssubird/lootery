@@ -1,0 +1,219 @@
+{
+  "retrieved_utc": "2026-12-03T16:18:58.658872+00:00",
+  "arxiv": [
+    {
+      "topic": "Bayesian Online Changepoint Detection",
+      "arxiv_id": "0710.3742",
+      "url": "https://arxiv.org/abs/0710.3742",
+      "title": "Bayesian Online Changepoint Detection",
+      "authors": [
+        "Ryan Prescott Adams",
+        "David J. C. MacKay"
+      ],
+      "published": "2007-10-19",
+      "abstract": "Changepoints are abrupt variations in the generative parameters of a data sequence. Online detection of changepoints is useful in modelling and prediction of time series in application areas such as finance, biometrics, and robotics. While frequentist methods have yielded online filtering and prediction techniques, most Bayesian papers have focused on the retrospective segmentation problem. Here we examine the case where the model parameters before and after the changepoint are independent and we derive an online algorithm for exact inference of the most recent changepoint. We compute the prob"
+    },
+    {
+      "topic": "Determinantal Point Processes for Machine Learning (Kulesza & Taskar)",
+      "arxiv_id": "1207.6083",
+      "url": "https://arxiv.org/abs/1207.6083",
+      "title": "Determinantal point processes for machine learning",
+      "authors": [
+        "Alex Kulesza",
+        "Ben Taskar"
+      ],
+      "published": "2012-07-25",
+      "abstract": "Determinantal point processes (DPPs) are elegant probabilistic models of repulsion that arise in quantum physics and random matrix theory. In contrast to traditional structured models like Markov random fields, which become intractable and hard to approximate in the presence of negative correlations, DPPs offer efficient and exact algorithms for sampling, marginalization, conditioning, and other inference tasks. We provide a gentle introduction to DPPs, focusing on the intuitions, algorithms, and extensions that are most relevant to the machine learning community, and show how DPPs can be appl"
+    },
+    {
+      "topic": "Learning Nonsymmetric Determinantal Point Processes",
+      "arxiv_id": "1905.12962",
+      "url": "https://arxiv.org/abs/1905.12962",
+      "title": "Learning Nonsymmetric Determinantal Point Processes",
+      "authors": [
+        "Mike Gartrell",
+        "Victor-Emmanuel Brunel",
+        "Elvis Dohmatob",
+        "Syrine Krichene"
+      ],
+      "published": "2019-05-30",
+      "abstract": "Determinantal point processes (DPPs) have attracted substantial attention as an elegant probabilistic model that captures the balance between quality and diversity within sets. DPPs are conventionally parameterized by a positive semi-definite kernel matrix, and this symmetric kernel encodes only repulsive interactions between items. These so-called symmetric DPPs have significant expressive power, and have been successfully applied to a variety of machine learning tasks, including recommendation systems, information retrieval, and automatic summarization, among many others. Efficient algorithm"
+    },
+    {
+      "topic": "Set Transformer: Permutation-Invariant Neural Networks",
+      "arxiv_id": "1810.00825",
+      "url": "https://arxiv.org/abs/1810.00825",
+      "title": "Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks",
+      "authors": [
+        "Juho Lee",
+        "Yoonho Lee",
+        "Jungtaek Kim",
+        "Adam R. Kosiorek"
+      ],
+      "published": "2018-10-01",
+      "abstract": "Many machine learning tasks such as multiple instance learning, 3D shape recognition, and few-shot image classification are defined on sets of instances. Since solutions to such problems do not depend on the order of elements of the set, models used to address them should be permutation invariant. We present an attention-based neural network module, the Set Transformer, specifically designed to model interactions among elements in the input set. The model consists of an encoder and a decoder, both of which rely on attention mechanisms. In an effort to reduce computational complexity, we introd"
+    },
+    {
+      "topic": "Test-Time Training under Distribution Shifts",
+      "arxiv_id": "1909.13231",
+      "url": "https://arxiv.org/abs/1909.13231",
+      "title": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts",
+      "authors": [
+        "Yu Sun",
+        "Xiaolong Wang",
+        "Zhuang Liu",
+        "John Miller"
+      ],
+      "published": "2019-09-29",
+      "abstract": "In this paper, we propose Test-Time Training, a general approach for improving the performance of predictive models when training and test data come from different distributions. We turn a single unlabeled test sample into a self-supervised learning problem, on which we update the model parameters before making a prediction. This also extends naturally to data in an online stream. Our simple approach leads to improvements on diverse image classification benchmarks aimed at evaluating robustness to distribution shifts."
+    },
+    {
+      "topic": "TabPFN Small Tabular Foundation Model",
+      "arxiv_id": "2207.01848",
+      "url": "https://arxiv.org/abs/2207.01848",
+      "title": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second",
+      "authors": [
+        "Noah Hollmann",
+        "Samuel Müller",
+        "Katharina Eggensperger",
+        "Frank Hutter"
+      ],
+      "published": "2022-07-05",
+      "abstract": "We present TabPFN, a trained Transformer that can do supervised classification for small tabular datasets in less than a second, needs no hyperparameter tuning and is competitive with state-of-the-art classification methods. TabPFN performs in-context learning (ICL), it learns to make predictions using sequences of labeled examples (x, f(x)) given in the input, without requiring further parameter updates. TabPFN is fully entailed in the weights of our network, which accepts training and test samples as a set-valued input and yields predictions for the entire test set in a single forward pass. "
+    },
+    {
+      "topic": "Smart Predict then Optimize (Elmachtoub & Grigas)",
+      "arxiv_id": "1710.08005",
+      "url": "https://arxiv.org/abs/1710.08005",
+      "title": "Smart \"Predict, then Optimize\"",
+      "authors": [
+        "Adam N. Elmachtoub",
+        "Paul Grigas"
+      ],
+      "published": "2017-10-22",
+      "abstract": "Many real-world analytics problems involve two significant challenges: prediction and optimization. Due to the typically complex nature of each challenge, the standard paradigm is predict-then-optimize. By and large, machine learning tools are intended to minimize prediction error and do not account for how the predictions will be used in the downstream optimization problem. In contrast, we propose a new and very general framework, called Smart \"Predict, then Optimize\" (SPO), which directly leverages the optimization problem structure, i.e., its objective and constraints, for designing better "
+    },
+    {
+      "topic": "Strongly Adaptive Online Learning (Daniely et al.)",
+      "arxiv_id": "1502.04440",
+      "url": "https://arxiv.org/abs/1502.04440",
+      "title": "Ergodicity and fluctuations of a fluid particle driven by diffusions with jumps",
+      "authors": [
+        "Guodong Pang",
+        "Nikola Sandrić"
+      ],
+      "published": "2015-02-16",
+      "abstract": "In this paper, we study the long-time behavior of a fluid particle immersed in a turbulent fluid driven by a diffusion with jumps, that is, a Feller process associated with a non-local operator. We derive the law of large numbers and central limit theorem for the evolution process of the tracked fluid particle in the cases when the driving process: (i) has periodic coefficients, (ii) is ergodic or (iii) is a class of Lévy processes. The presented results generalize the classical and well-known results for fluid flows driven by elliptic diffusion processes."
+    }
+  ],
+  "crossref": [
+    {
+      "topic": "Determinantal Point Processes for Machine Learning",
+      "query": "Determinantal Point Processes for Machine Learning Kulesza Taskar",
+      "results": [
+        {
+          "title": "Determinantal Point Processes for Machine Learning",
+          "year": 2012,
+          "doi": "https://doi.org/10.1561/2200000044",
+          "authors": [
+            "Kulesza",
+            "Taskar"
+          ],
+          "cited": 503
+        },
+        {
+          "title": "Determinantal Point Processes for Machine Learning",
+          "year": 2012,
+          "doi": "https://doi.org/10.1561/9781601986290",
+          "authors": [
+            "Kulesza"
+          ],
+          "cited": 135
+        }
+      ]
+    },
+    {
+      "topic": "Tracking the Best Expert",
+      "query": "Tracking the best expert Herbster Warmuth",
+      "results": [
+        {
+          "title": "Tracking the Best Expert",
+          "year": 1998,
+          "doi": "https://doi.org/10.1023/a:1007424614876",
+          "authors": [
+            "Herbster",
+            "Warmuth"
+          ],
+          "cited": 239
+        },
+        {
+          "title": "Tracking the Best Expert**The authors were supported by NSF grant IRI-9123692.",
+          "year": 1995,
+          "doi": "https://doi.org/10.1016/b978-1-55860-377-6.50043-8",
+          "authors": [
+            "Herbster",
+            "Warmuth"
+          ],
+          "cited": 9
+        }
+      ]
+    },
+    {
+      "topic": "Plackett-Luce Permutation & Ranking Models",
+      "query": "Neural Plackett-Luce ranking loss",
+      "results": [
+        {
+          "title": "The Plackett-Luce ranking model on permutation-based optimization problems",
+          "year": 2013,
+          "doi": "https://doi.org/10.1109/cec.2013.6557609",
+          "authors": [
+            "Ceberio",
+            "Mendiburu",
+            "Lozano"
+          ],
+          "cited": 24
+        },
+        {
+          "title": "Bayesian inference for Plackett-Luce ranking models",
+          "year": 2009,
+          "doi": "https://doi.org/10.1145/1553374.1553423",
+          "authors": [
+            "Guiver",
+            "Snelson"
+          ],
+          "cited": 97
+        }
+      ]
+    },
+    {
+      "topic": "Pari-Mutuel Lottery Crowding & Conscious Selection",
+      "query": "Number preferences in lotteries Wang van Loon",
+      "results": [
+        {
+          "title": "Number Preferences in Lotteries",
+          "year": 2015,
+          "doi": "https://doi.org/10.2139/ssrn.2657776",
+          "authors": [
+            "Wang",
+            "Potter van Loon",
+            "van den Assem",
+            "van Dolder"
+          ],
+          "cited": 1
+        },
+        {
+          "title": "Number preferences in lotteries",
+          "year": 2016,
+          "doi": "https://doi.org/10.1017/s1930297500003089",
+          "authors": [
+            "Wang",
+            "van Loon",
+            "van den Assem",
+            "van Dolder"
+          ],
+          "cited": 36
+        }
+      ]
+    }
+  ]
+}

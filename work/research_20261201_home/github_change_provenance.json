@@ -1,0 +1,26 @@
+[
+  {
+    "path": "src/co_data_mingpan/prediction/user_rule.py",
+    "url": "https://api.github.com/repos/Ssubird/co-data-mingpan/commits?sha=refactor-generation-core&per_page=3&path=src/co_data_mingpan/prediction/user_rule.py",
+    "errors": [
+      "HTTP Error 403: rate limit exceeded",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "path": "src/co_data_mingpan/sources/score_surface.py",
+    "url": "https://api.github.com/repos/Ssubird/co-data-mingpan/commits?sha=refactor-generation-core&per_page=3&path=src/co_data_mingpan/sources/score_surface.py",
+    "errors": [
+      "HTTP Error 403: rate limit exceeded",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "path": "src/co_data_mingpan/reports/daily.py",
+    "url": "https://api.github.com/repos/Ssubird/co-data-mingpan/commits?sha=refactor-generation-core&per_page=3&path=src/co_data_mingpan/reports/daily.py",
+    "errors": [
+      "HTTP Error 403: rate limit exceeded",
+      "HTTP Error 404: Not Found"
+    ]
+  }
+]

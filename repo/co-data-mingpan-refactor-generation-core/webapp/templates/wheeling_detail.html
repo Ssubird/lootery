@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Stage57 #{{ rank }} 30 期详情 · LotteryGPT{% endblock %}
+{% block content %}
+
+<section class="page-title">
+  <h1>缩水/复式/胆拖 · 配置 #{{ rank }} 30 期详情</h1>
+  <p class="footnote-text">
+    <a href="/wheeling">← 返回 stage57 总览</a>
+  </p>
+</section>
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline" style="align-items:center;">
+      <h2 style="margin:0;">
+        <strong>{{ detail.play }}</strong> · {{ detail.mode }} ·
+        {{ s57_config_label(detail.mode, detail.config) }}
+      </h2>
+      <span class="tag {% if detail.roi > 0 %}tag-promoted{% else %}tag-failed{% endif %}" style="font-size:14px;">
+        30 期 ROI {{ "%+.2f"|format(detail.roi * 100) }}%
+      </span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:13px;margin-top:14px;">
+      <div><strong>{{ detail.ticket_count_per_period }}</strong> 注/期</div>
+      <div>总投入 <strong>¥{{ "%.0f"|format(detail.total_stake) }}</strong></div>
+      <div>总返奖 <strong>¥{{ "%.0f"|format(detail.total_payout) }}</strong></div>
+      <div>30 期净盈亏 <strong class="{% if detail.total_net > 0 %}pos{% else %}warn-text{% endif %}">¥{{ "%+.0f"|format(detail.total_net) }}</strong></div>
+      <div>盈利期 <strong>{{ detail.payout_periods }}/{{ detail.period_count }}</strong></div>
+      {% if detail.null_p_value is not none %}
+      <div>null_p <strong>{{ "%.3f"|format(detail.null_p_value) }}</strong></div>
+      {% endif %}
+      {% if detail.bootstrap_p_roi_positive is not none %}
+      <div>bootstrap p_pos <strong>{{ "%.2f"|format(detail.bootstrap_p_roi_positive) }}</strong></div>
+      {% endif %}
+    </div>
+
+    <p class="footnote-text" style="margin-top:10px;">
+      <strong>中奖判定逻辑：</strong>每张票独立判定命中（票号 ∩ 当期开奖 20 号 = 命中数 → 查赔率表）。
+      "盈利期" = 该期 net_profit > 0；"中奖期"（hit_histogram 有 ≥ play_size 的命中）≠ 盈利期。
+      例如 xuan5 全复式：5 中 5 = ¥1000，4 中 = ¥21，3 中 = ¥3，全输 = 0；多张票各得各的奖，本期总和 = gross_prize；net = gross - stake。
+    </p>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2><i class="ph-fill ph-calendar-check"></i> 30 期逐期 breakdown</h2>
+  </div>
+
+  <article class="material-regular depth-1 card">
+    <div style="overflow-x:auto;">
+      <table class="data-table" style="width:100%;font-size:12.5px;">
+        <thead>
+          <tr>
+            <th>期</th>
+            <th>开奖号码</th>
+            <th>票/期</th>
+            <th>本期投入</th>
+            <th>本期返奖</th>
+            <th>本期净</th>
+            <th>最高命中</th>
+            <th>命中分布</th>
+            <th>中奖票数</th>
+            <th>命中票示例（前 3）</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in detail.period_details %}
+          <tr>
+            <td><strong>{{ p.period }}</strong></td>
+            <td style="font-family:monospace;font-size:11px;">{{ p.actual_numbers|join(',') }}</td>
+            <td>{{ p.ticket_count }}</td>
+            <td>¥{{ "%.0f"|format(p.stake) }}</td>
+            <td>¥{{ "%.0f"|format(p.gross_prize) }}</td>
+            <td class="{% if p.net_profit > 0 %}pos{% elif p.net_profit < 0 %}warn-text{% endif %}">
+              <strong>{{ "%+.0f"|format(p.net_profit) }}</strong>
+            </td>
+            <td>{{ p.best_hits }}</td>
+            <td style="font-size:11px;font-family:monospace;">
+              {% for h, c in p.hit_histogram.items() %}{{ h }}中×{{ c }}{% if not loop.last %} · {% endif %}{% endfor %}
+            </td>
+            <td>{{ p.winning_ticket_total }}</td>
+            <td style="font-size:11px;">
+              {% for t in p.winning_tickets[:3] %}
+                [{{ t.ticket|join(',') }}] {{ t.hits }}中=¥{{ t.prize }}{% if not loop.last %}<br/>{% endif %}
+              {% endfor %}
+              {% if p.winning_tickets|length > 3 %}<br/><em>… +{{ p.winning_tickets|length - 3 }}</em>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote-text" style="margin-top:10px;">
+      <strong>"命中票示例"</strong>列只显示获奖（prize > 0）的票，按 prize 降序，最多 3 张。
+      完整票号列表在 <code>reports/stage57_wheeling/stage57_report.json</code> → configs[{{ rank - 1 }}].period_details[].winning_tickets。
+    </p>
+  </article>
+</section>
+
+{% endblock %}

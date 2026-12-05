@@ -1,0 +1,2550 @@
+{
+  "entries": [
+    {
+      "period": "2026122",
+      "mode": "daily",
+      "actual_numbers": [],
+      "score_summary": {}
+    },
+    {
+      "period": "2026116",
+      "mode": "daily",
+      "actual_numbers": [
+        3,
+        11,
+        16,
+        22,
+        27,
+        31,
+        32,
+        36,
+        40,
+        47,
+        48,
+        58,
+        62,
+        65,
+        67,
+        69,
+        70,
+        74,
+        75,
+        80
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 1
+        },
+        "fusion5": {
+          "direct_n": 1
+        },
+        "u13": {
+          "hit_n": 2
+        },
+        "pool15": {
+          "hit_n": 2
+        },
+        "ticket_pack": {
+          "dan_hit_n": 1,
+          "best_direct_n": 2,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "target20": {
+          "plan": "target20_action_selected",
+          "ticket_count": 10,
+          "dan_hit_n": 1,
+          "best_direct_n": 1,
+          "avg_direct_n": 1.0,
+          "union_hit_n": 1,
+          "bet_count": 10,
+          "cost": 20,
+          "payout": 0,
+          "net": -20,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "supplemental": {
+          "route": {
+            "affects_recommended": false,
+            "mode": "strict_distinct_neighbor_rescue",
+            "main_numbers": [
+              16,
+              78,
+              19,
+              68,
+              76
+            ],
+            "target20_plan": "target20_action_selected",
+            "target20_numbers": [
+              19,
+              16,
+              68,
+              76,
+              1,
+              13,
+              17
+            ],
+            "selected_single_profile": "strict_distinct_support_target20_pool",
+            "selected_target20_profile": "strict_distinct_neighbor_rescue_3x5",
+            "orthogonal_candidates": [
+              {
+                "number": 25,
+                "score": 1.0,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 1.0
+                }
+              },
+              {
+                "number": 24,
+                "score": 0.987342,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.987342
+                }
+              },
+              {
+                "number": 34,
+                "score": 0.974684,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.974684
+                }
+              },
+              {
+                "number": 54,
+                "score": 0.962025,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.962025
+                }
+              },
+              {
+                "number": 77,
+                "score": 0.949367,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.949367
+                }
+              },
+              {
+                "number": 64,
+                "score": 0.936709,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.936709
+                }
+              },
+              {
+                "number": 7,
+                "score": 0.924051,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.924051
+                }
+              },
+              {
+                "number": 79,
+                "score": 0.911392,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.911392
+                }
+              },
+              {
+                "number": 51,
+                "score": 0.898734,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.898734
+                }
+              },
+              {
+                "number": 9,
+                "score": 0.886076,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.886076
+                }
+              },
+              {
+                "number": 53,
+                "score": 0.873418,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.873418
+                }
+              },
+              {
+                "number": 70,
+                "score": 0.860759,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.860759
+                }
+              }
+            ],
+            "orthogonal_target20_candidates": [
+              {
+                "number": 79,
+                "score": 0.797083,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.911392,
+                  "cold": 0.383268,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 34,
+                "score": 0.779558,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.974684,
+                  "cold": 0.57393,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 25,
+                "score": 0.759436,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 1.0,
+                  "cold": 0.437743,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 41,
+                "score": 0.754547,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.772152,
+                  "cold": 0.519455,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 9,
+                "score": 0.750571,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.886076,
+                  "cold": 0.252918,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 3,
+                "score": 0.747876,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.848101,
+                  "cold": 0.725681,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 7,
+                "score": 0.72638,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.924051,
+                  "cold": 0.192607,
+                  "digit": 0.85
+                }
+              },
+              {
+                "number": 63,
+                "score": 0.726213,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.721519,
+                  "cold": 0.51751,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 61,
+                "score": 0.707187,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.797468,
+                  "cold": 0.274319,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 54,
+                "score": 0.704503,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.962025,
+                  "cold": 0.301556,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 74,
+                "score": 0.676437,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.759494,
+                  "cold": 0.754864,
+                  "digit": 0.35
+                }
+              },
+              {
+                "number": 21,
+                "score": 0.672821,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.835443,
+                  "cold": 0.453307,
+                  "digit": 0.5
+                }
+              }
+            ],
+            "candidate_profiles": {
+              "engine_default": [
+                25,
+                24,
+                34,
+                54,
+                77,
+                64,
+                7,
+                79
+              ],
+              "engine_tail_state": [
+                25,
+                70,
+                7,
+                34,
+                79,
+                52,
+                61,
+                43
+              ],
+              "orth_blend": [
+                79,
+                34,
+                25,
+                41,
+                9,
+                3,
+                7,
+                63
+              ],
+              "same_chart_star": [
+                9,
+                77,
+                53,
+                25,
+                41,
+                63,
+                54,
+                3
+              ],
+              "cold_digit": [
+                49,
+                22,
+                41,
+                63,
+                73,
+                3,
+                8,
+                74
+              ]
+            },
+            "neighbor_candidates": [
+              17,
+              18,
+              20,
+              15
+            ],
+            "residual_candidates": [
+              {
+                "number": 18,
+                "score": 1.291667,
+                "support": 3,
+                "sources": [
+                  "neighbor",
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": true,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 20,
+                "score": 1.283333,
+                "support": 3,
+                "sources": [
+                  "neighbor",
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": true,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 15,
+                "score": 1.275,
+                "support": 3,
+                "sources": [
+                  "neighbor",
+                  "pool_a",
+                  "residual"
+                ],
+                "is_neighbor": true,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 3,
+                "score": 0.425,
+                "support": 2,
+                "sources": [
+                  "pool_a",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 4,
+                "score": 0.4,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 11,
+                "score": 0.391667,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 7,
+                "score": 0.375,
+                "support": 2,
+                "sources": [
+                  "pool_a",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 8,
+                "score": 0.366667,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              }
+            ],
+            "combined_candidates": [
+              17,
+              1,
+              18,
+              20,
+              15
+            ],
+            "diagnostics": {
+              "method": "orthogonal_mystic_profiles",
+              "target_metadata_ready": true,
+              "history_count": 1932,
+              "main_chain_excluded_count": 5,
+              "single_profile": "engine_default",
+              "target20_profile": "orth_blend",
+              "uses_main_chain_scores": false,
+              "supplement_rule": "strict_distinct_from_main",
+              "single_overlap_allowed": 0,
+              "target20_overlap_allowed": 0
+            },
+            "single_compare": {
+              "same_as_main": false,
+              "base_main": [
+                16,
+                78,
+                19,
+                68,
+                76
+              ],
+              "shadow_main": [
+                17,
+                1,
+                18,
+                20,
+                15
+              ],
+              "overlap_count": 0,
+              "replaced_out": [
+                16,
+                78,
+                19,
+                68,
+                76
+              ],
+              "injected_in": [
+                17,
+                1,
+                18,
+                20,
+                15
+              ]
+            },
+            "target20_compare": {
+              "same_as_target20": false,
+              "same_dan": false,
+              "same_tuo": false,
+              "base_dan": [
+                19,
+                16
+              ],
+              "base_tuo": [
+                68,
+                76,
+                1,
+                13,
+                17
+              ],
+              "shadow_dan": [
+                18,
+                20,
+                15
+              ],
+              "shadow_tuo": [
+                78,
+                77,
+                79,
+                67,
+                69
+              ],
+              "dan_overlap_count": 0,
+              "tuo_overlap_count": 0,
+              "replaced_tuo_out": [
+                68,
+                76,
+                1,
+                13,
+                17
+              ],
+              "injected_tuo_in": [
+                78,
+                77,
+                79,
+                67,
+                69
+              ]
+            },
+            "single_shadow_plan": "single_supplemental_bridge",
+            "target20_shadow_plan": "target20_supplemental_bridge"
+          },
+          "single_shadow": {
+            "direct_n": 0,
+            "numbers": [
+              17,
+              1,
+              18,
+              20,
+              15
+            ]
+          },
+          "target20_shadow": {
+            "best_direct_n": 2,
+            "union_hit_n": 2,
+            "ticket_count": 10
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 1
+        },
+        "shadow_external_2": {
+          "direct_n": 1
+        }
+      }
+    },
+    {
+      "period": "2026111",
+      "mode": "daily",
+      "actual_numbers": [],
+      "score_summary": {}
+    },
+    {
+      "period": "2026108",
+      "mode": "live",
+      "actual_numbers": [],
+      "score_summary": {}
+    },
+    {
+      "period": "2026107",
+      "mode": "daily",
+      "actual_numbers": [],
+      "score_summary": {}
+    },
+    {
+      "period": "2026102",
+      "mode": "daily",
+      "actual_numbers": [
+        6,
+        9,
+        15,
+        17,
+        21,
+        27,
+        28,
+        33,
+        37,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        64,
+        70,
+        77,
+        78,
+        79
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 3
+        },
+        "fusion5": {
+          "direct_n": 3
+        },
+        "u13": {
+          "hit_n": 6
+        },
+        "pool15": {
+          "hit_n": 7
+        },
+        "ticket_pack": {
+          "dan_hit_n": 1,
+          "best_direct_n": 4,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 120,
+          "net": 80,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "target20": {
+          "plan": "target20_action_selected",
+          "ticket_count": 8,
+          "dan_hit_n": 2,
+          "best_direct_n": 3,
+          "avg_direct_n": 2.125,
+          "union_hit_n": 3,
+          "bet_count": 8,
+          "cost": 16,
+          "payout": 3,
+          "net": -13,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "supplemental": {
+          "route": {
+            "affects_recommended": false,
+            "mode": "strict_distinct_neighbor_rescue",
+            "main_numbers": [
+              9,
+              49,
+              25,
+              41,
+              64
+            ],
+            "target20_plan": "target20_action_selected",
+            "target20_numbers": [
+              9,
+              41,
+              49,
+              25,
+              1,
+              64,
+              2,
+              3,
+              5,
+              7,
+              8,
+              12
+            ],
+            "selected_single_profile": "strict_distinct_support_target20_pool",
+            "selected_target20_profile": "strict_distinct_neighbor_rescue_3x5",
+            "orthogonal_candidates": [
+              {
+                "number": 21,
+                "score": 1.0,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 1.0
+                }
+              },
+              {
+                "number": 75,
+                "score": 0.987342,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.987342
+                }
+              },
+              {
+                "number": 3,
+                "score": 0.974684,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.974684
+                }
+              },
+              {
+                "number": 63,
+                "score": 0.962025,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.962025
+                }
+              },
+              {
+                "number": 74,
+                "score": 0.949367,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.949367
+                }
+              },
+              {
+                "number": 48,
+                "score": 0.936709,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.936709
+                }
+              },
+              {
+                "number": 30,
+                "score": 0.911392,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.911392
+                }
+              },
+              {
+                "number": 46,
+                "score": 0.898734,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.898734
+                }
+              },
+              {
+                "number": 14,
+                "score": 0.886076,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.886076
+                }
+              },
+              {
+                "number": 51,
+                "score": 0.873418,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.873418
+                }
+              },
+              {
+                "number": 12,
+                "score": 0.860759,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.860759
+                }
+              },
+              {
+                "number": 44,
+                "score": 0.848101,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.848101
+                }
+              }
+            ],
+            "orthogonal_target20_candidates": [
+              {
+                "number": 75,
+                "score": 0.910364,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.987342,
+                  "cold": 0.876712,
+                  "digit": 0.740741
+                }
+              },
+              {
+                "number": 27,
+                "score": 0.85068,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.822785,
+                  "cold": 1.0,
+                  "digit": 0.740741
+                }
+              },
+              {
+                "number": 21,
+                "score": 0.776426,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 1.0,
+                  "cold": 0.313112,
+                  "digit": 0.740741
+                }
+              },
+              {
+                "number": 71,
+                "score": 0.688517,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.797468,
+                  "cold": 0.407045,
+                  "digit": 0.740741
+                }
+              },
+              {
+                "number": 3,
+                "score": 0.671794,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.974684,
+                  "cold": 0.246575,
+                  "digit": 0.37037
+                }
+              },
+              {
+                "number": 66,
+                "score": 0.665818,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.721519,
+                  "cold": 0.27593,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 35,
+                "score": 0.663115,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.746835,
+                  "cold": 0.41683,
+                  "digit": 0.740741
+                }
+              },
+              {
+                "number": 30,
+                "score": 0.655575,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.911392,
+                  "cold": 0.320939,
+                  "digit": 0.37037
+                }
+              },
+              {
+                "number": 48,
+                "score": 0.655311,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.936709,
+                  "cold": 0.264188,
+                  "digit": 0.37037
+                }
+              },
+              {
+                "number": 63,
+                "score": 0.650644,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.962025,
+                  "cold": 0.189824,
+                  "digit": 0.37037
+                }
+              },
+              {
+                "number": 79,
+                "score": 0.646809,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.696203,
+                  "cold": 0.759295,
+                  "digit": 0.37037
+                }
+              },
+              {
+                "number": 51,
+                "score": 0.624415,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.873418,
+                  "cold": 0.279843,
+                  "digit": 0.37037
+                }
+              }
+            ],
+            "candidate_profiles": {
+              "engine_default": [
+                21,
+                75,
+                3,
+                63,
+                74,
+                48,
+                30,
+                46
+              ],
+              "engine_tail_state": [
+                75,
+                3,
+                21,
+                48,
+                30,
+                12,
+                66,
+                39
+              ],
+              "orth_blend": [
+                75,
+                27,
+                21,
+                71,
+                3,
+                66,
+                35,
+                30
+              ],
+              "same_chart_star": [
+                63,
+                21,
+                75,
+                46,
+                27,
+                35,
+                7,
+                71
+              ],
+              "cold_digit": [
+                27,
+                75,
+                47,
+                79,
+                16,
+                57,
+                28,
+                26
+              ]
+            },
+            "neighbor_candidates": [
+              8
+            ],
+            "residual_candidates": [
+              {
+                "number": 8,
+                "score": 2.691667,
+                "support": 4,
+                "sources": [
+                  "neighbor",
+                  "pool_b",
+                  "residual",
+                  "target20"
+                ],
+                "is_neighbor": true,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 12,
+                "score": 1.783333,
+                "support": 3,
+                "sources": [
+                  "pool_b",
+                  "residual",
+                  "target20"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 5,
+                "score": 1.733333,
+                "support": 3,
+                "sources": [
+                  "pool_b",
+                  "residual",
+                  "target20"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 7,
+                "score": 1.725,
+                "support": 3,
+                "sources": [
+                  "pool_b",
+                  "residual",
+                  "target20"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 13,
+                "score": 0.375,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 14,
+                "score": 0.366667,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              }
+            ],
+            "combined_candidates": [
+              8,
+              1,
+              12,
+              5,
+              7
+            ],
+            "diagnostics": {
+              "method": "orthogonal_mystic_profiles",
+              "target_metadata_ready": true,
+              "history_count": 1922,
+              "main_chain_excluded_count": 5,
+              "single_profile": "engine_default",
+              "target20_profile": "orth_blend",
+              "uses_main_chain_scores": false,
+              "supplement_rule": "strict_distinct_from_main",
+              "single_overlap_allowed": 0,
+              "target20_overlap_allowed": 0
+            },
+            "single_compare": {
+              "same_as_main": false,
+              "base_main": [
+                9,
+                49,
+                25,
+                41,
+                64
+              ],
+              "shadow_main": [
+                8,
+                1,
+                12,
+                5,
+                7
+              ],
+              "overlap_count": 0,
+              "replaced_out": [
+                9,
+                49,
+                25,
+                41,
+                64
+              ],
+              "injected_in": [
+                8,
+                1,
+                12,
+                5,
+                7
+              ]
+            },
+            "target20_compare": {
+              "same_as_target20": false,
+              "same_dan": false,
+              "same_tuo": false,
+              "base_dan": [
+                9,
+                41,
+                49,
+                25
+              ],
+              "base_tuo": [
+                1,
+                64,
+                2,
+                3,
+                5,
+                7,
+                8,
+                12
+              ],
+              "shadow_dan": [
+                24,
+                40,
+                42
+              ],
+              "shadow_tuo": [
+                26,
+                48,
+                50,
+                63,
+                65
+              ],
+              "dan_overlap_count": 0,
+              "tuo_overlap_count": 0,
+              "replaced_tuo_out": [
+                1,
+                64,
+                2,
+                3,
+                5,
+                7,
+                8,
+                12
+              ],
+              "injected_tuo_in": [
+                26,
+                48,
+                50,
+                63,
+                65
+              ]
+            },
+            "single_shadow_plan": "single_supplemental_bridge",
+            "target20_shadow_plan": "target20_supplemental_bridge"
+          },
+          "single_shadow": {
+            "direct_n": 0,
+            "numbers": [
+              8,
+              1,
+              12,
+              5,
+              7
+            ]
+          },
+          "target20_shadow": {
+            "best_direct_n": 2,
+            "union_hit_n": 2,
+            "ticket_count": 10
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 2
+        },
+        "shadow_external_2": {
+          "direct_n": 3
+        }
+      }
+    },
+    {
+      "period": "2026099",
+      "mode": "daily",
+      "actual_numbers": [
+        11,
+        13,
+        14,
+        15,
+        18,
+        23,
+        30,
+        34,
+        36,
+        37,
+        39,
+        53,
+        56,
+        58,
+        63,
+        64,
+        70,
+        72,
+        73,
+        80
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 3
+        },
+        "fusion5": {
+          "direct_n": 3
+        },
+        "u13": {
+          "hit_n": 5
+        },
+        "pool15": {
+          "hit_n": 5
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 2,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "target20": {
+          "plan": "cost20_3x5_support_rescue",
+          "ticket_count": 10,
+          "dan_hit_n": 1,
+          "best_direct_n": 3,
+          "avg_direct_n": 1.8,
+          "union_hit_n": 3,
+          "bet_count": 10,
+          "cost": 20,
+          "payout": 3,
+          "net": -17,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "supplemental": {
+          "route": {
+            "affects_recommended": false,
+            "mode": "strict_distinct_neighbor_rescue",
+            "main_numbers": [
+              55,
+              25,
+              73,
+              37,
+              15
+            ],
+            "target20_plan": "cost20_3x5_support_rescue",
+            "target20_numbers": [
+              55,
+              73,
+              25,
+              37,
+              15,
+              1,
+              8,
+              10
+            ],
+            "selected_single_profile": "strict_distinct_support_target20_pool",
+            "selected_target20_profile": "strict_distinct_neighbor_rescue_3x5",
+            "orthogonal_candidates": [
+              {
+                "number": 14,
+                "score": 1.0,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 1.0
+                }
+              },
+              {
+                "number": 41,
+                "score": 0.987342,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.987342
+                }
+              },
+              {
+                "number": 23,
+                "score": 0.974684,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.974684
+                }
+              },
+              {
+                "number": 77,
+                "score": 0.962025,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.962025
+                }
+              },
+              {
+                "number": 32,
+                "score": 0.949367,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.949367
+                }
+              },
+              {
+                "number": 44,
+                "score": 0.936709,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.936709
+                }
+              },
+              {
+                "number": 6,
+                "score": 0.924051,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.924051
+                }
+              },
+              {
+                "number": 50,
+                "score": 0.911392,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.911392
+                }
+              },
+              {
+                "number": 57,
+                "score": 0.898734,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.898734
+                }
+              },
+              {
+                "number": 52,
+                "score": 0.886076,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.886076
+                }
+              },
+              {
+                "number": 59,
+                "score": 0.873418,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.873418
+                }
+              },
+              {
+                "number": 61,
+                "score": 0.860759,
+                "kind": "orthogonal_mystic",
+                "profile": "engine_default",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.860759
+                }
+              }
+            ],
+            "orthogonal_target20_candidates": [
+              {
+                "number": 27,
+                "score": 0.802532,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.822785,
+                  "cold": 1.0,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 61,
+                "score": 0.775793,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.860759,
+                  "cold": 0.409502,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 41,
+                "score": 0.761251,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.987342,
+                  "cold": 0.472851,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 11,
+                "score": 0.730711,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.708861,
+                  "cold": 0.563348,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 50,
+                "score": 0.72794,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.911392,
+                  "cold": 0.626697,
+                  "digit": 0.35
+                }
+              },
+              {
+                "number": 32,
+                "score": 0.711632,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.949367,
+                  "cold": 0.757919,
+                  "digit": 0.0
+                }
+              },
+              {
+                "number": 57,
+                "score": 0.704598,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.898734,
+                  "cold": 0.441176,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 9,
+                "score": 0.702696,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.810127,
+                  "cold": 0.228507,
+                  "digit": 1.0
+                }
+              },
+              {
+                "number": 52,
+                "score": 0.702025,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.886076,
+                  "cold": 0.178733,
+                  "digit": 0.85
+                }
+              },
+              {
+                "number": 49,
+                "score": 0.682406,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.848101,
+                  "cold": 0.463801,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 6,
+                "score": 0.673273,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 0.924051,
+                  "cold": 0.260181,
+                  "digit": 0.5
+                }
+              },
+              {
+                "number": 14,
+                "score": 0.661991,
+                "kind": "orthogonal_mystic",
+                "profile": "orth_blend",
+                "overlaps_main_chain": false,
+                "component_scores": {
+                  "engine_default": 1.0,
+                  "cold": 0.447964,
+                  "digit": 0.0
+                }
+              }
+            ],
+            "candidate_profiles": {
+              "engine_default": [
+                14,
+                41,
+                23,
+                77,
+                32,
+                44,
+                6,
+                50
+              ],
+              "engine_tail_state": [
+                14,
+                50,
+                77,
+                23,
+                59,
+                41,
+                32,
+                5
+              ],
+              "orth_blend": [
+                27,
+                61,
+                41,
+                11,
+                50,
+                32,
+                57,
+                9
+              ],
+              "same_chart_star": [
+                6,
+                9,
+                52,
+                61,
+                70,
+                49,
+                57,
+                16
+              ],
+              "cold_digit": [
+                27,
+                79,
+                11,
+                75,
+                47,
+                39,
+                16,
+                61
+              ]
+            },
+            "neighbor_candidates": [
+              16
+            ],
+            "residual_candidates": [
+              {
+                "number": 11,
+                "score": 0.416667,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 3,
+                "score": 0.408333,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 9,
+                "score": 0.4,
+                "support": 2,
+                "sources": [
+                  "pool_a",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 4,
+                "score": 0.391667,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 5,
+                "score": 0.383333,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 12,
+                "score": 0.375,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 6,
+                "score": 0.341667,
+                "support": 2,
+                "sources": [
+                  "pool_b",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              },
+              {
+                "number": 76,
+                "score": 0.316667,
+                "support": 2,
+                "sources": [
+                  "pool_a",
+                  "residual"
+                ],
+                "is_neighbor": false,
+                "is_residual": true,
+                "kind": "near_main_residual"
+              }
+            ],
+            "combined_candidates": [
+              16,
+              1,
+              8,
+              10,
+              11
+            ],
+            "diagnostics": {
+              "method": "orthogonal_mystic_profiles",
+              "target_metadata_ready": true,
+              "history_count": 1919,
+              "main_chain_excluded_count": 5,
+              "single_profile": "engine_default",
+              "target20_profile": "orth_blend",
+              "uses_main_chain_scores": false,
+              "supplement_rule": "strict_distinct_from_main",
+              "single_overlap_allowed": 0,
+              "target20_overlap_allowed": 0
+            },
+            "single_compare": {
+              "same_as_main": false,
+              "base_main": [
+                55,
+                25,
+                73,
+                37,
+                15
+              ],
+              "shadow_main": [
+                16,
+                1,
+                8,
+                10,
+                11
+              ],
+              "overlap_count": 0,
+              "replaced_out": [
+                55,
+                25,
+                73,
+                37,
+                15
+              ],
+              "injected_in": [
+                16,
+                1,
+                8,
+                10,
+                11
+              ]
+            },
+            "target20_compare": {
+              "same_as_target20": false,
+              "same_dan": false,
+              "same_tuo": false,
+              "base_dan": [
+                55,
+                73,
+                25
+              ],
+              "base_tuo": [
+                37,
+                15,
+                1,
+                8,
+                10
+              ],
+              "shadow_dan": [
+                16,
+                24,
+                72
+              ],
+              "shadow_tuo": [
+                74,
+                26,
+                54,
+                56,
+                36
+              ],
+              "dan_overlap_count": 0,
+              "tuo_overlap_count": 0,
+              "replaced_tuo_out": [
+                37,
+                15,
+                1,
+                8,
+                10
+              ],
+              "injected_tuo_in": [
+                74,
+                26,
+                54,
+                56,
+                36
+              ]
+            },
+            "single_shadow_plan": "single_supplemental_bridge",
+            "target20_shadow_plan": "target20_supplemental_bridge"
+          },
+          "single_shadow": {
+            "direct_n": 1,
+            "numbers": [
+              16,
+              1,
+              8,
+              10,
+              11
+            ]
+          },
+          "target20_shadow": {
+            "best_direct_n": 3,
+            "union_hit_n": 3,
+            "ticket_count": 10
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 3
+        },
+        "shadow_external_2": {
+          "direct_n": 2
+        }
+      }
+    },
+    {
+      "period": "2026097",
+      "mode": "daily",
+      "actual_numbers": [
+        4,
+        5,
+        8,
+        12,
+        14,
+        16,
+        17,
+        35,
+        37,
+        43,
+        46,
+        54,
+        56,
+        58,
+        62,
+        66,
+        68,
+        69,
+        70,
+        74
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 1
+        },
+        "fusion5": {
+          "direct_n": 1
+        },
+        "u13": {
+          "hit_n": 2
+        },
+        "pool15": {
+          "hit_n": 2
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 1,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "target20": {
+          "plan": "cost20_3x5_support_rescue",
+          "ticket_count": 10,
+          "dan_hit_n": 1,
+          "best_direct_n": 3,
+          "avg_direct_n": 1.8,
+          "union_hit_n": 3,
+          "bet_count": 10,
+          "cost": 20,
+          "payout": 3,
+          "net": -17,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 1
+        },
+        "shadow_external_2": {
+          "direct_n": 2
+        }
+      }
+    },
+    {
+      "period": "2026097",
+      "mode": "live",
+      "actual_numbers": [
+        4,
+        5,
+        8,
+        12,
+        14,
+        16,
+        17,
+        35,
+        37,
+        43,
+        46,
+        54,
+        56,
+        58,
+        62,
+        66,
+        68,
+        69,
+        70,
+        74
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 1
+        },
+        "fusion5": {
+          "direct_n": 1
+        },
+        "u13": {
+          "hit_n": 2
+        },
+        "pool15": {
+          "hit_n": 2
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 1,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "target20": {
+          "plan": "cost20_3x5_support_rescue",
+          "ticket_count": 10,
+          "dan_hit_n": 1,
+          "best_direct_n": 3,
+          "avg_direct_n": 1.8,
+          "union_hit_n": 3,
+          "bet_count": 10,
+          "cost": 20,
+          "payout": 3,
+          "net": -17,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 1
+        },
+        "shadow_external_2": {
+          "direct_n": 2
+        }
+      }
+    },
+    {
+      "period": "2026096",
+      "mode": "daily",
+      "actual_numbers": [
+        1,
+        4,
+        8,
+        9,
+        10,
+        13,
+        15,
+        17,
+        20,
+        24,
+        26,
+        33,
+        34,
+        35,
+        36,
+        41,
+        44,
+        51,
+        53,
+        60
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 3
+        },
+        "fusion5": {
+          "direct_n": 3
+        },
+        "u13": {
+          "hit_n": 4
+        },
+        "pool15": {
+          "hit_n": 5
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 2,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "target20": {
+          "plan": "cost20_3x5_pool_rescue",
+          "ticket_count": 10,
+          "dan_hit_n": 2,
+          "best_direct_n": 4,
+          "avg_direct_n": 2.8,
+          "union_hit_n": 4,
+          "bet_count": 10,
+          "cost": 20,
+          "payout": 39,
+          "net": 19,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 3
+        },
+        "shadow_external_2": {
+          "direct_n": 2
+        }
+      }
+    },
+    {
+      "period": "2026091",
+      "mode": "daily",
+      "actual_numbers": [
+        2,
+        5,
+        9,
+        10,
+        12,
+        17,
+        20,
+        21,
+        25,
+        26,
+        28,
+        39,
+        44,
+        51,
+        53,
+        54,
+        57,
+        60,
+        65,
+        67
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 0
+        },
+        "fusion5": {
+          "direct_n": 0
+        },
+        "u13": {
+          "hit_n": 3
+        },
+        "pool15": {
+          "hit_n": 5
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 2,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 0
+        },
+        "shadow_external_2": {
+          "direct_n": 0
+        }
+      }
+    },
+    {
+      "period": "2026090",
+      "mode": "live",
+      "actual_numbers": [
+        1,
+        4,
+        8,
+        10,
+        20,
+        22,
+        33,
+        35,
+        36,
+        44,
+        49,
+        51,
+        53,
+        59,
+        62,
+        65,
+        69,
+        71,
+        77,
+        78
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 2
+        },
+        "fusion5": {
+          "direct_n": 2
+        },
+        "u13": {
+          "hit_n": 5
+        },
+        "pool15": {
+          "hit_n": 5
+        },
+        "ticket_pack": {
+          "dan_hit_n": 2,
+          "best_direct_n": 3,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 30,
+          "net": -10,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 0
+        },
+        "shadow_external_2": {
+          "direct_n": 0
+        }
+      }
+    },
+    {
+      "period": "2026090",
+      "mode": "daily",
+      "actual_numbers": [
+        1,
+        4,
+        8,
+        10,
+        20,
+        22,
+        33,
+        35,
+        36,
+        44,
+        49,
+        51,
+        53,
+        59,
+        62,
+        65,
+        69,
+        71,
+        77,
+        78
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 2
+        },
+        "fusion5": {
+          "direct_n": 2
+        },
+        "u13": {
+          "hit_n": 5
+        },
+        "pool15": {
+          "hit_n": 5
+        },
+        "ticket_pack": {
+          "dan_hit_n": 2,
+          "best_direct_n": 3,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 30,
+          "net": -10,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 0
+        },
+        "shadow_external_2": {
+          "direct_n": 0
+        }
+      }
+    },
+    {
+      "period": "2026089",
+      "mode": "live",
+      "actual_numbers": [
+        3,
+        12,
+        29,
+        30,
+        31,
+        33,
+        42,
+        45,
+        50,
+        54,
+        56,
+        57,
+        62,
+        63,
+        66,
+        68,
+        71,
+        74,
+        77,
+        80
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 0
+        },
+        "fusion5": {
+          "direct_n": 0
+        },
+        "u13": {
+          "hit_n": 1
+        },
+        "pool15": {
+          "hit_n": 1
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 0,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 0
+        },
+        "shadow_external_2": {
+          "direct_n": 0
+        }
+      }
+    },
+    {
+      "period": "2026089",
+      "mode": "full",
+      "actual_numbers": [
+        3,
+        12,
+        29,
+        30,
+        31,
+        33,
+        42,
+        45,
+        50,
+        54,
+        56,
+        57,
+        62,
+        63,
+        66,
+        68,
+        71,
+        74,
+        77,
+        80
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 0
+        },
+        "fusion5": {
+          "direct_n": 0
+        },
+        "u13": {
+          "hit_n": 1
+        },
+        "pool15": {
+          "hit_n": 1
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 0,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 0
+        },
+        "shadow_external_2": {
+          "direct_n": 0
+        }
+      }
+    },
+    {
+      "period": "2026089",
+      "mode": "daily",
+      "actual_numbers": [
+        3,
+        12,
+        29,
+        30,
+        31,
+        33,
+        42,
+        45,
+        50,
+        54,
+        56,
+        57,
+        62,
+        63,
+        66,
+        68,
+        71,
+        74,
+        77,
+        80
+      ],
+      "score_summary": {
+        "main5": {
+          "direct_n": 1
+        },
+        "fusion5": {
+          "direct_n": 0
+        },
+        "u13": {
+          "hit_n": 1
+        },
+        "pool15": {
+          "hit_n": 1
+        },
+        "ticket_pack": {
+          "dan_hit_n": 0,
+          "best_direct_n": 1,
+          "bet_count": 20,
+          "cost": 40,
+          "payout": 0,
+          "net": -40,
+          "playtype": "pick5",
+          "pick_size": 5,
+          "payout_table": {
+            "5": 1000,
+            "4": 21,
+            "3": 3
+          }
+        },
+        "shadow_external_1": {
+          "direct_n": 0
+        },
+        "shadow_external_2": {
+          "direct_n": 0
+        }
+      }
+    }
+  ]
+}

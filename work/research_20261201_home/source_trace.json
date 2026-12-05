@@ -1,0 +1,42 @@
+{
+  "2026_raw_mingpan_std_share_mean": 0.8622959873019544,
+  "2026_raw_mingpan_std_share_median": 0.8632217854979887,
+  "residual_raw_fusion_vs_mingpan_only_same_final_slot": 0.7003154574132492,
+  "mean_distinct_fusion_probability_levels": 17.063091482649842,
+  "fusion_top3_same_probability_fraction": 0.13564668769716087,
+  "years": {
+    "2023": {
+      "n": 298,
+      "home_hits": 1.4798657718120805,
+      "home_rtp": 1.8777964205816555,
+      "fusion_slots": 0.738255033557047,
+      "cold_slots": 0.49328859060402686,
+      "residual_slot": 0.2483221476510067
+    },
+    "2024": {
+      "n": 352,
+      "home_hits": 1.46875,
+      "home_rtp": 0.7580492424242423,
+      "fusion_slots": 0.7528409090909091,
+      "cold_slots": 0.4715909090909091,
+      "residual_slot": 0.24431818181818182
+    },
+    "2025": {
+      "n": 351,
+      "home_hits": 1.5128205128205128,
+      "home_rtp": 1.9112060778727447,
+      "fusion_slots": 0.8148148148148148,
+      "cold_slots": 0.47863247863247865,
+      "residual_slot": 0.21937321937321938
+    },
+    "2026": {
+      "n": 317,
+      "home_hits": 1.61198738170347,
+      "home_rtp": 0.8333333333333334,
+      "fusion_slots": 0.7634069400630915,
+      "cold_slots": 0.5646687697160884,
+      "residual_slot": 0.28391167192429023
+    }
+  },
+  "label": "scale and overlap diagnosis; raw-score scale share is not calibrated feature importance"
+}

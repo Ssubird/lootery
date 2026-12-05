@@ -1,0 +1,42 @@
+{# 简易按钮帮助提示（已有，沿用） #}
+{% macro help_tip(text) -%}
+<span class="help-tip" tabindex="0" data-tooltip="{{ text }}" aria-label="{{ text }}">?</span>
+{%- endmacro %}
+
+{#
+  术语徽章：中文为主 + 圆圈 ⓘ + hover 弹出英文原文 + 解释。
+  用法：{{ term_chip('verifier_score') }}
+  传 inline_text=True 时去掉胶囊背景，仅文字 + ⓘ。
+#}
+{% macro term_chip(key, inline_text=False) -%}
+{% set t = term(key) %}
+{% if inline_text -%}
+<span class="term-inline">{{ t.zh }}<span class="term-tip" data-tooltip="{{ t.en }} · {{ t.desc }}" tabindex="0" aria-label="{{ t.en }} 解释"><i class="ph ph-info"></i></span></span>
+{%- else -%}
+<span class="term-chip" data-tooltip="{{ t.en }} · {{ t.desc }}" tabindex="0" aria-label="{{ t.en }}: {{ t.desc }}">
+  <span class="term-zh">{{ t.zh }}</span>
+  <i class="ph ph-info term-info"></i>
+</span>
+{%- endif %}
+{%- endmacro %}
+
+{#
+  仅显示中文 + ⓘ 悬浮（不带胶囊），适合放在表格表头里。
+  用法：{{ term_label('verifier_score') }}
+#}
+{% macro term_label(key) -%}
+{% set t = term(key) %}
+<span class="term-label">
+  {{ t.zh }}
+  <span class="term-tip" data-tooltip="{{ t.en }} · {{ t.desc }}" tabindex="0" aria-label="{{ t.en }} 解释"><i class="ph ph-info"></i></span>
+</span>
+{%- endmacro %}
+
+{#
+  原英文 + 中文翻译。适合用在数据 cell 上，先显示英文原文，hover 显中文。
+  用法：{{ term_en('verifier_score') }}
+#}
+{% macro term_en(key) -%}
+{% set t = term(key) %}
+<span class="term-tip" data-tooltip="{{ t.zh }} · {{ t.desc }}" tabindex="0">{{ t.en }}</span>
+{%- endmacro %}

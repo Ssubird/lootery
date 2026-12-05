@@ -1,0 +1,92 @@
+[
+  {
+    "file": "src/co_data_mingpan/prediction/user_rule.py",
+    "current_sha256": "65361d4dfdcd7eef1b6c8f68fc82623d52a1f0904e10cc54a6f20ae48f175866",
+    "mtime": 1795024972.0,
+    "zip_match": [
+      "co-data-mingpan-refactor-generation-core/src/co_data_mingpan/prediction/user_rule.py"
+    ],
+    "zip_sha256": "65361d4dfdcd7eef1b6c8f68fc82623d52a1f0904e10cc54a6f20ae48f175866",
+    "same_as_download_archive": true,
+    "zip_time": [
+      2026,
+      11,
+      19,
+      2,
+      2,
+      52
+    ]
+  },
+  {
+    "file": "src/co_data_mingpan/reports/daily.py",
+    "current_sha256": "c1a4bdb787ed1c5e4c197494d2a3e98564239ce871e85d05032a96aad45c5911",
+    "mtime": 1795024972.0,
+    "zip_match": [
+      "co-data-mingpan-refactor-generation-core/src/co_data_mingpan/reports/daily.py"
+    ],
+    "zip_sha256": "c1a4bdb787ed1c5e4c197494d2a3e98564239ce871e85d05032a96aad45c5911",
+    "same_as_download_archive": true,
+    "zip_time": [
+      2026,
+      11,
+      19,
+      2,
+      2,
+      52
+    ]
+  },
+  {
+    "file": "webapp/templates/analysis.html",
+    "current_sha256": "f3e72b852248031ca15ad292a70d4a45b92c5c384ba242088221aae8ce7d512f",
+    "mtime": 1795024972.0,
+    "zip_match": [
+      "co-data-mingpan-refactor-generation-core/webapp/templates/analysis.html"
+    ],
+    "zip_sha256": "f3e72b852248031ca15ad292a70d4a45b92c5c384ba242088221aae8ce7d512f",
+    "same_as_download_archive": true,
+    "zip_time": [
+      2026,
+      11,
+      19,
+      2,
+      2,
+      52
+    ]
+  },
+  {
+    "file": "analysis/a10_user_rule.py",
+    "current_sha256": "4b0b425404fa839d779a8d259e0ee136ddb39a09e11288c6cd927cfa70e967e6",
+    "mtime": 1795024972.0,
+    "zip_match": [
+      "co-data-mingpan-refactor-generation-core/analysis/a10_user_rule.py"
+    ],
+    "zip_sha256": "4b0b425404fa839d779a8d259e0ee136ddb39a09e11288c6cd927cfa70e967e6",
+    "same_as_download_archive": true,
+    "zip_time": [
+      2026,
+      11,
+      19,
+      2,
+      2,
+      52
+    ]
+  },
+  {
+    "file": "模型与准确率审计报告_20261025.md",
+    "current_sha256": "65783f274b173873dcd79219c6f8d5f5e1f39b937edb0696ffa31293356665e8",
+    "mtime": 1795024972.0,
+    "zip_match": [
+      "co-data-mingpan-refactor-generation-core/模型与准确率审计报告_20261025.md"
+    ],
+    "zip_sha256": "65783f274b173873dcd79219c6f8d5f5e1f39b937edb0696ffa31293356665e8",
+    "same_as_download_archive": true,
+    "zip_time": [
+      2026,
+      11,
+      19,
+      2,
+      2,
+      52
+    ]
+  }
+]

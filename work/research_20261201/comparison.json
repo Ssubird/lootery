@@ -1,0 +1,81 @@
+{
+  "nulls_complete": 32,
+  "fair_phase_profit": {
+    "pick3": 0.2855899529632843,
+    "pick4": 0.08800724595540524,
+    "pick5_cover6": 0.09237869072131866,
+    "pick10": 0.051269019836170264
+  },
+  "family_tests": {
+    "all_declared_candidates": {
+      "max_hits": {
+        "statistic": 2.6738461194669965,
+        "null_exceedances": 0,
+        "null_histories": 32,
+        "corrected_p": 0.030303030303030304,
+        "null_tail_probability_95_interval": [
+          0,
+          0.10888116067935288
+        ],
+        "interpretation": "family-wise screening; historical design remains exploratory"
+      },
+      "max_phase_profit": {
+        "statistic": 3.4824877588440857,
+        "null_exceedances": 3,
+        "null_histories": 32,
+        "corrected_p": 0.12121212121212122,
+        "null_tail_probability_95_interval": [
+          0.019767180173284868,
+          0.25022695068379464
+        ],
+        "interpretation": "family-wise screening; historical design remains exploratory"
+      },
+      "max_RTP": {
+        "statistic": 1.1971608832807572,
+        "null_exceedances": 9,
+        "null_histories": 32,
+        "corrected_p": 0.30303030303030304,
+        "null_tail_probability_95_interval": [
+          0.1374569032955017,
+          0.46747109964293454
+        ],
+        "interpretation": "family-wise screening; historical design remains exploratory"
+      }
+    },
+    "development_selected_champions": {
+      "max_hits": {
+        "statistic": 0.9027671294787771,
+        "null_exceedances": 16,
+        "null_histories": 32,
+        "corrected_p": 0.5151515151515151,
+        "null_tail_probability_95_interval": [
+          0.318874964234164,
+          0.681125035765836
+        ],
+        "interpretation": "family-wise screening; historical design remains exploratory"
+      },
+      "max_phase_profit": {
+        "statistic": 1.1753305585935145,
+        "null_exceedances": 17,
+        "null_histories": 32,
+        "corrected_p": 0.5454545454545454,
+        "null_tail_probability_95_interval": [
+          0.3474368092863928,
+          0.7090601770939847
+        ],
+        "interpretation": "family-wise screening; historical design remains exploratory"
+      },
+      "max_RTP": {
+        "statistic": 0.8002103049421662,
+        "null_exceedances": 13,
+        "null_histories": 32,
+        "corrected_p": 0.42424242424242425,
+        "null_tail_probability_95_interval": [
+          0.23698410055174315,
+          0.5935507534235236
+        ],
+        "interpretation": "family-wise screening; historical design remains exploratory"
+      }
+    }
+  }
+}

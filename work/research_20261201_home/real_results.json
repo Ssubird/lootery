@@ -1,0 +1,824 @@
+{
+  "seed": null,
+  "data_last": "2026317",
+  "n_draws": 2138,
+  "seconds": 16.411142110824585,
+  "metrics": {
+    "home321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4875124875124874,
+        "hit_z": -0.38487030039371695,
+        "p_ge4": 0.03496503496503497,
+        "p_ge5": 0.004995004995004995,
+        "rtp": 1.4957542457542456,
+        "without_largest_rtp": 0.9962537462537463,
+        "largest_payout": 6000.0,
+        "histogram": [
+          171,
+          371,
+          301,
+          123,
+          30,
+          3,
+          2
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.15151515151515152,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.61198738170347,
+        "hit_z": 1.9423171573634328,
+        "p_ge4": 0.03785488958990536,
+        "p_ge5": 0.006309148264984227,
+        "rtp": 0.8333333333333334,
+        "without_largest_rtp": 0.5441640378548895,
+        "largest_payout": 1100.0,
+        "histogram": [
+          44,
+          111,
+          100,
+          50,
+          10,
+          2,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.2,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.5666666666666667,
+        "hit_z": 0.5030437884051974,
+        "p_ge4": 0.03333333333333333,
+        "p_ge5": 0.0,
+        "rtp": 0.2569444444444444,
+        "without_largest_rtp": 0.18472222222222223,
+        "largest_payout": 52.0,
+        "histogram": [
+          6,
+          27,
+          16,
+          9,
+          2,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "fusion6": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.5004995004995005,
+        "hit_z": 0.015394812015749772,
+        "p_ge4": 0.024975024975024976,
+        "p_ge5": 0.0,
+        "rtp": 0.21686646686646688,
+        "without_largest_rtp": 0.21253746253746253,
+        "largest_payout": 52.0,
+        "histogram": [
+          170,
+          355,
+          306,
+          145,
+          25,
+          0,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.0,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.4826498422712935,
+        "hit_z": -0.3009223764929244,
+        "p_ge4": 0.031545741324921134,
+        "p_ge5": 0.0031545741324921135,
+        "rtp": 0.5021030494216614,
+        "without_largest_rtp": 0.21293375394321767,
+        "largest_payout": 1100.0,
+        "histogram": [
+          59,
+          105,
+          105,
+          38,
+          9,
+          1,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.5333333333333334,
+        "hit_z": 0.25152189420259946,
+        "p_ge4": 0.03333333333333333,
+        "p_ge5": 0.0,
+        "rtp": 0.28194444444444444,
+        "without_largest_rtp": 0.20972222222222223,
+        "largest_payout": 52.0,
+        "histogram": [
+          13,
+          17,
+          17,
+          11,
+          2,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "no_cold_501": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4835164835164836,
+        "hit_z": -0.5080287965197015,
+        "p_ge4": 0.026973026973026972,
+        "p_ge5": 0.000999000999000999,
+        "rtp": 0.3007825507825508,
+        "without_largest_rtp": 0.2092074592074592,
+        "largest_payout": 1100.0,
+        "histogram": [
+          171,
+          359,
+          315,
+          129,
+          26,
+          1,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.030303030303030304,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.5173501577287065,
+        "hit_z": 0.3009223764929244,
+        "p_ge4": 0.03470031545741325,
+        "p_ge5": 0.0031545741324921135,
+        "rtp": 0.5252365930599369,
+        "without_largest_rtp": 0.23606729758149317,
+        "largest_payout": 1100.0,
+        "histogram": [
+          56,
+          106,
+          102,
+          42,
+          10,
+          1,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.65,
+        "hit_z": 1.1318485239116935,
+        "p_ge4": 0.06666666666666667,
+        "p_ge5": 0.016666666666666666,
+        "rtp": 1.8319444444444444,
+        "without_largest_rtp": 0.30416666666666664,
+        "largest_payout": 1100.0,
+        "histogram": [
+          8,
+          21,
+          20,
+          7,
+          3,
+          1,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.5,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "no_residual_420": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4905094905094904,
+        "hit_z": -0.29250142829922515,
+        "p_ge4": 0.03296703296703297,
+        "p_ge5": 0.006993006993006993,
+        "rtp": 0.8547286047286047,
+        "without_largest_rtp": 0.7631535131535132,
+        "largest_payout": 1100.0,
+        "histogram": [
+          171,
+          376,
+          286,
+          135,
+          26,
+          7,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.21212121212121213,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.586750788643533,
+        "hit_z": 1.5046118824646297,
+        "p_ge4": 0.028391167192429023,
+        "p_ge5": 0.0031545741324921135,
+        "rtp": 0.5239221871713985,
+        "without_largest_rtp": 0.2347528916929548,
+        "largest_payout": 1100.0,
+        "histogram": [
+          46,
+          111,
+          98,
+          53,
+          8,
+          1,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.6166666666666667,
+        "hit_z": 0.8803266297090957,
+        "p_ge4": 0.05,
+        "p_ge5": 0.0,
+        "rtp": 0.36666666666666664,
+        "without_largest_rtp": 0.29444444444444445,
+        "largest_payout": 52.0,
+        "histogram": [
+          9,
+          23,
+          13,
+          12,
+          3,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "cold_placebo321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.5154845154845156,
+        "hit_z": 0.47723917248820874,
+        "p_ge4": 0.029970029970029972,
+        "p_ge5": 0.004995004995004995,
+        "rtp": 0.667998667998668,
+        "without_largest_rtp": 0.5764235764235764,
+        "largest_payout": 1100.0,
+        "histogram": [
+          167,
+          352,
+          316,
+          136,
+          25,
+          5,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.15151515151515152,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.5804416403785488,
+        "hit_z": 1.3951855637399302,
+        "p_ge4": 0.0473186119873817,
+        "p_ge5": 0.0031545741324921135,
+        "rtp": 0.5846477392218717,
+        "without_largest_rtp": 0.29547844374342797,
+        "largest_payout": 1100.0,
+        "histogram": [
+          48,
+          112,
+          98,
+          44,
+          14,
+          1,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.5166666666666666,
+        "hit_z": 0.1257609471012989,
+        "p_ge4": 0.05,
+        "p_ge5": 0.016666666666666666,
+        "rtp": 1.7347222222222223,
+        "without_largest_rtp": 0.20694444444444443,
+        "largest_payout": 1100.0,
+        "histogram": [
+          6,
+          29,
+          17,
+          5,
+          2,
+          1,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.5,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "residual_placebo321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4875124875124874,
+        "hit_z": -0.38487030039371695,
+        "p_ge4": 0.03596403596403597,
+        "p_ge5": 0.004995004995004995,
+        "rtp": 0.6767399267399268,
+        "without_largest_rtp": 0.5851648351648352,
+        "largest_payout": 1100.0,
+        "histogram": [
+          166,
+          371,
+          315,
+          113,
+          31,
+          5,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.15151515151515152,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.6340694006309149,
+        "hit_z": 2.325309272899886,
+        "p_ge4": 0.03470031545741325,
+        "p_ge5": 0.0031545741324921135,
+        "rtp": 0.5465299684542587,
+        "without_largest_rtp": 0.25736067297581494,
+        "largest_payout": 1100.0,
+        "histogram": [
+          47,
+          96,
+          112,
+          51,
+          10,
+          1,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.6833333333333333,
+        "hit_z": 1.383370418114293,
+        "p_ge4": 0.05,
+        "p_ge5": 0.0,
+        "rtp": 0.3416666666666667,
+        "without_largest_rtp": 0.26944444444444443,
+        "largest_payout": 52.0,
+        "histogram": [
+          8,
+          19,
+          20,
+          10,
+          3,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "probability_residual321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.5074925074925074,
+        "hit_z": 0.23092218023622604,
+        "p_ge4": 0.03996003996003996,
+        "p_ge5": 0.004995004995004995,
+        "rtp": 0.7060439560439561,
+        "without_largest_rtp": 0.6144688644688645,
+        "largest_payout": 1100.0,
+        "histogram": [
+          170,
+          367,
+          295,
+          129,
+          35,
+          5,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.15151515151515152,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.5709779179810726,
+        "hit_z": 1.2310460856528804,
+        "p_ge4": 0.031545741324921134,
+        "p_ge5": 0.006309148264984227,
+        "rtp": 0.8036277602523659,
+        "without_largest_rtp": 0.5144584647739222,
+        "largest_payout": 1100.0,
+        "histogram": [
+          46,
+          115,
+          97,
+          49,
+          8,
+          2,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.2,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.55,
+        "hit_z": 0.3772828413038984,
+        "p_ge4": 0.03333333333333333,
+        "p_ge5": 0.0,
+        "rtp": 0.26944444444444443,
+        "without_largest_rtp": 0.19722222222222222,
+        "largest_payout": 52.0,
+        "histogram": [
+          8,
+          25,
+          15,
+          10,
+          2,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "cold365_321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4905094905094904,
+        "hit_z": -0.29250142829922515,
+        "p_ge4": 0.030969030969030968,
+        "p_ge5": 0.001998001998001998,
+        "rtp": 0.4075924075924076,
+        "without_largest_rtp": 0.31601731601731603,
+        "largest_payout": 1100.0,
+        "histogram": [
+          168,
+          370,
+          300,
+          132,
+          29,
+          2,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.06060606060606061,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.6182965299684542,
+        "hit_z": 2.0517434760881326,
+        "p_ge4": 0.056782334384858045,
+        "p_ge5": 0.00946372239747634,
+        "rtp": 1.1837539432176656,
+        "without_largest_rtp": 0.8945846477392219,
+        "largest_payout": 1100.0,
+        "histogram": [
+          44,
+          119,
+          89,
+          47,
+          15,
+          3,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.3,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.6166666666666667,
+        "hit_z": 0.8803266297090957,
+        "p_ge4": 0.05,
+        "p_ge5": 0.0,
+        "rtp": 0.3416666666666667,
+        "without_largest_rtp": 0.26944444444444443,
+        "largest_payout": 52.0,
+        "histogram": [
+          7,
+          25,
+          15,
+          10,
+          3,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "linear_pool321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.5104895104895104,
+        "hit_z": 0.32329105233071787,
+        "p_ge4": 0.03796203796203796,
+        "p_ge5": 0.001998001998001998,
+        "rtp": 0.4333999333999334,
+        "without_largest_rtp": 0.34182484182484185,
+        "largest_payout": 1100.0,
+        "histogram": [
+          170,
+          354,
+          313,
+          126,
+          36,
+          2,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.06060606060606061,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.4668769716088328,
+        "hit_z": -0.5744881733046777,
+        "p_ge4": 0.025236593059936908,
+        "p_ge5": 0.006309148264984227,
+        "rtp": 0.7573606729758149,
+        "without_largest_rtp": 0.46819137749737116,
+        "largest_payout": 1100.0,
+        "histogram": [
+          58,
+          112,
+          98,
+          41,
+          6,
+          2,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.4,
+        "hit_z": -0.7545656826077968,
+        "p_ge4": 0.06666666666666667,
+        "p_ge5": 0.016666666666666666,
+        "rtp": 1.8194444444444444,
+        "without_largest_rtp": 0.2916666666666667,
+        "largest_payout": 1100.0,
+        "histogram": [
+          17,
+          17,
+          16,
+          6,
+          3,
+          1,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.5,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "tree_pool321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.4515484515484516,
+        "hit_z": -1.4932967655276117,
+        "p_ge4": 0.03296703296703297,
+        "p_ge5": 0.006993006993006993,
+        "rtp": 1.2529137529137528,
+        "without_largest_rtp": 0.7534132534132534,
+        "largest_payout": 6000.0,
+        "histogram": [
+          183,
+          379,
+          284,
+          122,
+          26,
+          6,
+          1
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.21212121212121213,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.5362776025236593,
+        "hit_z": 0.6292013326670277,
+        "p_ge4": 0.050473186119873815,
+        "p_ge5": 0.0031545741324921135,
+        "rtp": 0.6030494216614091,
+        "without_largest_rtp": 0.3138801261829653,
+        "largest_payout": 1100.0,
+        "histogram": [
+          52,
+          122,
+          81,
+          46,
+          15,
+          1,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.1,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.3333333333333333,
+        "hit_z": -1.2576094710129941,
+        "p_ge4": 0.05,
+        "p_ge5": 0.0,
+        "rtp": 0.31666666666666665,
+        "without_largest_rtp": 0.24444444444444444,
+        "largest_payout": 52.0,
+        "histogram": [
+          15,
+          24,
+          10,
+          8,
+          3,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    },
+    "adaptive_pool321": {
+      "development": {
+        "n": 1001,
+        "mean_hits": 1.5044955044955044,
+        "hit_z": 0.13855330814173428,
+        "p_ge4": 0.03696303696303696,
+        "p_ge5": 0.001998001998001998,
+        "rtp": 0.4260739260739261,
+        "without_largest_rtp": 0.3344988344988345,
+        "largest_payout": 1100.0,
+        "histogram": [
+          161,
+          372,
+          309,
+          122,
+          35,
+          2,
+          0
+        ],
+        "complete_phases": 33,
+        "phase_profit_rate": 0.06060606060606061,
+        "first": "2023054",
+        "last": "2025351"
+      },
+      "2026_exploratory": {
+        "n": 317,
+        "mean_hits": 1.586750788643533,
+        "hit_z": 1.5046118824646297,
+        "p_ge4": 0.0473186119873817,
+        "p_ge5": 0.006309148264984227,
+        "rtp": 0.8601472134595163,
+        "without_largest_rtp": 0.5709779179810726,
+        "largest_payout": 1100.0,
+        "histogram": [
+          44,
+          119,
+          95,
+          44,
+          13,
+          2,
+          0
+        ],
+        "complete_phases": 10,
+        "phase_profit_rate": 0.2,
+        "first": "2026001",
+        "last": "2026317"
+      },
+      "recent60_exploratory": {
+        "n": 60,
+        "mean_hits": 1.6,
+        "hit_z": 0.7545656826077968,
+        "p_ge4": 0.05,
+        "p_ge5": 0.0,
+        "rtp": 0.31666666666666665,
+        "without_largest_rtp": 0.24444444444444444,
+        "largest_payout": 52.0,
+        "histogram": [
+          7,
+          24,
+          18,
+          8,
+          3,
+          0,
+          0
+        ],
+        "complete_phases": 2,
+        "phase_profit_rate": 0.0,
+        "first": "2026258",
+        "last": "2026317"
+      }
+    }
+  },
+  "fallbacks": 0,
+  "development_champion": "tree_pool321",
+  "slot_credit": {
+    "development": {
+      "fusion_hits": 0.7702297702297702,
+      "cold_hits": 0.4805194805194805,
+      "residual_hits": 0.23676323676323677
+    },
+    "2026_exploratory": {
+      "fusion_hits": 0.7634069400630915,
+      "cold_hits": 0.5646687697160884,
+      "residual_hits": 0.28391167192429023
+    },
+    "recent60_exploratory": {
+      "fusion_hits": 0.8333333333333334,
+      "cold_hits": 0.45,
+      "residual_hits": 0.2833333333333333
+    }
+  },
+  "adaptive_next": {
+    "arms": [
+      "home321",
+      "probability_residual321",
+      "cold365_321",
+      "linear_pool321",
+      "tree_pool321"
+    ],
+    "weights": [
+      0.10003061644742099,
+      0.18285118409100076,
+      0.3068825056938141,
+      0.26503346465719774,
+      0.1452022291105665
+    ]
+  }
+}

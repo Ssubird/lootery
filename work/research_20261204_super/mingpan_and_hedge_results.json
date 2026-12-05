@@ -1,0 +1,201 @@
+{
+  "elapsed": 23.6,
+  "mingpan_ablation": {
+    "raw_source_auc": {
+      "mingpan_full1318": {
+        "auc": 0.5000037936267071,
+        "z": 0.0018363312959576304
+      },
+      "data_full1318": {
+        "auc": 0.5002902124430956,
+        "z": 0.14047934414175295
+      },
+      "mingpan_2026": {
+        "auc": 0.5040404837013669,
+        "z": 0.9591835609286007
+      },
+      "data_2026": {
+        "auc": 0.4924579390115668,
+        "z": -1.790434376255173
+      }
+    },
+    "pure_mingpan_top6": {
+      "full1318": {
+        "mean_hits": 1.5030349013657056,
+        "hit_z": 0.1073306379586009,
+        "rtp": 0.3815756196256955,
+        "rtp_ex_max": 0.3120257966616085
+      },
+      "2026": {
+        "mean_hits": 1.5678233438485805,
+        "hit_z": 1.1763329262905304,
+        "rtp": 0.23948475289169296,
+        "rtp_ex_max": 0.2258149316508938
+      }
+    },
+    "pure_data_top6": {
+      "full1318": {
+        "mean_hits": 1.494688922610015,
+        "hit_z": -0.1878286164275555,
+        "rtp": 0.36172230652503795,
+        "rtp_ex_max": 0.29217248356095094
+      },
+      "2026": {
+        "mean_hits": 1.4258675078864353,
+        "hit_z": -1.2857592450152302,
+        "rtp": 0.2586750788643533,
+        "rtp_ex_max": 0.24500525762355416
+      }
+    },
+    "OneMaster_PureData_NoMingpan": {
+      "full1318": {
+        "mean_hits": 1.5197268588770865,
+        "hit_z": 0.6976491467309058,
+        "rtp": 0.572268588770865,
+        "rtp_ex_max": 0.502718765806778
+      },
+      "2026": {
+        "mean_hits": 1.6246056782334384,
+        "hit_z": 2.1611697948128326,
+        "rtp": 0.8998422712933754,
+        "rtp_ex_max": 0.6106729758149316
+      }
+    },
+    "OneMaster_WithMingpan": {
+      "full1318": {
+        "mean_hits": 1.5015174506828528,
+        "hit_z": 0.05366531897930045,
+        "rtp": 0.48526808295397067,
+        "rtp_ex_max": 0.41571825998988365
+      },
+      "2026": {
+        "mean_hits": 1.6277602523659307,
+        "hit_z": 2.215882954175186,
+        "rtp": 0.8338590956887487,
+        "rtp_ex_max": 0.544689800210305
+      }
+    },
+    "paired_PureData_minus_WithMingpan_hits": {
+      "full1318": {
+        "mean_diff": 0.018209408194233688,
+        "ci95_low": -0.019726858877086494,
+        "ci95_high": 0.0637329286798179
+      },
+      "2026": {
+        "mean_diff": -0.0031545741324921135,
+        "ci95_low": -0.07255520504731862,
+        "ci95_high": 0.07255520504731862
+      }
+    }
+  },
+  "neighbor_hedge_full1318": {
+    "near_miss_anatomy": {
+      "mean_direct_hits_of_6": 1.5197268588770865,
+      "mean_missed_balls_with_adjacent_pm1_hit": 2.0386949924127467,
+      "fraction_of_misses_landing_on_pm1": 0.4550381033022862,
+      "theoretical_uniform_pm1_miss_fraction": 0.44466082440765986
+    },
+    "strategies": {
+      "core_wheel6_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.165402124430956,
+        "rtp": 0.572268588770865,
+        "rtp_ex_max": 0.502718765806778,
+        "largest_payout": 1100.0,
+        "ge1000_count": 5,
+        "stage_profit_rate": 0.11627906976744186
+      },
+      "core_ortho9_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.3148710166919575,
+        "rtp": 0.5021497218007082,
+        "rtp_ex_max": 0.43601416287303996,
+        "largest_payout": 1046.0,
+        "ge1000_count": 4,
+        "stage_profit_rate": 0.09302325581395349
+      },
+      "dipole9_neighbor_hedge_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.3224582701062215,
+        "rtp": 0.5856095093576126,
+        "rtp_ex_max": 0.5194739504299444,
+        "largest_payout": 1046.0,
+        "ge1000_count": 5,
+        "stage_profit_rate": 0.11627906976744186
+      },
+      "mirror_split_3core_3nb_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.30197268588770865,
+        "rtp": 0.5072711178553364,
+        "rtp_ex_max": 0.4415149215983814,
+        "largest_payout": 1040.0,
+        "ge1000_count": 4,
+        "stage_profit_rate": 0.09302325581395349
+      },
+      "dipole9_plus_nb_pick3_16y": {
+        "cost_per_draw": 16.0,
+        "any_prize_rate": 0.48406676783004554,
+        "rtp": 0.5732169954476479,
+        "rtp_ex_max": 0.521149468892261,
+        "largest_payout": 1098.0,
+        "ge1000_count": 5,
+        "stage_profit_rate": 0.11627906976744186
+      }
+    }
+  },
+  "neighbor_hedge_2026": {
+    "near_miss_anatomy": {
+      "mean_direct_hits_of_6": 1.6246056782334384,
+      "mean_missed_balls_with_adjacent_pm1_hit": 1.8990536277602523,
+      "fraction_of_misses_landing_on_pm1": 0.43403028118240805,
+      "theoretical_uniform_pm1_miss_fraction": 0.44466082440765986
+    },
+    "strategies": {
+      "core_wheel6_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.22397476340694006,
+        "rtp": 0.8998422712933754,
+        "rtp_ex_max": 0.6106729758149316,
+        "largest_payout": 1100.0,
+        "ge1000_count": 2,
+        "stage_profit_rate": 0.1
+      },
+      "core_ortho9_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.334384858044164,
+        "rtp": 0.8241324921135647,
+        "rtp_ex_max": 0.5491587802313355,
+        "largest_payout": 1046.0,
+        "ge1000_count": 2,
+        "stage_profit_rate": 0.2
+      },
+      "dipole9_neighbor_hedge_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.3312302839116719,
+        "rtp": 0.8882754994742377,
+        "rtp_ex_max": 0.6133017875920084,
+        "largest_payout": 1046.0,
+        "ge1000_count": 2,
+        "stage_profit_rate": 0.2
+      },
+      "mirror_split_3core_3nb_12y": {
+        "cost_per_draw": 12.0,
+        "any_prize_rate": 0.35646687697160884,
+        "rtp": 0.5896424815983176,
+        "rtp_ex_max": 0.31624605678233436,
+        "largest_payout": 1040.0,
+        "ge1000_count": 1,
+        "stage_profit_rate": 0.1
+      },
+      "dipole9_plus_nb_pick3_16y": {
+        "cost_per_draw": 16.0,
+        "any_prize_rate": 0.49842271293375395,
+        "rtp": 0.8333990536277602,
+        "rtp_ex_max": 0.616916403785489,
+        "largest_payout": 1098.0,
+        "ge1000_count": 2,
+        "stage_profit_rate": 0.2
+      }
+    }
+  }
+}

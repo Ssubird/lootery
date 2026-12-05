@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://arxiv.org/abs/1810.00825",
+    "file": "D:\\lootery\\work\\research_20261201\\source_0.txt",
+    "title": [
+      "[1810.00825] Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks"
+    ],
+    "length": 43798
+  },
+  {
+    "url": "https://arxiv.org/abs/0710.3742",
+    "file": "D:\\lootery\\work\\research_20261201\\source_1.txt",
+    "title": [
+      "[0710.3742] Bayesian Online Changepoint Detection"
+    ],
+    "length": 40501
+  },
+  {
+    "url": "https://api.crossref.org/works/10.1038/s41586-024-08328-6",
+    "file": "D:\\lootery\\work\\research_20261201\\source_2.txt",
+    "title": [],
+    "length": 25380
+  },
+  {
+    "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=kl8&issueCount=10",
+    "file": "D:\\lootery\\work\\research_20261201\\source_3.txt",
+    "title": [],
+    "length": 25004
+  },
+  {
+    "url": "https://www.cwl.gov.cn/cwl_admin/front/cwlkj/search/kjxx/findDrawNotice?name=ssq&issueCount=10",
+    "file": "D:\\lootery\\work\\research_20261201\\source_4.txt",
+    "title": [],
+    "length": 9611
+  }
+]

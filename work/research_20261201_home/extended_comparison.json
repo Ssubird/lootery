@@ -1,0 +1,135 @@
+{
+  "evidence_label": "supplementary exploratory family, expanded after first results; full-window diagnostics are post hoc",
+  "null_histories": 32,
+  "expanded_development_champion": "tree_pool321",
+  "family": {
+    "all_12_candidates": {
+      "max_hits": {
+        "statistic": 2.325309272899886,
+        "exceedances": 2,
+        "nulls": 32,
+        "plus_one_p": 0.09090909090909091,
+        "tail_95_ci": [
+          0.007660736346456386,
+          0.20806942989500743
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      },
+      "max_ge4": {
+        "statistic": 2.540181707927999,
+        "exceedances": 4,
+        "nulls": 32,
+        "plus_one_p": 0.15151515151515152,
+        "tail_95_ci": [
+          0.03513065310331141,
+          0.2899484201907557
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      },
+      "max_phase_profit": {
+        "statistic": 2.2674289231934486,
+        "exceedances": 15,
+        "nulls": 32,
+        "plus_one_p": 0.48484848484848486,
+        "tail_95_ci": [
+          0.2909398229060153,
+          0.6525631907136071
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      },
+      "max_RTP": {
+        "statistic": 1.1837539432176656,
+        "exceedances": 12,
+        "nulls": 32,
+        "plus_one_p": 0.3939393939393939,
+        "tail_95_ci": [
+          0.21100031642399283,
+          0.5630775449030734
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      }
+    },
+    "development_selected": {
+      "max_hits": {
+        "statistic": 0.6292013326670277,
+        "exceedances": 5,
+        "nulls": 32,
+        "plus_one_p": 0.18181818181818182,
+        "tail_95_ci": [
+          0.05275056440213409,
+          0.3278787656820417
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      },
+      "max_ge4": {
+        "statistic": 1.8996335254184669,
+        "exceedances": 2,
+        "nulls": 32,
+        "plus_one_p": 0.09090909090909091,
+        "tail_95_ci": [
+          0.007660736346456386,
+          0.20806942989500743
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      },
+      "max_phase_profit": {
+        "statistic": 0.08323219399358256,
+        "exceedances": 24,
+        "nulls": 32,
+        "plus_one_p": 0.7575757575757576,
+        "tail_95_ci": [
+          0.5659506250777572,
+          0.8853839948974118
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      },
+      "max_RTP": {
+        "statistic": 0.6030494216614091,
+        "exceedances": 9,
+        "nulls": 32,
+        "plus_one_p": 0.30303030303030304,
+        "tail_95_ci": [
+          0.1374569032955017,
+          0.46747109964293454
+        ],
+        "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+      }
+    }
+  },
+  "posthoc_full_window": {
+    "max_full_window_rtp": {
+      "statistic": 1.3364314618108246,
+      "exceedances": 1,
+      "nulls": 32,
+      "plus_one_p": 0.06060606060606061,
+      "tail_95_ci": [
+        0.0007908685979525573,
+        0.16217099418151154
+      ],
+      "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+    },
+    "max_full_window_hit6": {
+      "statistic": 2,
+      "exceedances": 1,
+      "nulls": 32,
+      "plus_one_p": 0.06060606060606061,
+      "tail_95_ci": [
+        0.0007908685979525573,
+        0.16217099418151154
+      ],
+      "label": "exploratory full-pipeline screening; does not correct all prior sessions"
+    }
+  },
+  "residual_ml_minus_home": {
+    "hit_delta": -0.0473186119873817,
+    "rtp_delta": -0.33543638275499466,
+    "hit_delta_95_ci": [
+      -0.10094637223974763,
+      0.00946372239747634
+    ],
+    "rtp_delta_95_ci": [
+      -0.9072160883280757,
+      -0.012355415352260774
+    ]
+  }
+}

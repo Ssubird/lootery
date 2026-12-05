@@ -1,0 +1,198 @@
+{
+  "data_last": "2026136",
+  "stack_weights": [
+    0.41196837843310957,
+    0.21490685997252867,
+    0.37312476159436175
+  ],
+  "models": {
+    "ridge_49_baseline": {
+      "years": {
+        "2025": {
+          "n": 151,
+          "spearman": 0.5053851516207738,
+          "log_rmse": 0.3810026594847615,
+          "realized_crowd_bottom20_median": 0.6641855274717225,
+          "realized_crowd_top20_median": 1.005933093191403
+        },
+        "2026": {
+          "n": 136,
+          "spearman": 0.5223558036353226,
+          "log_rmse": 0.38286181002033154,
+          "realized_crowd_bottom20_median": 0.6455925572201655,
+          "realized_crowd_top20_median": 1.2618812309798413
+        }
+      },
+      "causal_monthly_hold": {
+        "months": 22,
+        "start_vs_random_ratio": 0.6148895857972811,
+        "monthly_drift": 0.06349383176183054
+      }
+    },
+    "ridge_65_pairwise": {
+      "years": {
+        "2025": {
+          "n": 151,
+          "spearman": 0.5119309864064133,
+          "log_rmse": 0.3794892045216635,
+          "realized_crowd_bottom20_median": 0.6712621405802014,
+          "realized_crowd_top20_median": 1.0350425297484183
+        },
+        "2026": {
+          "n": 136,
+          "spearman": 0.5687944277467677,
+          "log_rmse": 0.37187498449768763,
+          "realized_crowd_bottom20_median": 0.6285458892609062,
+          "realized_crowd_top20_median": 1.2641038619629923
+        }
+      },
+      "causal_monthly_hold": {
+        "months": 22,
+        "start_vs_random_ratio": 0.5926737559291023,
+        "monthly_drift": 0.07167054972773079
+      }
+    },
+    "huber_65_robust": {
+      "years": {
+        "2025": {
+          "n": 151,
+          "spearman": 0.5225165562913907,
+          "log_rmse": 0.3747646798108958,
+          "realized_crowd_bottom20_median": 0.6139506499137335,
+          "realized_crowd_top20_median": 1.0350425297484183
+        },
+        "2026": {
+          "n": 136,
+          "spearman": 0.5720337770144553,
+          "log_rmse": 0.37345493882150604,
+          "realized_crowd_bottom20_median": 0.6285458892609062,
+          "realized_crowd_top20_median": 1.246985835213512
+        }
+      },
+      "causal_monthly_hold": {
+        "months": 22,
+        "start_vs_random_ratio": 0.583094219677282,
+        "monthly_drift": 0.07138406825751353
+      }
+    },
+    "hgbr_65_tree": {
+      "years": {
+        "2025": {
+          "n": 151,
+          "spearman": 0.46363192750087134,
+          "log_rmse": 0.3938600018451562,
+          "realized_crowd_bottom20_median": 0.5901949280225905,
+          "realized_crowd_top20_median": 1.0350425297484183
+        },
+        "2026": {
+          "n": 136,
+          "spearman": 0.5649778159438957,
+          "log_rmse": 0.3693028749514046,
+          "realized_crowd_bottom20_median": 0.6443789212031327,
+          "realized_crowd_top20_median": 1.2641038619629923
+        }
+      },
+      "causal_monthly_hold": {
+        "months": 22,
+        "start_vs_random_ratio": 0.6124794725674682,
+        "monthly_drift": 0.062051577220771925
+      }
+    },
+    "super_crowd_stack": {
+      "years": {
+        "2025": {
+          "n": 151,
+          "spearman": 0.5156395956779365,
+          "log_rmse": 0.37697087554168623,
+          "realized_crowd_bottom20_median": 0.6587447939135447,
+          "realized_crowd_top20_median": 1.112774532942823
+        },
+        "2026": {
+          "n": 136,
+          "spearman": 0.5850102571442202,
+          "log_rmse": 0.3653078069404181,
+          "realized_crowd_bottom20_median": 0.61341770254035,
+          "realized_crowd_top20_median": 1.2964200879525474
+        }
+      },
+      "causal_monthly_hold": {
+        "months": 22,
+        "start_vs_random_ratio": 0.6078803989508033,
+        "monthly_drift": 0.05920605065082163
+      }
+    }
+  },
+  "december_2026_monthly_hold": {
+    "structure": "6红 + 10蓝 复式 (单票20元，刚好满足双色球派奖单票>=20元门槛)",
+    "recommended_red_sets": [
+      {
+        "reds": [
+          4,
+          17,
+          21,
+          25,
+          32,
+          33
+        ],
+        "predicted_crowding_ratio": 0.5165
+      },
+      {
+        "reds": [
+          6,
+          11,
+          23,
+          27,
+          30,
+          32
+        ],
+        "predicted_crowding_ratio": 0.5166
+      },
+      {
+        "reds": [
+          8,
+          14,
+          19,
+          22,
+          31,
+          33
+        ],
+        "predicted_crowding_ratio": 0.5176
+      },
+      {
+        "reds": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          33
+        ],
+        "predicted_crowding_ratio": 0.5215
+      },
+      {
+        "reds": [
+          13,
+          15,
+          16,
+          18,
+          29,
+          32
+        ],
+        "predicted_crowding_ratio": 0.5528
+      }
+    ],
+    "recommended_10_blues": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "note": "Optimizes conditional payout sharing (anti-crowding) + promo eligibility, NOT draw probability."
+  }
+}

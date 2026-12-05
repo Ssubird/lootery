@@ -1,0 +1,10 @@
+[
+  {
+    "source": "https://data.17500.cn/kl82_asc.txt",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "source": "https://data.17500.cn/ssq_asc.txt",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

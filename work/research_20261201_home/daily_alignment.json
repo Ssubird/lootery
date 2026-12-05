@@ -1,0 +1,1523 @@
+{
+  "label": "retrospective reconstruction of the CURRENT daily algorithm; not timestamped historical purchases",
+  "n": 22,
+  "preparation_seconds": 7.628282499994384,
+  "seconds": 10.443112499997369,
+  "recent20": {
+    "n": 20,
+    "ticket_changed_count": 2,
+    "ticket_changed_rate": 0.1,
+    "fusion_top3_set_changed_count": 2,
+    "historical_mean_hits": 1.65,
+    "daily_refit_mean_hits": 1.6
+  },
+  "rare_six_hit_checks": [
+    {
+      "period": "2023101",
+      "date": "2023-04-21",
+      "historical_ticket": [
+        1,
+        13,
+        16,
+        51,
+        52,
+        68
+      ],
+      "original_experiment_ticket": [
+        1,
+        13,
+        16,
+        51,
+        52,
+        68
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        1,
+        13,
+        16,
+        51,
+        52,
+        68
+      ],
+      "ticket_changed": false,
+      "historical_hits": 6,
+      "daily_refit_hits": 6,
+      "historical_fusion_top3": [
+        1,
+        13,
+        51
+      ],
+      "daily_fusion_top3": [
+        1,
+        13,
+        51
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2023034",
+        "data_line": "2023057"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2023100",
+        "data_line": "2023100"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 2.2737367544323206e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.05331220000516623
+    },
+    {
+      "period": "2025041",
+      "date": "2025-02-20",
+      "historical_ticket": [
+        10,
+        12,
+        39,
+        50,
+        53,
+        78
+      ],
+      "original_experiment_ticket": [
+        10,
+        12,
+        39,
+        50,
+        53,
+        78
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        10,
+        13,
+        39,
+        50,
+        53,
+        71
+      ],
+      "ticket_changed": true,
+      "historical_hits": 6,
+      "daily_refit_hits": 5,
+      "historical_fusion_top3": [
+        53,
+        12,
+        78
+      ],
+      "daily_fusion_top3": [
+        53,
+        13,
+        71
+      ],
+      "fusion_top3_order_changed": true,
+      "fusion_top3_set_changed": true,
+      "historical_trained_through": {
+        "mingpan_line": "2025031",
+        "data_line": "2024306"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2025040",
+        "data_line": "2025040"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 4.092726157978177e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.08619040000485256
+    }
+  ],
+  "rows": [
+    {
+      "period": "2026298",
+      "date": "2026-11-08",
+      "historical_ticket": [
+        2,
+        20,
+        25,
+        26,
+        46,
+        73
+      ],
+      "original_experiment_ticket": [
+        2,
+        20,
+        25,
+        26,
+        46,
+        73
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        20,
+        26,
+        46,
+        56,
+        73
+      ],
+      "ticket_changed": true,
+      "historical_hits": 3,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        25,
+        2,
+        73
+      ],
+      "daily_fusion_top3": [
+        2,
+        73,
+        56
+      ],
+      "fusion_top3_order_changed": true,
+      "fusion_top3_set_changed": true,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026203"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026297",
+        "data_line": "2026297"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 1.000444171950221e-11,
+        "data_line": 0.0
+      },
+      "seconds": 0.19747419998748228
+    },
+    {
+      "period": "2026299",
+      "date": "2026-11-09",
+      "historical_ticket": [
+        2,
+        27,
+        46,
+        51,
+        65,
+        73
+      ],
+      "original_experiment_ticket": [
+        2,
+        27,
+        46,
+        51,
+        65,
+        73
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        27,
+        46,
+        51,
+        65,
+        73
+      ],
+      "ticket_changed": false,
+      "historical_hits": 2,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        2,
+        27,
+        73
+      ],
+      "daily_fusion_top3": [
+        2,
+        27,
+        73
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026203"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026298",
+        "data_line": "2026298"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 1.864464138634503e-11,
+        "data_line": 0.0
+      },
+      "seconds": 0.12993870000354946
+    },
+    {
+      "period": "2026300",
+      "date": "2026-11-10",
+      "historical_ticket": [
+        2,
+        27,
+        37,
+        50,
+        51,
+        65
+      ],
+      "original_experiment_ticket": [
+        2,
+        27,
+        37,
+        50,
+        51,
+        65
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        27,
+        37,
+        50,
+        51,
+        65
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        2,
+        27,
+        50
+      ],
+      "daily_fusion_top3": [
+        2,
+        27,
+        50
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026203"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026299",
+        "data_line": "2026299"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 9.549694368615746e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.1286751000006916
+    },
+    {
+      "period": "2026301",
+      "date": "2026-11-11",
+      "historical_ticket": [
+        7,
+        10,
+        12,
+        37,
+        43,
+        65
+      ],
+      "original_experiment_ticket": [
+        7,
+        10,
+        12,
+        37,
+        43,
+        65
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        7,
+        10,
+        12,
+        27,
+        37,
+        65
+      ],
+      "ticket_changed": true,
+      "historical_hits": 0,
+      "daily_refit_hits": 0,
+      "historical_fusion_top3": [
+        12,
+        7,
+        43
+      ],
+      "daily_fusion_top3": [
+        12,
+        7,
+        27
+      ],
+      "fusion_top3_order_changed": true,
+      "fusion_top3_set_changed": true,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026203"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026300",
+        "data_line": "2026300"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 7.275957614183426e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.12848959999973886
+    },
+    {
+      "period": "2026302",
+      "date": "2026-11-12",
+      "historical_ticket": [
+        2,
+        12,
+        37,
+        50,
+        51,
+        65
+      ],
+      "original_experiment_ticket": [
+        2,
+        12,
+        37,
+        50,
+        51,
+        65
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        12,
+        37,
+        50,
+        51,
+        65
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        12,
+        2,
+        50
+      ],
+      "daily_fusion_top3": [
+        12,
+        2,
+        50
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026203"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026301",
+        "data_line": "2026301"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 8.185452315956354e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.12666619999799877
+    },
+    {
+      "period": "2026303",
+      "date": "2026-11-13",
+      "historical_ticket": [
+        2,
+        9,
+        27,
+        62,
+        63,
+        65
+      ],
+      "original_experiment_ticket": [
+        2,
+        9,
+        27,
+        62,
+        63,
+        65
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        9,
+        27,
+        62,
+        63,
+        65
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        27,
+        63,
+        2
+      ],
+      "daily_fusion_top3": [
+        27,
+        63,
+        2
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026203"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026302",
+        "data_line": "2026302"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 9.549694368615746e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.12708330000168644
+    },
+    {
+      "period": "2026304",
+      "date": "2026-11-14",
+      "historical_ticket": [
+        2,
+        7,
+        9,
+        65,
+        74,
+        75
+      ],
+      "original_experiment_ticket": [
+        2,
+        7,
+        9,
+        65,
+        74,
+        75
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        7,
+        9,
+        65,
+        74,
+        75
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        75,
+        2,
+        7
+      ],
+      "daily_fusion_top3": [
+        75,
+        2,
+        7
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026303",
+        "data_line": "2026303"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 1.000444171950221e-11,
+        "data_line": 0.0
+      },
+      "seconds": 0.12926680000964552
+    },
+    {
+      "period": "2026305",
+      "date": "2026-11-15",
+      "historical_ticket": [
+        2,
+        9,
+        51,
+        52,
+        53,
+        65
+      ],
+      "original_experiment_ticket": [
+        2,
+        9,
+        51,
+        52,
+        53,
+        65
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        9,
+        51,
+        52,
+        53,
+        65
+      ],
+      "ticket_changed": false,
+      "historical_hits": 3,
+      "daily_refit_hits": 3,
+      "historical_fusion_top3": [
+        52,
+        53,
+        2
+      ],
+      "daily_fusion_top3": [
+        52,
+        53,
+        2
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026304",
+        "data_line": "2026304"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 8.640199666842818e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.13680079999903683
+    },
+    {
+      "period": "2026306",
+      "date": "2026-11-16",
+      "historical_ticket": [
+        6,
+        7,
+        8,
+        55,
+        58,
+        69
+      ],
+      "original_experiment_ticket": [
+        6,
+        7,
+        8,
+        55,
+        58,
+        69
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        6,
+        7,
+        8,
+        55,
+        58,
+        69
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        58,
+        7,
+        69
+      ],
+      "daily_fusion_top3": [
+        58,
+        7,
+        69
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026305",
+        "data_line": "2026305"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 8.185452315956354e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.12872719998995308
+    },
+    {
+      "period": "2026307",
+      "date": "2026-11-17",
+      "historical_ticket": [
+        2,
+        6,
+        51,
+        52,
+        53,
+        55
+      ],
+      "original_experiment_ticket": [
+        2,
+        6,
+        51,
+        52,
+        53,
+        55
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        6,
+        51,
+        52,
+        53,
+        55
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        2,
+        53,
+        52
+      ],
+      "daily_fusion_top3": [
+        2,
+        53,
+        52
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026306",
+        "data_line": "2026306"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 9.094947017729282e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.12992690000100993
+    },
+    {
+      "period": "2026308",
+      "date": "2026-11-18",
+      "historical_ticket": [
+        2,
+        6,
+        25,
+        26,
+        55,
+        63
+      ],
+      "original_experiment_ticket": [
+        2,
+        6,
+        25,
+        26,
+        55,
+        63
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        6,
+        25,
+        26,
+        55,
+        63
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        63,
+        25,
+        2
+      ],
+      "daily_fusion_top3": [
+        63,
+        25,
+        2
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026307",
+        "data_line": "2026307"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 1.0459189070388675e-11,
+        "data_line": 0.0
+      },
+      "seconds": 0.12966279999818653
+    },
+    {
+      "period": "2026309",
+      "date": "2026-11-19",
+      "historical_ticket": [
+        2,
+        6,
+        35,
+        51,
+        55,
+        73
+      ],
+      "original_experiment_ticket": [
+        2,
+        6,
+        35,
+        51,
+        55,
+        73
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        6,
+        35,
+        51,
+        55,
+        73
+      ],
+      "ticket_changed": false,
+      "historical_hits": 2,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        35,
+        2,
+        73
+      ],
+      "daily_fusion_top3": [
+        35,
+        2,
+        73
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026308",
+        "data_line": "2026308"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 1.9554136088117957e-11,
+        "data_line": 0.0
+      },
+      "seconds": 0.130065100005595
+    },
+    {
+      "period": "2026310",
+      "date": "2026-11-20",
+      "historical_ticket": [
+        2,
+        6,
+        12,
+        51,
+        52,
+        55
+      ],
+      "original_experiment_ticket": [
+        2,
+        6,
+        12,
+        51,
+        52,
+        55
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        2,
+        6,
+        12,
+        51,
+        52,
+        55
+      ],
+      "ticket_changed": false,
+      "historical_hits": 2,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        12,
+        52,
+        2
+      ],
+      "daily_fusion_top3": [
+        12,
+        52,
+        2
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026309",
+        "data_line": "2026309"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 9.094947017729282e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.13152199999603909
+    },
+    {
+      "period": "2026311",
+      "date": "2026-11-21",
+      "historical_ticket": [
+        9,
+        10,
+        12,
+        32,
+        54,
+        55
+      ],
+      "original_experiment_ticket": [
+        9,
+        10,
+        12,
+        32,
+        54,
+        55
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        9,
+        10,
+        12,
+        32,
+        54,
+        55
+      ],
+      "ticket_changed": false,
+      "historical_hits": 3,
+      "daily_refit_hits": 3,
+      "historical_fusion_top3": [
+        12,
+        9,
+        54
+      ],
+      "daily_fusion_top3": [
+        12,
+        9,
+        54
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026310",
+        "data_line": "2026310"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 7.73070496506989e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.13320450000173878
+    },
+    {
+      "period": "2026312",
+      "date": "2026-11-22",
+      "historical_ticket": [
+        32,
+        35,
+        51,
+        52,
+        53,
+        55
+      ],
+      "original_experiment_ticket": [
+        32,
+        35,
+        51,
+        52,
+        53,
+        55
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        32,
+        35,
+        51,
+        52,
+        53,
+        55
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        35,
+        53,
+        52
+      ],
+      "daily_fusion_top3": [
+        35,
+        53,
+        52
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026311",
+        "data_line": "2026311"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 9.094947017729282e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.13369659999443684
+    },
+    {
+      "period": "2026313",
+      "date": "2026-11-23",
+      "historical_ticket": [
+        28,
+        32,
+        35,
+        55,
+        62,
+        63
+      ],
+      "original_experiment_ticket": [
+        28,
+        32,
+        35,
+        55,
+        62,
+        63
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        28,
+        32,
+        35,
+        55,
+        62,
+        63
+      ],
+      "ticket_changed": false,
+      "historical_hits": 2,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        35,
+        28,
+        63
+      ],
+      "daily_fusion_top3": [
+        35,
+        28,
+        63
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026312",
+        "data_line": "2026312"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 1.000444171950221e-11,
+        "data_line": 0.0
+      },
+      "seconds": 0.1279138999962015
+    },
+    {
+      "period": "2026314",
+      "date": "2026-11-24",
+      "historical_ticket": [
+        9,
+        10,
+        32,
+        35,
+        55,
+        62
+      ],
+      "original_experiment_ticket": [
+        9,
+        10,
+        32,
+        35,
+        55,
+        62
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        9,
+        10,
+        32,
+        35,
+        55,
+        62
+      ],
+      "ticket_changed": false,
+      "historical_hits": 2,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        35,
+        9,
+        62
+      ],
+      "daily_fusion_top3": [
+        35,
+        9,
+        62
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026313",
+        "data_line": "2026313"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 8.185452315956354e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.1334612000064226
+    },
+    {
+      "period": "2026315",
+      "date": "2026-11-25",
+      "historical_ticket": [
+        12,
+        32,
+        51,
+        52,
+        53,
+        60
+      ],
+      "original_experiment_ticket": [
+        12,
+        32,
+        51,
+        52,
+        53,
+        60
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        12,
+        32,
+        51,
+        52,
+        53,
+        60
+      ],
+      "ticket_changed": false,
+      "historical_hits": 2,
+      "daily_refit_hits": 2,
+      "historical_fusion_top3": [
+        12,
+        52,
+        53
+      ],
+      "daily_fusion_top3": [
+        12,
+        52,
+        53
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026314",
+        "data_line": "2026314"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 9.094947017729282e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.12992570000642445
+    },
+    {
+      "period": "2026316",
+      "date": "2026-11-26",
+      "historical_ticket": [
+        7,
+        9,
+        26,
+        38,
+        45,
+        63
+      ],
+      "original_experiment_ticket": [
+        7,
+        9,
+        26,
+        38,
+        45,
+        63
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        7,
+        9,
+        26,
+        38,
+        45,
+        63
+      ],
+      "ticket_changed": false,
+      "historical_hits": 1,
+      "daily_refit_hits": 1,
+      "historical_fusion_top3": [
+        9,
+        63,
+        7
+      ],
+      "daily_fusion_top3": [
+        9,
+        63,
+        7
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026315",
+        "data_line": "2026315"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 7.73070496506989e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.1313172000081977
+    },
+    {
+      "period": "2026317",
+      "date": "2026-11-27",
+      "historical_ticket": [
+        4,
+        9,
+        10,
+        38,
+        50,
+        53
+      ],
+      "original_experiment_ticket": [
+        4,
+        9,
+        10,
+        38,
+        50,
+        53
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        4,
+        9,
+        10,
+        38,
+        50,
+        53
+      ],
+      "ticket_changed": false,
+      "historical_hits": 3,
+      "daily_refit_hits": 3,
+      "historical_fusion_top3": [
+        9,
+        53,
+        50
+      ],
+      "daily_fusion_top3": [
+        9,
+        53,
+        50
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2026280",
+        "data_line": "2026303"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2026316",
+        "data_line": "2026316"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 7.73070496506989e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.13082150000263937
+    },
+    {
+      "period": "2023101",
+      "date": "2023-04-21",
+      "historical_ticket": [
+        1,
+        13,
+        16,
+        51,
+        52,
+        68
+      ],
+      "original_experiment_ticket": [
+        1,
+        13,
+        16,
+        51,
+        52,
+        68
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        1,
+        13,
+        16,
+        51,
+        52,
+        68
+      ],
+      "ticket_changed": false,
+      "historical_hits": 6,
+      "daily_refit_hits": 6,
+      "historical_fusion_top3": [
+        1,
+        13,
+        51
+      ],
+      "daily_fusion_top3": [
+        1,
+        13,
+        51
+      ],
+      "fusion_top3_order_changed": false,
+      "fusion_top3_set_changed": false,
+      "historical_trained_through": {
+        "mingpan_line": "2023034",
+        "data_line": "2023057"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2023100",
+        "data_line": "2023100"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 2.2737367544323206e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.05331220000516623
+    },
+    {
+      "period": "2025041",
+      "date": "2025-02-20",
+      "historical_ticket": [
+        10,
+        12,
+        39,
+        50,
+        53,
+        78
+      ],
+      "original_experiment_ticket": [
+        10,
+        12,
+        39,
+        50,
+        53,
+        78
+      ],
+      "original_matches_rebuilt": true,
+      "daily_refit_ticket": [
+        10,
+        13,
+        39,
+        50,
+        53,
+        71
+      ],
+      "ticket_changed": true,
+      "historical_hits": 6,
+      "daily_refit_hits": 5,
+      "historical_fusion_top3": [
+        53,
+        12,
+        78
+      ],
+      "daily_fusion_top3": [
+        53,
+        13,
+        71
+      ],
+      "fusion_top3_order_changed": true,
+      "fusion_top3_set_changed": true,
+      "historical_trained_through": {
+        "mingpan_line": "2025031",
+        "data_line": "2024306"
+      },
+      "daily_trained_through": {
+        "mingpan_line": "2025040",
+        "data_line": "2025040"
+      },
+      "current_vs_historical_raw_max_abs_diff": {
+        "mingpan_line": 4.092726157978177e-12,
+        "data_line": 0.0
+      },
+      "seconds": 0.08619040000485256
+    }
+  ],
+  "structure_checks": {
+    "random_cases": [
+      {
+        "case": 0,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 1,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 2,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 3,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 4,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 5,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 6,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 7,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 8,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 9,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 10,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      },
+      {
+        "case": 11,
+        "exact_user_rule_match": true,
+        "pool_unique": true,
+        "pool_role_sizes": [
+          3,
+          2,
+          1
+        ],
+        "fallback": false
+      }
+    ],
+    "identical_rankings_and_zero_quota": "passed"
+  }
+}

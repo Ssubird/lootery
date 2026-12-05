@@ -1,0 +1,32 @@
+{
+  "wheel6_12yuan": {
+    "theoretical_rtp": 0.5704954166666667,
+    "rtp_ex_6000_jackpot": 0.4954954166666667,
+    "p_any_prize": 0.160255,
+    "p_ge_15_yuan": 0.03107,
+    "p_ge_50_yuan": 0.03107,
+    "p_ge_1000_yuan": 0.00318,
+    "payout_sd": 95.4217563350045,
+    "flat_30draw_stage_profit_prob": 0.09120912091209121
+  },
+  "orthogonal9_cover6_12yuan": {
+    "theoretical_rtp": 0.57494625,
+    "rtp_ex_6000_jackpot": 0.57494625,
+    "p_any_prize": 0.306985,
+    "p_ge_15_yuan": 0.06191,
+    "p_ge_50_yuan": 0.007065,
+    "p_ge_1000_yuan": 0.00374,
+    "payout_sd": 68.43165981900465,
+    "flat_30draw_stage_profit_prob": 0.10696069606960697
+  },
+  "disjoint30_indep6_12yuan": {
+    "theoretical_rtp": 0.5817666666666667,
+    "rtp_ex_6000_jackpot": 0.5817666666666667,
+    "p_any_prize": 0.481185,
+    "p_ge_15_yuan": 0.07543,
+    "p_ge_50_yuan": 0.004025,
+    "p_ge_1000_yuan": 0.00402,
+    "payout_sd": 63.40110816507863,
+    "flat_30draw_stage_profit_prob": 0.11296129612961296
+  }
+}

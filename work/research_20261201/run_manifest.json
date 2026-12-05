@@ -1,0 +1,26 @@
+{
+  "captured_local": "2026-12-01T19:31:42.708685+08:00",
+  "frozen_data_last": "2026317",
+  "snapshots": {
+    "D:\\lootery\\work\\research_20261201\\protocol.json": {
+      "sha256": "6254612ec7f06ba0800446d1cf4cea676fa25e3114f61a6fe4944dbcb3ebbcda",
+      "bytes": 2281
+    },
+    "D:\\lootery\\work\\research_20261201\\hybrid_experiment.py": {
+      "sha256": "e5699948cb97b704903e3868711dbb8b61c612ea36c202810cf1415e886b7e2b",
+      "bytes": 11891
+    },
+    "D:\\lootery\\work\\research_20261201\\set_math.py": {
+      "sha256": "9e26544b9a8ee416d9e8c469b1aa95776204ff5ad097dbde8b1392895199789c",
+      "bytes": 11268
+    },
+    "D:\\lootery\\work\\kfeat.py": {
+      "sha256": "cc29d0ca2db8b077e4ff2f72d77651c30805af92b472d38a8632026c4b420470",
+      "bytes": 9752
+    },
+    "D:\\lootery\\rawdata\\kl82_asc.txt": {
+      "sha256": "b546275f247c29af1c3720af01cf0f4f9b5d63210a9a9f2cd8448b295431d302",
+      "bytes": 1251572
+    }
+  }
+}

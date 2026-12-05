@@ -1,0 +1,49 @@
+paths:
+  raw_history: data/raw/keno8_history.json
+  predict_data: data/predict/keno8_predict_data.json
+  charts_lite: data/full/keno8_charts_lite.json
+  charts_full: data/full/keno8_charts_full.json
+  interim_charts: data/interim/keno8_charts.json
+  reports_dir: reports
+  codex_stage2_reports_dir: reports/local_inputs/codex_stage2
+  archive_daily_report: reports/local_inputs/keno8_daily_prediction_report.json
+  archive_daily_history_dir: reports/local_inputs/daily_history
+  archive_three_line_report: reports/local_inputs/keno8_mingpan12_data_line_fusion.json
+  next_chart: data/predict/keno8_next_chart.json
+  generated_charts_full: data/full/keno8_charts_full.json
+  generated_charts_lite: data/full/keno8_charts_lite.json
+  iztro_root: vendor/iztro
+  # legacy_root / codex_legacy_reports_dir 仅供手工 `import-legacy` 工具使用。
+  # 日常运行（data_update / full_refresh / 三线刷新）已迁入 co_data_mingpan.legacy_mingpan，不再依赖兄弟仓存在。
+  # 若兄弟仓目录被删除/重命名，仅 `import-legacy` 会报错，其它入口照常工作。
+  legacy_root: ${LEGACY_ROOT:-../gemini_action_predict}
+  codex_legacy_reports_dir: ${CODEX_LEGACY_REPORTS_DIR:-../codex-lottery/reports}
+features:
+  enabled_sources:
+    - mingpan
+    - codex_stage2
+    - cold
+    - state
+    - residual
+fusion:
+  validation_window: 40
+  selection_window: 16
+three_lines:
+  mode: native
+  archive:
+    role: comparison_only
+evaluation:
+  lockbox:
+    size: 120
+    audit_log: logs/lockbox_audit.jsonl
+  calibration:
+    holdout_size: 60
+    ece_threshold: 0.05
+    relative_limit: 1.20
+    bins: 10
+mingpan:
+  time_index: 11
+  gender: male
+  calendar: solar
+  language: zh-CN
+  astro_type: heaven

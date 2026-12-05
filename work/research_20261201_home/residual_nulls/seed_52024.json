@@ -1,0 +1,77 @@
+{
+  "seed": 52024,
+  "seconds": 111.62948536872864,
+  "candidate": "existing_extra_trees_R1",
+  "metrics": {
+    "development": {
+      "n": 1001,
+      "mean_hits": 1.5414585414585416,
+      "hit_z": 1.2777693973071353,
+      "p_ge4": 0.025974025974025976,
+      "p_ge5": 0.001998001998001998,
+      "rtp": 0.3941891441891442,
+      "without_largest_rtp": 0.3026140526140526,
+      "largest_payout": 1100.0,
+      "histogram": [
+        149,
+        358,
+        325,
+        143,
+        24,
+        2,
+        0
+      ],
+      "complete_phases": 33,
+      "phase_profit_rate": 0.06060606060606061,
+      "first": "2023054",
+      "last": "2025351"
+    },
+    "2026_exploratory": {
+      "n": 317,
+      "mean_hits": 1.5110410094637223,
+      "hit_z": 0.19149605776822465,
+      "p_ge4": 0.03470031545741325,
+      "p_ge5": 0.006309148264984227,
+      "rtp": 0.7983701366982124,
+      "without_largest_rtp": 0.5092008412197687,
+      "largest_payout": 1100.0,
+      "histogram": [
+        52,
+        116,
+        97,
+        41,
+        9,
+        2,
+        0
+      ],
+      "complete_phases": 10,
+      "phase_profit_rate": 0.2,
+      "first": "2026001",
+      "last": "2026317"
+    },
+    "recent60_exploratory": {
+      "n": 60,
+      "mean_hits": 1.3333333333333333,
+      "hit_z": -1.2576094710129941,
+      "p_ge4": 0.0,
+      "p_ge5": 0.0,
+      "rtp": 0.1,
+      "without_largest_rtp": 0.0875,
+      "largest_payout": 9.0,
+      "histogram": [
+        13,
+        22,
+        17,
+        8,
+        0,
+        0,
+        0
+      ],
+      "complete_phases": 2,
+      "phase_profit_rate": 0.0,
+      "first": "2026258",
+      "last": "2026317"
+    }
+  },
+  "label": "original ExtraTrees model, refit every60 earlier draws, supplementary exploratory comparison"
+}

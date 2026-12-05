@@ -1,0 +1,62 @@
+{
+  "pick3": {
+    "original_autostage_mean_hits": 0.7886435331230284,
+    "original_autostage_rtp": 0.4195583596214511,
+    "bayes_minus_original_hit_mean": 0.07255520504731862,
+    "bayes_minus_original_rtp": 0.637223974763407,
+    "paired_30_draw_block_bootstrap_hits_95_ci": [
+      -0.006309148264984227,
+      0.1608832807570978
+    ],
+    "paired_30_draw_block_bootstrap_rtp_95_ci": [
+      0.2097397476340694,
+      1.1199526813880114
+    ],
+    "label": "exploratory paired comparison; original AutoStage not included in new complete-null family"
+  },
+  "pick4": {
+    "original_autostage_mean_hits": 1.0063091482649842,
+    "original_autostage_rtp": 0.5962145110410094,
+    "bayes_minus_original_hit_mean": 0.0946372239747634,
+    "bayes_minus_original_rtp": 0.6009463722397477,
+    "paired_30_draw_block_bootstrap_hits_95_ci": [
+      -0.0031545741324921135,
+      0.19873817034700317
+    ],
+    "paired_30_draw_block_bootstrap_rtp_95_ci": [
+      -0.031585173501577274,
+      1.2509069400630897
+    ],
+    "label": "exploratory paired comparison; original AutoStage not included in new complete-null family"
+  },
+  "pick5_cover6": {
+    "original_autostage_mean_hits": 1.555205047318612,
+    "original_autostage_rtp": 0.5531019978969506,
+    "bayes_minus_original_hit_mean": -0.03470031545741325,
+    "bayes_minus_original_rtp": 0.5141955835962146,
+    "paired_30_draw_block_bootstrap_hits_95_ci": [
+      -0.1829652996845426,
+      0.0914826498422713
+    ],
+    "paired_30_draw_block_bootstrap_rtp_95_ci": [
+      -0.6044229758149315,
+      1.610764984227128
+    ],
+    "label": "exploratory paired comparison; original AutoStage not included in new complete-null family"
+  },
+  "pick10": {
+    "original_autostage_mean_hits": 2.5993690851735014,
+    "original_autostage_rtp": 0.556782334384858,
+    "bayes_minus_original_hit_mean": -0.06309148264984227,
+    "bayes_minus_original_rtp": -0.25236593059936907,
+    "paired_30_draw_block_bootstrap_hits_95_ci": [
+      -0.2113564668769716,
+      0.08832807570977919
+    ],
+    "paired_30_draw_block_bootstrap_rtp_95_ci": [
+      -0.7839116719242902,
+      0.23817034700315456
+    ],
+    "label": "exploratory paired comparison; original AutoStage not included in new complete-null family"
+  }
+}

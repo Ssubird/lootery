@@ -1,0 +1,225 @@
+{% set jackpot = overview.jackpot_exposure_model or {} %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>Stage111 大奖暴露模型</h2>
+    <p>固定预算搏极尾：只比较顶档暴露、票组去重和删最大单期后的脆弱性，不把正 ROI 当预测力。</p>
+  </div>
+  {% if not jackpot.exists %}
+  <article class="material-regular depth-1 card">
+    <p class="empty">Stage111 报告缺失：<code>{{ jackpot.searched_glob }}</code></p>
+  </article>
+  {% else %}
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>Recent 240 排名</h3>
+        <span class="tag tag-shadow">Shadow</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>plan</th><th>stake</th><th>net</th><th>no-top</th><th>top</th><th>remove-best</th><th>overlap</th></tr></thead>
+          <tbody>
+            {% for row in jackpot.top_recent %}
+            <tr>
+              <td><code>{{ row.name }}</code></td>
+              <td>{{ "%.0f"|format(row.total_stake or 0) }}</td>
+              <td class="{% if (row.total_net or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.0f"|format(row.total_net or 0) }}</td>
+              <td class="{% if (row.no_top_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.no_top_roi or 0) * 100) }}</td>
+              <td>{{ row.top_event_periods }}</td>
+              <td class="{% if (row.remove_best_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.remove_best_roi or 0) * 100) }}</td>
+              <td>{{ "%.2f"|format(row.avg_xuan5_overlap or 0) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote-text">JSON: <code>{{ jackpot.report_path }}</code></p>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>当前期 Forward 暴露</h3>
+        <span class="tag tag-info">{{ current.period or "—" }}</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>plan</th><th>stake</th><th>tickets</th><th>top概率</th></tr></thead>
+          <tbody>
+            {% for name, row in jackpot.forward.items() %}
+            <tr>
+              <td><code>{{ name }}</code></td>
+              <td>{{ "%.0f"|format(row.stake or 0) }}</td>
+              <td>{{ row.ticket_count or 0 }}</td>
+              <td>{{ "%.4f%%"|format((row.top_prob_approx or 0) * 100) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote-text">{{ jackpot.verdict.recommendation or "" }}</p>
+    </article>
+  </div>
+
+  <details class="material-regular depth-1 card" style="margin-top:12px;padding:12px 16px;">
+    <summary style="cursor:pointer;font-weight:700;">展开当前期 Stage111 票组</summary>
+    {% for name, row in jackpot.forward.items() %}
+    <div style="margin-top:12px;">
+      <strong><code>{{ name }}</code></strong>
+      {% for leg in row.legs or [] %}
+      <p class="footnote-text" style="margin:6px 0 4px;">{{ leg.play }} · {{ leg.label }} · 倍数 {{ leg.multiplier }}</p>
+      {% for ticket in leg.tickets or [] %}
+      <div class="ball-row" style="gap:4px;margin:4px 0;">
+        {% for n in ticket %}
+        <span class="ball ball-xs"><span class="ball-num">{{ "%02d"|format(n) }}</span></span>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </details>
+  {% endif %}
+</section>
+
+{% set independent = overview.independent_jackpot_model or {} %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>Stage112 独立大奖方向</h2>
+    <p>不依赖主线 ranking，只用上期开奖、冷号窗口、遗漏 gap；复核旧 Stage100 大奖模型常选动作。</p>
+  </div>
+  {% if not independent.exists %}
+  <article class="material-regular depth-1 card">
+    <p class="empty">Stage112 报告缺失：<code>{{ independent.searched_glob }}</code></p>
+  </article>
+  {% else %}
+  {% set legacy = independent.legacy_stage100 or {} %}
+  {% set legacy_best = legacy.best_rule or {} %}
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>旧 Stage100 大奖模型</h3>
+        <span class="tag tag-shadow">Legacy</span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>best rule</dt><dd><code>{{ legacy_best.play or "—" }}::{{ legacy_best.name or "—" }}</code></dd></div>
+        <div><dt>net</dt><dd class="{% if (legacy_best.total_net or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.0f"|format(legacy_best.total_net or 0) }}</dd></div>
+        <div><dt>no-large-top ROI</dt><dd class="{% if (legacy_best.no_large_top_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((legacy_best.no_large_top_roi or 0) * 100) }}</dd></div>
+        <div><dt>exact top</dt><dd>{{ legacy_best.exact_top_events or 0 }}</dd></div>
+        <div><dt>report</dt><dd><code>{{ legacy.report_path or "—" }}</code></dd></div>
+      </dl>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>独立动作 Recent 240</h3>
+        <span class="tag tag-info">{{ independent.verdict.best_recent or "—" }}</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>plan</th><th>stake</th><th>net</th><th>no-top</th><th>exact</th><th>remove-best</th><th>DD</th></tr></thead>
+          <tbody>
+            {% for row in independent.top_recent %}
+            <tr>
+              <td><code>{{ row.name }}</code></td>
+              <td>{{ "%.0f"|format(row.total_stake or 0) }}</td>
+              <td class="{% if (row.total_net or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.0f"|format(row.total_net or 0) }}</td>
+              <td class="{% if (row.no_top_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.no_top_roi or 0) * 100) }}</td>
+              <td>{{ row.exact_top_periods }}</td>
+              <td class="{% if (row.remove_best_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.remove_best_roi or 0) * 100) }}</td>
+              <td>{{ "%.0f"|format(row.max_drawdown or 0) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote-text">JSON: <code>{{ independent.report_path }}</code></p>
+    </article>
+  </div>
+  {% endif %}
+</section>
+
+{% set hybrid = overview.hybrid_jackpot_model or {} %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>Stage113 主线+独立混合大奖模型</h2>
+    <p>把主线选5暴露和独立旧大奖动作合并，比较固定组合预算下的 top 事件、剥大奖稳定性和当前期出票。</p>
+  </div>
+  {% if not hybrid.exists %}
+  <article class="material-regular depth-1 card">
+    <p class="empty">Stage113 报告缺失：<code>{{ hybrid.searched_glob }}</code></p>
+  </article>
+  {% else %}
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>Recent 240 混合排名</h3>
+        <span class="tag tag-shadow">{{ hybrid.verdict.best_recent or "Shadow" }}</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>plan</th><th>stake</th><th>net</th><th>no-top</th><th>top</th><th>remove-best</th><th>DD</th></tr></thead>
+          <tbody>
+            {% for row in hybrid.top_recent %}
+            <tr>
+              <td><code>{{ row.name }}</code></td>
+              <td>{{ "%.0f"|format(row.total_stake or 0) }}</td>
+              <td class="{% if (row.total_net or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.0f"|format(row.total_net or 0) }}</td>
+              <td class="{% if (row.no_top_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.no_top_roi or 0) * 100) }}</td>
+              <td>{{ row.top_event_periods }}</td>
+              <td class="{% if (row.remove_best_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.remove_best_roi or 0) * 100) }}</td>
+              <td>{{ "%.0f"|format(row.max_drawdown or 0) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h3>Long 720 核验</h3>
+        <span class="tag tag-info">{{ hybrid.verdict.best_long or "—" }}</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>plan</th><th>stake</th><th>net</th><th>no-top</th><th>top</th><th>remove-best</th><th>DD</th></tr></thead>
+          <tbody>
+            {% for row in hybrid.top_long %}
+            <tr>
+              <td><code>{{ row.name }}</code></td>
+              <td>{{ "%.0f"|format(row.total_stake or 0) }}</td>
+              <td class="{% if (row.total_net or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.0f"|format(row.total_net or 0) }}</td>
+              <td class="{% if (row.no_top_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.no_top_roi or 0) * 100) }}</td>
+              <td>{{ row.top_event_periods }}</td>
+              <td class="{% if (row.remove_best_roi or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f%%"|format((row.remove_best_roi or 0) * 100) }}</td>
+              <td>{{ "%.0f"|format(row.max_drawdown or 0) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote-text">JSON: <code>{{ hybrid.report_path }}</code> · {{ hybrid.verdict.recommendation or "" }}</p>
+    </article>
+  </div>
+
+  <details class="material-regular depth-1 card" style="margin-top:12px;padding:12px 16px;">
+    <summary style="cursor:pointer;font-weight:700;">展开当前期 Stage113 混合票组</summary>
+    {% for name, row in hybrid.forward.items() %}
+    <div style="margin-top:12px;">
+      <strong><code>{{ name }}</code></strong>
+      <span class="footnote-text"> · stake {{ "%.0f"|format(row.stake or 0) }} · 票 {{ row.ticket_count or 0 }} · 顶档概率 {{ "%.4f%%"|format((row.top_prob_approx or 0) * 100) }}</span>
+      {% for leg in row.legs or [] %}
+      <p class="footnote-text" style="margin:6px 0 4px;">{{ leg.play }} · {{ leg.label }} · 倍数 {{ leg.multiplier }}</p>
+      {% for ticket in leg.tickets or [] %}
+      <div class="ball-row" style="gap:4px;margin:4px 0;">
+        {% for n in ticket %}
+        <span class="ball ball-xs"><span class="ball-num">{{ "%02d"|format(n) }}</span></span>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </details>
+  {% endif %}
+</section>

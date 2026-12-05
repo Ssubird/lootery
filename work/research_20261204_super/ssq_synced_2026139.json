@@ -1,0 +1,55 @@
+{
+  "synced_through_official_period": "2026139",
+  "synced_through_date": "2026-12-03",
+  "band_quantiles": [
+    0.03,
+    0.1
+  ],
+  "recommended_red_sets_synced": [
+    {
+      "reds": [
+        2,
+        15,
+        16,
+        22,
+        24,
+        33
+      ],
+      "predicted_crowding_ratio": 0.518
+    },
+    {
+      "reds": [
+        14,
+        21,
+        23,
+        27,
+        28,
+        31
+      ],
+      "predicted_crowding_ratio": 0.5181
+    },
+    {
+      "reds": [
+        12,
+        13,
+        26,
+        30,
+        32,
+        33
+      ],
+      "predicted_crowding_ratio": 0.5198
+    }
+  ],
+  "recommended_10_blues_synced": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    12,
+    13,
+    14,
+    15,
+    16
+  ]
+}

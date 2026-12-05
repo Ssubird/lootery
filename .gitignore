@@ -1,0 +1,28 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- 本地运行产物 / 大文件（不入库）----
+*.npz
+*.zip
+*.log
+_local_backup/
+
+# ---- 环境变量 ----
+.env
+.env.*
+
+# ---- 编辑器 / 本机工具 ----
+.ccgui/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

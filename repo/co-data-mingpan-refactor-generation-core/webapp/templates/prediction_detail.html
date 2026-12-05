@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% from "components.html" import help_tip %}
+{% block title %}预测详情 · 期号 {{ row.period }}{% endblock %}
+{% block content %}
+{% set main = row.main or {} %}
+{% set diag = row.diagnostics or {} %}
+{% set actual = (row.actual_numbers or [])|map('int')|list %}
+
+<section class="page-title">
+  <div class="page-title-meta">
+    <a href="/predictions" class="muted"><i class="ph ph-arrow-left"></i> 返回预测历史</a>
+    <span>产物 ID <code>{{ row.artifact_id or "—" }}</code></span>
+  </div>
+  <h1>期号 {{ row.period }}</h1>
+  <p class="footnote-text">决策时间 {{ row.decision_time or "—" }} · 入库时间 {{ row.logged_at or "—" }}</p>
+</section>
+
+<section class="hero-grid">
+  <article class="hero-panel material-thick depth-2">
+    <div class="eyebrow-row">
+      <span class="tag tag-promoted"><i class="ph-fill ph-star"></i> 主推号票</span>
+      {% if row.main_hits == 5 %}
+        <span class="tag tag-success" data-tooltip="hit5 · 5 球全中，单张概率 1/1551 ≈ 0.06%"><i class="ph-fill ph-trophy"></i> 全中头奖</span>
+      {% elif row.main_hits == 4 %}
+        <span class="tag tag-success" data-tooltip="hit4 · 命中 4 个号码（payout ¥500）">4 中</span>
+      {% elif row.main_hits == 3 %}
+        <span class="tag tag-info" data-tooltip="hit3 · 命中 3 个号码（payout ¥25）">3 中</span>
+      {% elif row.main_hits is not none %}
+        <span class="tag tag-pending" data-tooltip="miss · 命中少于 3 个（无 payout）">未中奖</span>
+      {% else %}
+        <span class="tag tag-pending">未开奖</span>
+      {% endif %}
+    </div>
+    {% if main.get("ticket") %}
+    <div class="ball-row hero-balls">
+      {% for n in main.get("ticket") %}
+      <span class="ball ball-xl {% if actual and n in actual %}{% if row.main_hits == 5 %}is-hit5{% else %}is-hit4{% endif %}{% else %}is-miss{% endif %}">
+        <span class="ball-num">{{ "%02d"|format(n) }}</span>
+      </span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">未记录主推号票。</p>
+    {% endif %}
+    <dl class="metric-list">
+      <div>
+        <dt data-tooltip="policy · 当时挑出主推所用的策略">所用策略</dt>
+        <dd>{{ main.get("policy") or main.get("source_layer") or "—" }}</dd>
+      </div>
+      <div>
+        <dt data-tooltip="hits · 主推 5 球与实际开奖的命中数">命中数</dt>
+        <dd><strong>{{ row.main_hits if row.main_hits is not none else "未开奖" }}</strong></dd>
+      </div>
+      <div>
+        <dt data-tooltip="net profit · 派彩 − 投注 = 净盈亏">净盈亏</dt>
+        <dd class="{% if (row.main_net_profit or 0) >= 0 %}pos{% else %}neg{% endif %}">{{ "%+.2f"|format(row.main_net_profit or 0) if row.main_net_profit is not none else "—" }}</dd>
+      </div>
+      {% if main.get("verifier_score") is not none %}
+      <div>
+        <dt data-tooltip="HGBT 验证器对该票的打分；≥0.85 强 / 0.5-0.85 中 / ≤0.5 弱">验证器评分</dt>
+        <dd>{{ "%.4f"|format(main.get("verifier_score")) }}</dd>
+      </div>
+      {% endif %}
+    </dl>
+  </article>
+
+  <aside class="kpi-stack">
+    {% if actual %}
+    <div class="kpi-card material-regular depth-1">
+      <span class="label">实际开奖 20 球</span>
+      <div class="ball-row" style="gap:4px;margin-top:10px;">
+        {% for n in actual %}
+        <span class="ball ball-xs is-actual">
+          <span class="ball-num">{{ "%02d"|format(n) }}</span>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="kpi-card material-regular depth-1">
+      <span class="label">实际开奖</span>
+      <span class="value">未开</span>
+      <span class="meta">开奖后会自动回填</span>
+    </div>
+    {% endif %}
+  </aside>
+</section>
+
+{% set exp = row.exploration or [] %}
+{% if three_lines %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      四线 pool12 候选
+      <span class="help-tip" tabindex="0" data-tooltip="命盘 / 数据 / 融合 / 残差 四条主线各自 12 球候选池，蓝色高亮的是被精选进当期 pick5 的。仅在查看当前 daily target 期时展示（历史期未保存当时的 three_lines 快照）。">?</span>
+    </h2>
+    <p class="footnote-text">主推 5 张是从这些 pool12 候选里跨线挑出，下方 12 球展示了每条线的当期候选与 5 球精选高亮。</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    {% for line in three_lines %}
+    <div style="margin-bottom: 14px;">
+      <div style="display:flex; gap:8px; align-items:baseline; margin-bottom: 6px;">
+        <strong>{{ line.label }}</strong>
+        <span class="footnote-text">pool12 命中 <b class="{% if (line.pool12|select('in', actual)|list|length) >= 4 %}pos{% endif %}">{{ line.pool12|select('in', actual)|list|length }}/12</b>
+          · pick5 命中 <b class="{% if (line.pick5|select('in', actual)|list|length) >= 4 %}pos{% endif %}">{{ line.pick5|select('in', actual)|list|length }}/5</b></span>
+      </div>
+      <div class="ball-row" style="gap:5px;flex-wrap:wrap;">
+        {% for n in line.pool12 %}
+        <span class="ball ball-sm
+          {% if actual and n in actual %}{% if n in line.pick5 %}is-hit5{% else %}is-hit4{% endif %}
+          {% elif n in line.pick5 %}is-recommend
+          {% endif %}"
+          {% if n in line.pick5 %}data-fill="recommend" title="pick5"{% endif %}>
+          <span class="ball-num">{{ "%02d"|format(n) }}</span>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </article>
+</section>
+{% endif %}
+
+{% if exp %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>
+      探索票 × {{ exp|length }}
+      <span class="help-tip" tabindex="0" data-tooltip="为了多样化挑出的备选票，每张与已选票共享的号码不超过 1 个。共号越少，至少中一注的概率越高。">?</span>
+    </h2>
+    <p>组合发散门控 · 两注共号 &le; 1</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>5 号票</th>
+          <th data-tooltip="policy · 该票所用的策略">所用策略</th>
+          <th data-tooltip="hits · 与实际开奖的命中数">命中</th>
+          <th data-tooltip="net profit · 净盈亏">净盈亏</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in exp %}
+        {% set ehits = row.exploration_hits[loop.index0] if loop.index0 < (row.exploration_hits|length) else None %}
+        {% set enet = row.exploration_net_profit[loop.index0] if loop.index0 < (row.exploration_net_profit|length) else None %}
+        <tr>
+          <td><span class="rank">#{{ loop.index }}</span></td>
+          <td>
+            <div class="ball-row" style="gap:5px;">
+              {% for n in e.get("ticket") or [] %}
+              <span class="ball ball-xs {% if actual and n in actual %}is-hit4{% else %}is-miss{% endif %}">
+                <span class="ball-num">{{ "%02d"|format(n) }}</span>
+              </span>
+              {% endfor %}
+            </div>
+          </td>
+          <td><span class="tag tag-shadow">{{ e.get("policy") or e.get("source_layer") or "" }}</span></td>
+          <td>{% if ehits == 5 %}<strong class="pos">5 🏆</strong>{% elif ehits == 4 %}<strong class="pos">4</strong>{% elif ehits is not none %}{{ ehits }}{% else %}—{% endif %}</td>
+          <td class="{% if (enet or 0) >= 0 %}pos{% else %}neg{% endif %}">{% if enet is not none %}{{ "%+.2f"|format(enet) }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endif %}
+
+{% if diag %}
+<section class="section-band">
+  <div class="section-heading">
+    <h2>诊断指标</h2>
+    <p><span class="tag tag-monitor-only">仅监控 · 不参与决策</span></p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <table class="data">
+      <thead><tr><th>指标</th><th>值</th><th>解释</th></tr></thead>
+      <tbody>
+        {% set trail_k50 = diag.get('trailing_K50_hit4plus_rate') %}
+        {% if trail_k50 is not none %}
+        <tr>
+          <td>
+            <strong>近 50 期 ≥4 中比率</strong>
+            {{ help_tip(ttip("trailing_K50")) }}
+            <br><code style="font-size:10px;color:var(--text-tertiary);">trailing_K50_hit4plus_rate</code>
+          </td>
+          <td><strong>{{ "%.4f"|format(trail_k50) }}</strong></td>
+          <td class="footnote-text">过去 50 期候选池任一票 ≥4 中的比例 · <span class="warn-text">Stage44 paired bootstrap p&gt;0.24 已证伪，仅观察</span></td>
+        </tr>
+        {% endif %}
+        {% set pool_size = diag.get('candidate_pool_size') %}
+        {% if pool_size is not none %}
+        <tr>
+          <td>候选池大小<br><code style="font-size:10px;color:var(--text-tertiary);">candidate_pool_size</code></td>
+          <td>{{ pool_size }}</td>
+          <td class="footnote-text">Stage39 候选池总规模</td>
+        </tr>
+        {% endif %}
+        {% set v_top1 = diag.get('verifier_top1_score') %}
+        {% if v_top1 is not none %}
+        <tr>
+          <td>首位验证分<br><code style="font-size:10px;color:var(--text-tertiary);">verifier_top1_score</code></td>
+          <td>{{ "%.4f"|format(v_top1) }}</td>
+          <td class="footnote-text">≥0.85 强 / 0.5-0.85 中 / ≤0.5 弱</td>
+        </tr>
+        {% endif %}
+        {% set v_med = diag.get('verifier_score_distribution_median') %}
+        {% if v_med is not none %}
+        <tr>
+          <td>验证分中位数<br><code style="font-size:10px;color:var(--text-tertiary);">verifier_score_median</code></td>
+          <td>{{ "%.4f"|format(v_med) }}</td>
+          <td class="footnote-text">10 张候选评分中位数，越高代表整体越稳</td>
+        </tr>
+        {% endif %}
+        {% set jac = diag.get('portfolio_avg_shared_numbers') %}
+        {% if jac is not none %}
+        <tr>
+          <td>组合共号数<br><code style="font-size:10px;color:var(--text-tertiary);">portfolio_avg_shared_numbers</code></td>
+          <td>{{ "%.4f"|format(jac) }}</td>
+          <td class="footnote-text">0-0.2 高度发散 · 0.2-0.4 适中 · &gt;0.4 抱团</td>
+        </tr>
+        {% endif %}
+        {% set cal_state = diag.get('stage37_calibration_state') %}
+        {% if cal_state %}
+        <tr>
+          <td>校准门状态<br><code style="font-size:10px;color:var(--text-tertiary);">stage37_calibration_state</code></td>
+          <td><span class="tag tag-research">{{ cal_state }}</span></td>
+          <td class="footnote-text">Stage37 conformal gate 当前态</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endif %}
+
+<p style="margin-top:18px;"><a href="/predictions" class="btn-plain"><i class="ph ph-arrow-left"></i> 返回预测历史</a></p>
+{% endblock %}

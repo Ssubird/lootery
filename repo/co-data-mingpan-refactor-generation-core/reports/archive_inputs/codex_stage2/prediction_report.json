@@ -1,0 +1,490 @@
+{
+  "report_status": {
+    "data_last_settled_period": "2026121",
+    "data_target_period": "2026122",
+    "report_target_period": "2026122",
+    "report_last_period_covered": "2026122",
+    "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+    "generated_freshness": {
+      "stale": false,
+      "dependencies": {
+        "stage1_report": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_strategy_stage1_200.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "stale": false,
+          "reason": "ok"
+        },
+        "decoder_experiment": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_decoder_experiment_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "vote_mix": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_vote_mix_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "pool_recovery": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_pool_recovery_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "pool15_mix": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_pool15_mix_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "exact_set": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_exact_set_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "joint_ticket": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_joint_ticket_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "single_pick": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_single_pick_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "single_bridge": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_single_bridge_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "bridge_fusion": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_bridge_fusion_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "direct5_arbiter": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_direct5_arbiter_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        },
+        "external_shadow": {
+          "path": "F:\\桌面\\紫微斗数预测\\codex-lottery\\reports\\report_stage2_external_shadow_100.json",
+          "exists": true,
+          "last_period_covered": "2026121",
+          "last_settled_period": "2026121",
+          "target_period": "2026122",
+          "data_signature": "bb0343a9471ee9f44f631a2844a977ef26f7e77b",
+          "stale": false,
+          "reason": "ok"
+        }
+      },
+      "stale_dependencies": {}
+    },
+    "pending_settled_ledger_periods": [],
+    "unpredicted_settled_periods": [
+      "2026092",
+      "2026093",
+      "2026094",
+      "2026095",
+      "2026098",
+      "2026100",
+      "2026101",
+      "2026103",
+      "2026104",
+      "2026115",
+      "2026117",
+      "2026118",
+      "2026119",
+      "2026120",
+      "2026121"
+    ],
+    "stale_now": true,
+    "reason_codes": [
+      "unpredicted_settled_period_gap"
+    ]
+  },
+  "generated_at": "2026-05-12 09:39:54",
+  "latest_settled_result": {
+    "period": "2026116",
+    "date": "2026-05-06",
+    "mode": "daily",
+    "actual_numbers": [
+      3,
+      11,
+      16,
+      22,
+      27,
+      31,
+      32,
+      36,
+      40,
+      47,
+      48,
+      58,
+      62,
+      65,
+      67,
+      69,
+      70,
+      74,
+      75,
+      80
+    ],
+    "main5": {
+      "numbers": [
+        16,
+        78,
+        19,
+        68,
+        76
+      ],
+      "hit_numbers": [
+        16
+      ],
+      "miss_numbers": [
+        78,
+        19,
+        68,
+        76
+      ],
+      "hit_count": 1
+    },
+    "fusion5": {
+      "numbers": [
+        16,
+        78,
+        19,
+        68,
+        76
+      ],
+      "hit_numbers": [
+        16
+      ],
+      "miss_numbers": [
+        78,
+        19,
+        68,
+        76
+      ],
+      "hit_count": 1
+    },
+    "target20": {
+      "plan": "target20_action_selected",
+      "dan": {
+        "numbers": [
+          19,
+          16
+        ],
+        "hit_numbers": [
+          16
+        ],
+        "miss_numbers": [
+          19
+        ],
+        "hit_count": 1
+      },
+      "tuo": {
+        "numbers": [
+          68,
+          76,
+          1,
+          13,
+          17
+        ],
+        "hit_numbers": [],
+        "miss_numbers": [
+          68,
+          76,
+          1,
+          13,
+          17
+        ],
+        "hit_count": 0
+      },
+      "union": {
+        "numbers": [
+          1,
+          13,
+          16,
+          17,
+          19,
+          68,
+          76
+        ],
+        "hit_numbers": [
+          16
+        ],
+        "miss_numbers": [
+          1,
+          13,
+          17,
+          19,
+          68,
+          76
+        ],
+        "hit_count": 1
+      },
+      "best_direct_n": 1,
+      "union_hit_n": 1,
+      "dan_hit_n": 1,
+      "cost": 20,
+      "actual_cost": 20,
+      "budget_cap": 20,
+      "unused_budget": 0,
+      "payout": 0,
+      "net": -20,
+      "tickets": [
+        {
+          "index": 1,
+          "numbers": [
+            19,
+            16,
+            68,
+            76,
+            1
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            68,
+            76,
+            1
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 2,
+          "numbers": [
+            19,
+            16,
+            68,
+            76,
+            13
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            68,
+            76,
+            13
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 3,
+          "numbers": [
+            19,
+            16,
+            68,
+            76,
+            17
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            68,
+            76,
+            17
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 4,
+          "numbers": [
+            19,
+            16,
+            68,
+            1,
+            13
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            68,
+            1,
+            13
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 5,
+          "numbers": [
+            19,
+            16,
+            68,
+            1,
+            17
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            68,
+            1,
+            17
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 6,
+          "numbers": [
+            19,
+            16,
+            68,
+            13,
+            17
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            68,
+            13,
+            17
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 7,
+          "numbers": [
+            19,
+            16,
+            76,
+            1,
+            13
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            76,
+            1,
+            13
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 8,
+          "numbers": [
+            19,
+            16,
+            76,
+            1,
+            17
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            76,
+            1,
+            17
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 9,
+          "numbers": [
+            19,
+            16,
+            76,
+            13,
+            17
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            76,
+            13,
+            17
+          ],
+          "hit_count": 1
+        },
+        {
+          "index": 10,
+          "numbers": [
+            19,
+            16,
+            1,
+            13,
+            17
+          ],
+          "hit_numbers": [
+            16
+          ],
+          "miss_numbers": [
+            19,
+            1,
+            13,
+            17
+          ],
+          "hit_count": 1
+        }
+      ]
+    }
+  },
+  "target_period": "2026122"
+}

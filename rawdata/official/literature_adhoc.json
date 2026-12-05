@@ -1,0 +1,380 @@
+{
+ "tracking the best expert fixed share online learning": {
+  "query": "tracking the best expert fixed share online learning",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Tracking-Learning-Detection",
+    "year": 2011,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": "Zdenek Kalal, Krystian Mikolajczyk, Jiří Matas",
+    "doi": "https://doi.org/10.1109/tpami.2011.239",
+    "cited": 3562
+   },
+   {
+    "title": "Online Learning with Many Experts",
+    "year": 2017,
+    "venue": "arXiv",
+    "authors": "Alon Cohen, Shie Mannor",
+    "doi": "https://doi.org/10.48550/arxiv.1702.07870",
+    "cited": 9
+   },
+   {
+    "title": "Learning Spatially Regularized Correlation Filters for Visual Tracking",
+    "year": 2015,
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "authors": "Martin Danelljan, Gustav Hager, Fahad Shahbaz Khan",
+    "doi": "https://doi.org/10.1109/iccv.2015.490",
+    "cited": 2327
+   },
+   {
+    "title": "The Theory and Practice of Online Learning",
+    "year": 2008,
+    "venue": "Athabasca University Press eBooks",
+    "authors": "Terry D. Anderson, Fathi Elloumi",
+    "doi": "https://doi.org/10.15215/aupress/9781897425084.01",
+    "cited": 1948
+   },
+   {
+    "title": "Online Meta-Learning",
+    "year": 2019,
+    "venue": "arXiv",
+    "authors": "Chelsea Finn, Aravind Rajeswaran, Sham M. Kakade",
+    "doi": "https://doi.org/10.48550/arxiv.1902.08438",
+    "cited": 332
+   },
+   {
+    "title": "Online learning: A comprehensive survey",
+    "year": 2021,
+    "venue": "Neurocomputing",
+    "authors": "Steven C. H. Hoi, Doyen Sahoo, Jing Lu",
+    "doi": "https://doi.org/10.1016/j.neucom.2021.04.112",
+    "cited": 1110
+   }
+  ]
+ },
+ "online learning nonstationary environments adaptive regret switching experts": {
+  "query": "online learning nonstationary environments adaptive regret switching experts",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Interactive learning in nonstationary environments",
+    "year": 2022,
+    "venue": "Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign)",
+    "authors": "Huozhi Zhou",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "Online Anomaly Detection With Minimax Optimal Density Estimation in Nonstationary Environments",
+    "year": 2017,
+    "venue": "IEEE Transactions on Signal Processing",
+    "authors": "Kaan Gökcesu, Süleyman S. Kozat",
+    "doi": "https://doi.org/10.1109/tsp.2017.2784390",
+    "cited": 49
+   },
+   {
+    "title": "Dynamical Models and Tracking Regret in Online Convex Programming",
+    "year": 2013,
+    "venue": "arXiv",
+    "authors": "Eric C. Hall, Rebecca M. Willett",
+    "doi": "https://doi.org/10.48550/arxiv.1301.1254",
+    "cited": 134
+   },
+   {
+    "title": "Optimal Comparator Adaptive Online Learning with Switching Cost",
+    "year": 2022,
+    "venue": "neural information processing systems",
+    "authors": "Zhiyu Zhang, Ashok Cutkosky, Yannis Paschalidis",
+    "doi": "https://doi.org/10.52202/068431-1738",
+    "cited": 10
+   },
+   {
+    "title": "Nonstationary Reinforcement Learning with Linear Function Approximation",
+    "year": 2022,
+    "venue": "Transactions on machine learning research",
+    "authors": "Huozhi Zhou, Jing‐Lin Chen, Lav R. Varshney",
+    "doi": "https://doi.org/10.48550/arxiv.2010.04244",
+    "cited": 38
+   },
+   {
+    "title": "Online Convex Optimization in Dynamic Environments",
+    "year": 2015,
+    "venue": "IEEE Journal of Selected Topics in Signal Processing",
+    "authors": "Eric C. Hall, Rebecca M. Willett",
+    "doi": "https://doi.org/10.1109/jstsp.2015.2404790",
+    "cited": 277
+   }
+  ]
+ },
+ "test-time adaptation distribution shift online fine-tuning time series forecasting": {
+  "query": "test-time adaptation distribution shift online fine-tuning time series forecasting",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Accurate Parameter-Efficient Test-Time Adaptation for Time Series Forecasting",
+    "year": 2025,
+    "venue": "arXiv",
+    "authors": "Heitor R. Medeiros, Hossein Sharifi-Noghabi, Gabriel Leivas Oliveira",
+    "doi": "https://doi.org/10.48550/arxiv.2506.23424",
+    "cited": 28
+   },
+   {
+    "title": "Online Test-Time Adaptation of Spatial–Temporal Traffic Flow Forecasting",
+    "year": 2025,
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "authors": "Pengxin Guo, Pengfei Jin, Ziyue Li",
+    "doi": "https://doi.org/10.1109/tits.2025.3600237",
+    "cited": 28
+   },
+   {
+    "title": "COSA: Context-aware Output-Space Adapter for Test-Time Adaptation in Time Series Forecasting",
+    "year": 2026,
+    "venue": "International Conference on Learning Representations",
+    "authors": "Jeonghwan Im, Hyuk-Yoon Kwon",
+    "doi": null,
+    "cited": 11
+   },
+   {
+    "title": "Domain Adaptation for Time Series Forecasting via Attention Sharing",
+    "year": 2022,
+    "venue": "International Conference on Machine Learning",
+    "authors": "Xiaoyong Jin, Youngsuk Park, Danielle C. Maddix",
+    "doi": "https://doi.org/10.48550/arxiv.2102.06828",
+    "cited": 120
+   },
+   {
+    "title": "Combating Distribution Shift for Accurate Time Series Forecasting via Hypernetworks",
+    "year": 2023,
+    "venue": "IEEE International Conference on Parallel and Distributed Systems (ICPADS)",
+    "authors": "Wenying Duan, Xiaoxi He, Lu Zhou",
+    "doi": "https://doi.org/10.1109/icpads56603.2022.00121",
+    "cited": 26
+   },
+   {
+    "title": "Proactive Model Adaptation Against Concept Drift for Online Time Series Forecasting",
+    "year": 2025,
+    "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+    "authors": "Lifan Zhao, Yanyan Shen",
+    "doi": "https://doi.org/10.1145/3690624.3709210",
+    "cited": 82
+   }
+  ]
+ },
+ "TabPFN transformer in-context learning tabular prior-data fitted networks": {
+  "query": "TabPFN transformer in-context learning tabular prior-data fitted networks",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second",
+    "year": 2023,
+    "venue": "International Conference on Learning Representations",
+    "authors": "Noah Hollmann, Müller, Samuel, Katharina Eggensperger",
+    "doi": "https://doi.org/10.48550/arxiv.2207.01848",
+    "cited": 1412
+   },
+   {
+    "title": "Interpretable Machine Learning for TabPFN",
+    "year": 2024,
+    "venue": "Communications in computer and information science",
+    "authors": "David Rundel, Julius Kobialka, Constantin von Crailsheim",
+    "doi": "https://doi.org/10.1007/978-3-031-63797-1_23",
+    "cited": 41
+   },
+   {
+    "title": "Scaling TabPFN: Sketching and Feature Selection for Tabular Prior-Data Fitted Networks",
+    "year": 2023,
+    "venue": "arXiv",
+    "authors": "Benjamin Feuer, Chinmay Hegde, Niv Cohen",
+    "doi": "https://doi.org/10.48550/arxiv.2311.10609",
+    "cited": 24
+   },
+   {
+    "title": "Application of a novel TabPFN model for tabular data classification",
+    "year": 2025,
+    "venue": "Ìnformatika, kulʹtura, tehnìka.",
+    "authors": "Andrew L. Mrykhin, Svetlana G. Antoshchuk",
+    "doi": "https://doi.org/10.15276/ict.02.2025.07",
+    "cited": 1
+   },
+   {
+    "title": "Drift-Resilient TabPFN: In-Context Learning Temporal Distribution Shifts on Tabular Data",
+    "year": 2024,
+    "venue": "neural information processing systems",
+    "authors": "Kai Helli, David Schnurr, Noah Hollmann",
+    "doi": "https://doi.org/10.52202/079017-3134",
+    "cited": 72
+   },
+   {
+    "title": "Chunked TabPFN: Exact Training-Free In-Context Learning for Long-Context Tabular Data",
+    "year": 2025,
+    "venue": "arXiv",
+    "authors": "Renat Sergazinov, Yin, Shao-An",
+    "doi": "https://doi.org/10.48550/arxiv.2509.00326",
+    "cited": 10
+   }
+  ]
+ },
+ "meta-learning fast adaptation few-shot model-agnostic": {
+  "query": "meta-learning fast adaptation few-shot model-agnostic",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks",
+    "year": 2017,
+    "venue": "International Conference on Machine Learning",
+    "authors": "Chelsea Finn, Pieter Abbeel, Sergey Levine",
+    "doi": "https://doi.org/10.48550/arxiv.1703.03400",
+    "cited": 15674
+   },
+   {
+    "title": "Improving Federated Learning Personalization via Model Agnostic Meta Learning",
+    "year": 2019,
+    "venue": "arXiv",
+    "authors": "Yihan Jiang, Jakub Konečný, Keith Rush",
+    "doi": "https://doi.org/10.48550/arxiv.1909.12488",
+    "cited": 748
+   },
+   {
+    "title": "Bayesian Model-Agnostic Meta-Learning",
+    "year": 2018,
+    "venue": "arXiv",
+    "authors": "Taesup Kim, Jaesik Yoon, Ousmane Dia",
+    "doi": "https://doi.org/10.48550/arxiv.1806.03836",
+    "cited": 271
+   },
+   {
+    "title": "On Fast Adversarial Robustness Adaptation in Model-Agnostic Meta-Learning",
+    "year": 2021,
+    "venue": "International Conference on Learning Representations",
+    "authors": "Ren Wang, Kaidi Xu, Sijia Liu",
+    "doi": "https://doi.org/10.48550/arxiv.2102.10454",
+    "cited": 68
+   },
+   {
+    "title": "Task Agnostic Meta-Learning for Few-Shot Learning",
+    "year": 2019,
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "authors": "Muhammad Abdullah Jamal, Guo-Jun Qi",
+    "doi": "https://doi.org/10.1109/cvpr.2019.01199",
+    "cited": 630
+   },
+   {
+    "title": "Multimodal Model-Agnostic Meta-Learning via Task-Aware Modulation",
+    "year": 2019,
+    "venue": "neural information processing systems",
+    "authors": "Risto Vuorio, Sun, Shao-Hua, Hexiang Hu",
+    "doi": "https://doi.org/10.48550/arxiv.1910.13616",
+    "cited": 260
+   }
+  ]
+ },
+ "discounted Thompson sampling non-stationary bandits sliding window UCB": {
+  "query": "discounted Thompson sampling non-stationary bandits sliding window UCB",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Sliding-Window Thompson Sampling for Non-Stationary Settings",
+    "year": 2020,
+    "venue": "Journal of Artificial Intelligence Research",
+    "authors": "Francesco Trovò, Stefano Paladino, Marcello Restelli",
+    "doi": "https://doi.org/10.1613/jair.1.11407",
+    "cited": 115
+   },
+   {
+    "title": "Discounted Thompson Sampling for Non-Stationary Bandit Problems",
+    "year": 2023,
+    "venue": "arXiv",
+    "authors": "Qi, Han, Yue Wang, Zhu, Li",
+    "doi": "https://doi.org/10.48550/arxiv.2305.10718",
+    "cited": 14
+   },
+   {
+    "title": "Comparative analysis of Sliding Window UCB and Discount Factor UCB in non-stationary environments: A Multi-Armed Bandit approach",
+    "year": 2024,
+    "venue": "Applied and Computational Engineering",
+    "authors": "Haochen Liu",
+    "doi": "https://doi.org/10.54254/2755-2721/49/20241077",
+    "cited": 2
+   },
+   {
+    "title": "Thompson Sampling for Non-Stationary Bandit Problems",
+    "year": 2025,
+    "venue": "Entropy",
+    "authors": "Han Qi, Fei Guo, Li Zhu",
+    "doi": "https://doi.org/10.3390/e27010051",
+    "cited": 20
+   },
+   {
+    "title": "Taming Non-stationary Bandits: A Bayesian Approach",
+    "year": 2017,
+    "venue": "arXiv",
+    "authors": "Vishnu Raj, Sheetal Kalyani",
+    "doi": "https://doi.org/10.48550/arxiv.1707.09727",
+    "cited": 121
+   },
+   {
+    "title": "Sliding-Window Thompson Sampling for Non-Stationary Settings",
+    "year": 2024,
+    "venue": "arXiv",
+    "authors": "Marco Fiandri, Alberto Maria Metelli, Francesco Trovò",
+    "doi": "https://doi.org/10.48550/arxiv.2409.05181",
+    "cited": 10
+   }
+  ]
+ },
+ "online ensemble concept drift adaptive windowing ADWIN": {
+  "query": "online ensemble concept drift adaptive windowing ADWIN",
+  "source": "openalex (direct)",
+  "results": [
+   {
+    "title": "Online Ensemble Using Adaptive Windowing for Data Streams with Concept Drift",
+    "year": 2016,
+    "venue": "International Journal of Distributed Sensor Networks",
+    "authors": "Yange Sun, Zhihai Wang, Haiyang Liu",
+    "doi": "https://doi.org/10.1155/2016/4218973",
+    "cited": 64
+   },
+   {
+    "title": "OASIS: Online adaptive ensembles for drift adaptation on evolving IoT data streams",
+    "year": 2025,
+    "venue": "Internet of Things",
+    "authors": "T. Anithakumari, Sanket Mishra",
+    "doi": "https://doi.org/10.1016/j.iot.2025.101545",
+    "cited": 6
+   },
+   {
+    "title": "A NOVEL WEIGHTED ELM ENSEMBLE FRAMEWORK FOR CONCEPT DRIFT PREDICTION, DETECTION AND ADAPTION IN UNRELIABLE IOT DATA STREAM",
+    "year": 2025,
+    "venue": "International Journal of Apllied Mathematics",
+    "authors": "Hezal Lopes",
+    "doi": "https://doi.org/10.12732/ijam.v38i8s.622",
+    "cited": 1
+   },
+   {
+    "title": "ADWIN-Guided Simulated Annealing–Optimized Online Gradient Boosting for Malware Detection under Controlled Concept Drift",
+    "year": 2026,
+    "venue": "Minimax Theory and its Applications",
+    "authors": "Anita Venugopala, N. S. Kavitha, Priyanka . L",
+    "doi": null,
+    "cited": 0
+   },
+   {
+    "title": "A comprehensive online active ensemble learning framework for multi-class imbalanced data streams with concept drift",
+    "year": 2026,
+    "venue": "Knowledge and Information Systems",
+    "authors": "Meng Han, Yajie Xue, Yikai Li",
+    "doi": "https://doi.org/10.1007/s10115-026-02888-x",
+    "cited": 0
+   },
+   {
+    "title": "Load Forecasting Under Concept Drift: Online Ensemble Learning With Recurrent Neural Network and ARIMA",
+    "year": 2021,
+    "venue": "IEEE Access",
+    "authors": "Rashpinder Kaur Jagait, Mohammad Navid Fekri, Katarina Grolinger",
+    "doi": "https://doi.org/10.1109/access.2021.3095420",
+    "cited": 138
+   }
+  ]
+ }
+}

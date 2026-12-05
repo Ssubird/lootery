@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% from "components.html" import help_tip %}
+{% block title %}预测历史 · LotteryGPT{% endblock %}
+{% block content %}
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-research"><i class="ph ph-list-checks"></i> 预测历史</span>
+    <span>窗口 = {{ window }} 期 · 排序 = {{ sort }}</span>
+  </div>
+  <h1>历史预测复盘</h1>
+  <p class="subhead" style="font-size:14px;">
+    每一行 = 一期主推及实际开奖结果。已开期会自动计算命中数和净盈亏。
+    点期号可看完整候选池 + 三线对比 + 命盘解析。
+  </p>
+</section>
+
+<section class="section-band dashboard-grid">
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      累计预测期数
+      <span class="help-tip" tabindex="0" data-tooltip="窗口内总预测期数 + 已开奖期数">?</span>
+    </span>
+    <span class="value">{{ summary.rows_total }}</span>
+    <span class="meta">其中 <strong>{{ summary.settled }}</strong> 期已开奖</span>
+  </article>
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      命中 ≥4 / 全中次数
+      <span class="help-tip" tabindex="0" data-tooltip="hit4+：至少命中 4 个的期数；hit5：5 个全中的期数（中头奖）">?</span>
+    </span>
+    <span class="value">{{ summary.hit4_plus }}<small style="font-size:18px;color:var(--text-tertiary);font-weight:600;"> / {{ summary.hit5 }}</small></span>
+    <span class="meta">{% if summary.settled %}命中率 {{ "%.1f%%"|format((summary.hit4_plus / summary.settled) * 100) }}{% else %}—{% endif %}</span>
+  </article>
+  <article class="kpi-card material-regular depth-1">
+    <span class="label">
+      累计净盈亏
+      <span class="help-tip" tabindex="0" data-tooltip="窗口内已结算期的总盈亏。正数赚钱、负数亏损。">?</span>
+    </span>
+    <span class="value {% if summary.total_net >= 0 %}is-pos{% else %}is-warn{% endif %}">{{ "%+.2f"|format(summary.total_net) }}</span>
+    <span class="meta">已结算窗口内</span>
+  </article>
+</section>
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <form method="GET" class="inline" style="display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:14px;">
+      <label style="display:grid;gap:4px;">
+        <span class="subhead">回看期数</span>
+        <input type="number" name="window" value="{{ window }}" min="10" max="1000" style="width:120px;">
+      </label>
+      <label style="display:grid;gap:4px;">
+        <span class="subhead">排序</span>
+        <select name="sort">
+          <option value="period_desc" {% if sort=='period_desc' %}selected{% endif %}>最新期在上</option>
+          <option value="period_asc"  {% if sort=='period_asc'  %}selected{% endif %}>最早期在上</option>
+        </select>
+      </label>
+      <span class="action-with-help">
+        <button type="submit" class="btn-glass"><i class="ph ph-funnel"></i><span>应用筛选</span></button>
+        {{ help_tip("按所选窗口和排序刷新表格，只影响当前页面展示，不修改任何数据。") }}
+      </span>
+    </form>
+
+    <table class="data">
+      <thead>
+        <tr>
+          <th>期号</th>
+          <th>主推 5 球</th>
+          <th>策略</th>
+          <th>实际开奖（前 10 球）</th>
+          <th>命中</th>
+          <th>净盈亏</th>
+          <th>是否弃投</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        {% set main = r.main or {} %}
+        <tr>
+          <td><a href="/predictions/{{ r.period }}"><code>{{ r.period }}</code></a></td>
+          <td>
+            <div class="ball-row" style="gap:4px;">
+              {% set hits = r.main_hits %}
+              {% set actual_set = (r.actual_numbers or [])|map('int')|list %}
+              {% for n in main.get("ticket") or [] %}
+              <span class="ball ball-xs {% if actual_set and n in actual_set %}{% if hits == 5 %}is-hit5{% else %}is-hit4{% endif %}{% elif hits is not none %}is-miss{% endif %}">
+                <span class="ball-num">{{ "%02d"|format(n) }}</span>
+              </span>
+              {% endfor %}
+            </div>
+          </td>
+          <td><span class="tag tag-research">{{ main.get("policy") or main.get("source_layer") or "" }}</span></td>
+          <td>
+            {% if r.actual_numbers %}
+            <div class="ball-row" style="gap:3px;flex-wrap:wrap;max-width:300px;">
+              {% for n in r.actual_numbers[:10] %}<span class="ball ball-xs is-actual"><span class="ball-num">{{ "%02d"|format(n) }}</span></span>{% endfor %}
+              {% if (r.actual_numbers|length) > 10 %}<small class="footnote">+{{ (r.actual_numbers|length) - 10 }}</small>{% endif %}
+            </div>
+            {% else %}<span class="footnote">未开</span>{% endif %}
+          </td>
+          <td>
+            {% if r.main_hits == 5 %}<span class="tag tag-success"><i class="ph-fill ph-trophy"></i> 5</span>
+            {% elif r.main_hits == 4 %}<span class="tag tag-success">4</span>
+            {% elif r.main_hits == 3 %}<span class="tag tag-info">3</span>
+            {% elif r.main_hits is not none %}<span class="tag tag-pending">{{ r.main_hits }}</span>
+            {% else %}<span class="footnote">—</span>{% endif %}
+          </td>
+          <td class="{% if (r.portfolio_net_profit or 0) > 0 %}pos{% elif (r.portfolio_net_profit or 0) < 0 %}neg{% endif %}">
+            {{ "%+.2f"|format(r.portfolio_net_profit) if r.portfolio_net_profit is not none else "—" }}
+          </td>
+          <td>{% if r.abstain %}<span class="tag tag-warning">弃投</span>{% else %}<span class="footnote">—</span>{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty center">尚无预测记录。请到 <a href="/">首页</a> 点 "触发新预测"。</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endblock %}

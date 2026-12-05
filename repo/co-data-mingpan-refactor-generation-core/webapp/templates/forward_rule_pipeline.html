@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+{% block title %}规则流程固化 · LotteryGPT{% endblock %}
+
+{% macro balls(cells, size="ball-xs") %}
+<div class="ball-row" style="gap:4px;">
+  {% for cell in cells %}
+  <span class="ball {{ size }}" data-state="{% if cell.hit %}actual{% else %}pending{% endif %}">
+    <span class="ball-num">{{ cell.value }}</span>
+  </span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block content %}
+{% set target = overview.target or {} %}
+{% set comparison = overview.comparison or {} %}
+{% set rolling_target = rolling.target or {} %}
+{% set rolling_latest = rolling.latest_settled or {} %}
+{% set hot_chosen = hot_rule.chosen_rule or {} %}
+{% set repeat_stability = repeat_offset.stability or {} %}
+
+<section class="page-title">
+  <div class="page-title-meta">
+    <span class="tag tag-research"><i class="ph ph-flow-arrow"></i> Stage140 + Stage144 + Stage145 + Stage154 + Stage162-166</span>
+    {% if overview.exists %}
+    <span>目标 {{ target.period or "—" }} · 生成 {{ overview.updated_at or "—" }}</span>
+    {% endif %}
+  </div>
+  <h1>规则流程固化</h1>
+  <p class="subhead">预测前点一键更新：先刷新数据，再跑 Stage140 原池/补池、Stage144 滚动出号、Stage154 强规则参考，以及 Stage162-166 偏移共识、失败门控与邻号6码。</p>
+</section>
+
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <div class="card-topline">
+      <h2><i class="ph ph-arrows-clockwise"></i> 更新流程</h2>
+      {% if rolling_updated %}
+      <span class="tag tag-success">滚动刷新完成</span>
+      {% elif updated %}
+      <span class="tag tag-success">已更新</span>
+      {% else %}
+      <span class="tag tag-info">等待一键更新</span>
+      {% endif %}
+    </div>
+    <div style="margin-top:12px;">
+      {% include "_worker_status.html" with context %}
+    </div>
+    <div class="inline" style="margin-top:12px;gap:10px;align-items:center;flex-wrap:wrap;">
+      <form method="POST" action="/tasks/enqueue" class="inline" style="gap:10px;align-items:center;flex-wrap:wrap;" data-busy-text="已提交，打开任务详情...">
+        <input type="hidden" name="kind" value="forward_rule_refresh">
+        <button class="btn-primary" type="submit">
+          <i class="ph ph-arrows-clockwise"></i><span data-busy-target>一键更新预测流程</span>
+        </button>
+      </form>
+      <form method="POST" action="/forward_rule_pipeline/update" class="inline" style="gap:10px;align-items:center;flex-wrap:wrap;">
+      <button class="btn-glass" type="submit">
+        <i class="ph ph-play"></i><span>只跑 Stage140</span>
+      </button>
+      </form>
+      <span class="footnote-text">
+        蓝色按钮会入队并跳到任务详情页：数据更新 · Stage140 · Stage144 · Stage145 · Stage154 · Stage162 · Stage163 · Stage164 · Stage165 · Stage166
+      </span>
+    </div>
+    {% if rolling.update_log and rolling.update_log.steps %}
+    <div class="footnote-text" style="margin-top:10px;">
+      最近滚动刷新 {{ rolling.update_log.run_at }} ·
+      {% for step in rolling.update_log.steps %}
+      <code>{{ step.name }}={{ step.returncode }}</code>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </div>
+    {% for step in rolling.update_log.steps %}
+      {% if step.warnings %}
+      <pre style="white-space:pre-wrap;margin:8px 0 0 0;padding:10px;border-radius:8px;background:rgba(255,190,80,0.10);border-left:3px solid var(--warning);font-size:12px;">{{ step.name }}:
+{% for warning in step.warnings %}{{ warning }}
+{% endfor %}</pre>
+      {% endif %}
+    {% endfor %}
+    {% endif %}
+    {% if update_error %}
+    <pre style="white-space:pre-wrap;margin:12px 0 0 0;padding:12px;border-radius:8px;background:rgba(255,80,80,0.10);border-left:3px solid var(--negative);font-size:12px;">{{ update_error }}</pre>
+    {% endif %}
+    {% if rolling_update_error %}
+    <pre style="white-space:pre-wrap;margin:12px 0 0 0;padding:12px;border-radius:8px;background:rgba(255,80,80,0.10);border-left:3px solid var(--negative);font-size:12px;">{{ rolling_update_error }}</pre>
+    {% endif %}
+  </article>
+</section>
+
+{% include "_repeat_offset_rule_section.html" with context %}
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>滚动过拟合规则</h2>
+    <p>每次预测前先刷新历史，再按最新窗口重搜规则卡，只服务下一期。</p>
+  </div>
+  {% if not rolling.exists %}
+  <article class="material-regular depth-1 card">
+    <h2>报告缺失</h2>
+    <p class="empty">还没有 Stage144 输出。点击上方滚动刷新按钮生成。</p>
+  </article>
+  {% else %}
+  <div class="grid two-col">
+    <article class="material-thick depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph-fill ph-star"></i> 下一期主池 · pool12</h2>
+        <span class="tag tag-info">{{ rolling_latest.period or "—" }} → {{ rolling_target.period or "—" }}</span>
+      </div>
+      <div style="margin-top:12px;">{{ balls(rolling.pool12.numbers or [], "ball-sm") }}</div>
+      <p class="footnote-text" style="margin-top:10px;">
+        direct6: <code>{{ rolling.direct6.copy_text }}</code> · 研究输出仅供观察，不提供复制操作。
+      </p>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-chart-line-up"></i> 样本内过拟合回看</h2>
+        <span class="tag tag-research">in-sample</span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>窗口</dt><dd>{{ rolling.in_sample.periods or "—" }}</dd></div>
+        <div><dt>avg hits</dt><dd>{{ "%.3f"|format(rolling.in_sample.avg_hits or 0) }}</dd></div>
+        <div><dt>ge4</dt><dd>{{ rolling.in_sample.ge4 or 0 }}</dd></div>
+        <div><dt>ge5</dt><dd>{{ rolling.in_sample.ge5 or 0 }}</dd></div>
+      </dl>
+      <p class="footnote-text">这是故意过拟合后的规则回看，不等价于样本外 edge。</p>
+    </article>
+  </div>
+
+  <article class="material-regular depth-1 card" style="margin-top:16px;">
+    <div class="card-topline">
+      <h2><i class="ph ph-stack"></i> 复式6覆盖票</h2>
+      <span class="tag tag-info">pool12 → 6码票</span>
+    </div>
+    <div style="display:grid;gap:12px;margin-top:12px;">
+      {% for group in rolling.cover %}
+      <div>
+        <div class="footnote-text" style="margin-bottom:6px;"><code>{{ group.name }}</code></div>
+        <div style="display:grid;gap:8px;">
+          {% for ticket in group.tickets %}
+          <div class="inline" style="gap:8px;align-items:center;flex-wrap:wrap;">
+            {{ balls(ticket.numbers) }}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <div class="grid two-col" style="margin-top:16px;">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-blueprint"></i> 当前触发规则卡</h2>
+        <span class="tag tag-info">top fire</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>#</th><th>规则</th><th>当前触发号</th><th>ge5</th></tr></thead>
+          <tbody>
+            {% for row in rolling.current_fire %}
+            <tr>
+              <td>{{ row.rank }}</td>
+              <td>{{ row.label }}</td>
+              <td>{{ balls(row.selected) }}</td>
+              <td>{{ row.metrics.ge5 or 0 }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-funnel"></i> Stage140 生成候选域</h2>
+        <span class="tag tag-info">{{ rolling.universe.numbers|length }}码</span>
+      </div>
+      <div style="margin-top:10px;">{{ balls(rolling.universe.numbers or []) }}</div>
+      <p class="footnote-text" style="margin-top:10px;">Stage144 只从这个由原池派生出的候选域里取最终号码。</p>
+    </article>
+  </div>
+  {% endif %}
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>强规则参考</h2>
+    <p>Stage154 把最近热池蒸馏成触发条件；看规则是否触发，不把号码池当成固定万能池。</p>
+  </div>
+  {% if not hot_rule.exists %}
+  <article class="material-regular depth-1 card">
+    <h2>规则蒸馏报告缺失</h2>
+    <p class="empty">还没有 Stage154 输出。执行滚动刷新会同步生成。</p>
+  </article>
+  {% else %}
+  <div class="grid two-col">
+    <article class="material-thick depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-seal-check"></i> 当前触发强规则</h2>
+        <span class="tag tag-research">Stage154</span>
+      </div>
+      <dl class="metric-list">
+        <div><dt>规则</dt><dd><code>{{ hot_chosen.rule or "—" }}</code></dd></div>
+        <div><dt>选择器</dt><dd><code>{{ hot_chosen.selector or "—" }}</code></dd></div>
+        <div><dt>support / avg</dt><dd>{{ hot_chosen.support or 0 }} / {{ "%.3f"|format(hot_chosen.avg_hits or 0) }}</dd></div>
+        <div><dt>ge4 / ge5</dt><dd>{{ hot_chosen.ge4 or 0 }} / {{ hot_chosen.ge5 or 0 }}</dd></div>
+      </dl>
+      <div style="margin-top:12px;">{{ balls(hot_rule.pool12.numbers or [], "ball-sm") }}</div>
+      <p class="footnote-text" style="margin-top:12px;">
+        目标 {{ hot_rule.target or "—" }} · 生成 {{ hot_rule.updated_at or "—" }} · 研究输出仅供观察
+      </p>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-sliders-horizontal"></i> 当前状态</h2>
+        <span class="tag tag-info">{{ hot_rule.latest_settled or "—" }} → {{ hot_rule.target or "—" }}</span>
+      </div>
+      <dl class="metric-list">
+        {% for row in hot_rule.features %}
+        <div><dt>{{ row.label }}</dt><dd>{{ "%.3f"|format(row.value) if row.value is number else row.value }}</dd></div>
+        {% endfor %}
+      </dl>
+    </article>
+  </div>
+
+  <div class="grid two-col" style="margin-top:16px;">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-list-magnifying-glass"></i> 当前触发规则</h2>
+        <span class="tag tag-info">{{ hot_rule.fired_rules|length }}条</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>规则</th><th>selector</th><th>support</th><th>avg</th><th>ge5</th></tr></thead>
+          <tbody>
+            {% for row in hot_rule.fired_rules %}
+            <tr>
+              <td><code>{{ row.rule }}</code></td>
+              <td>{{ row.selector }}</td>
+              <td>{{ row.support }}</td>
+              <td>{{ "%.3f"|format(row.avg_hits or 0) }}</td>
+              <td>{{ row.ge5 or 0 }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty">当前没有触发规则。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-chart-line-up"></i> 规则选择器回放</h2>
+        <span class="tag tag-research">walk-forward</span>
+      </div>
+      {% set hot_walk = hot_rule.walk_forward.summary or {} %}
+      <dl class="metric-list">
+        <div><dt>avg hits</dt><dd>{{ "%.3f"|format(hot_walk.avg_hits or 0) }}</dd></div>
+        <div><dt>excess</dt><dd>{{ "%.3f"|format(hot_walk.avg_excess_vs_union_random or 0) }}</dd></div>
+        <div><dt>ge4 / ge5</dt><dd>{{ hot_walk.ge4 or 0 }} / {{ hot_walk.ge5 or 0 }}</dd></div>
+        <div><dt>选择频率</dt><dd><code>{{ hot_rule.walk_forward.choice_frequency or {} }}</code></dd></div>
+      </dl>
+      <p class="footnote-text">这是条件规则参考，用来判断下一期是否继续使用热池生成法。</p>
+    </article>
+  </div>
+  {% endif %}
+</section>
+
+{% if not overview.exists %}
+<section class="section-band">
+  <article class="material-regular depth-1 card">
+    <h2>报告缺失</h2>
+    <p class="empty">还没有 Stage140 输出。点击上方按钮生成。</p>
+  </article>
+</section>
+{% else %}
+
+{% set primary = overview.primary_output or {} %}
+<section class="section-band">
+  <div class="grid two-col">
+    <article class="material-thick depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph-fill ph-star"></i> 主规则池 · {{ primary.label or "rule_pool16" }}</h2>
+        {% if primary.hit_count is number %}
+        <span class="tag tag-success">{{ primary.hit_count }}/{{ primary.size }}</span>
+        {% else %}
+        <span class="tag tag-pending">待对比</span>
+        {% endif %}
+      </div>
+      <div style="margin-top:12px;">{{ balls(primary.numbers or [], "ball-sm") }}</div>
+      <p class="footnote-text" style="margin-top:12px;">{{ primary.rationale or "" }} · 研究输出仅供观察</p>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-target"></i> 回放开奖号</h2>
+        {% if comparison.has_draw %}
+        <span class="tag tag-info">{{ comparison.period }} / {{ comparison.date }}</span>
+        {% else %}
+        <span class="tag tag-pending">未配置</span>
+        {% endif %}
+      </div>
+      {% if comparison.has_draw %}
+      <div style="margin-top:12px;">{{ balls(comparison.draw, "ball-xs") }}</div>
+      <p class="footnote-text" style="margin-top:10px;">回放开奖号只参与页面对比，不参与 Stage140 出号打分。</p>
+      {% else %}
+      <p class="empty">当前目标期没有回放开奖号配置。</p>
+      {% endif %}
+    </article>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>出号视角</h2>
+    <p>同一套规则输出不同池宽；小票看集中命中，池子看覆盖率。</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div style="overflow-x:auto;">
+      <table class="data" style="width:100%;font-size:13px;">
+        <thead><tr><th>视角</th><th>号码</th><th>命中</th></tr></thead>
+        <tbody>
+          {% for row in overview.outputs %}
+          <tr>
+            <td>
+              <strong>{{ row.label }}</strong>
+              <div class="footnote-text"><code>{{ row.name }}</code></div>
+            </td>
+            <td>{{ balls(row.numbers) }}</td>
+            <td>
+              {% if row.hit_count is number %}
+              <strong>{{ row.hit_count }}/{{ row.size }}</strong>
+              {% else %}
+              <span class="tag tag-pending">待开</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-blueprint"></i> 固定规则</h2>
+        <span class="tag tag-research">deterministic</span>
+      </div>
+      <dl class="metric-list">
+        {% for row in overview.rulebook %}
+        <div><dt>{{ row.label }}</dt><dd><code>{{ row.value }}</code></dd></div>
+        {% endfor %}
+      </dl>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-chart-line-up"></i> 刚才预测对比</h2>
+        <span class="tag tag-info">reference</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>参考</th><th>号码</th><th>命中</th></tr></thead>
+          <tbody>
+            {% for row in overview.previous_references %}
+            <tr>
+              <td><code>{{ row.name }}</code></td>
+              <td>{{ balls(row.numbers) }}</td>
+              <td><strong>{{ row.hit_count }}/{{ row.size }}</strong></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="empty">没有回放参考。</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="section-heading">
+    <h2>补池候选排序</h2>
+    <p>由原池12通过邻号、同尾、镜像、桥接、端点生成。</p>
+  </div>
+  <article class="material-regular depth-1 card">
+    <div style="overflow-x:auto;">
+      <table class="data" style="width:100%;font-size:13px;">
+        <thead><tr><th>#</th><th>号</th><th>分数</th><th>来源</th></tr></thead>
+        <tbody>
+          {% for row in overview.candidates %}
+          <tr>
+            <td><span class="rank">#{{ loop.index }}</span></td>
+            <td><span class="ball ball-xs"><span class="ball-num">{{ row.number }}</span></span></td>
+            <td>{{ "%.3f"|format(row.score) }}</td>
+            <td>{% for source in row.sources %}<span class="tag tag-info">{{ source }}</span>{% endfor %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section class="section-band">
+  <div class="grid two-col">
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-seal-check"></i> 原池锚点</h2>
+        <span class="tag tag-info">top12</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data" style="width:100%;font-size:12px;">
+          <thead><tr><th>#</th><th>号</th><th>分</th><th>count</th><th>来源</th></tr></thead>
+          <tbody>
+            {% for row in overview.anchors %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td><strong>{{ "%02d"|format(row.number) }}</strong></td>
+              <td>{{ "%.1f"|format(row.score) }}</td>
+              <td>{{ row.count }}</td>
+              <td><code>{{ row.sources|join(", ") }}</code></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="material-regular depth-1 card">
+      <div class="card-topline">
+        <h2><i class="ph ph-stack"></i> 输入线</h2>
+        <span class="tag tag-info">daily report</span>
+      </div>
+      <div style="display:grid;gap:10px;">
+        {% for row in overview.line_pools %}
+        <div>
+          <div class="footnote-text" style="margin-bottom:4px;"><code>{{ row.key }}</code></div>
+          <div class="ball-row" style="gap:3px;">
+            {% for n in row.pool12 %}
+            <span class="ball ball-xs"><span class="ball-num">{{ n }}</span></span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+</section>
+
+{% endif %}
+{% endblock %}

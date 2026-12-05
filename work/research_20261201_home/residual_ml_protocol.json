@@ -1,0 +1,11 @@
+{
+  "version": "existing-residual-slot-20261201-v1",
+  "added_after_first_home_results": true,
+  "evidence_label": "supplementary exploratory arm; same 32 paired fair histories, no new untouched holdout",
+  "candidate": "existing_extra_trees_R1",
+  "model": "Original residual_attention_ml feature_row and ExtraTrees (80 trees, depth8, minleaf6, balanced classes, seed7). Refit full earlier history each 60 draws; current diagnostic fits all prior data.",
+  "selection": "Keep original fusion3 and cold2, replace only final residual ranking, sequentially de-duplicate.",
+  "data_cutoff": "2026317",
+  "null_seeds": [52001,52032],
+  "scope": "Regenerate all native sources and calibration, exact original residual features, and retrain ExtraTrees on every paired fair history. Add this arm to max-statistic screening."
+}

@@ -1,0 +1,7 @@
+{
+ "champion": "项目:data_line",
+ "registered": "2026-11-28",
+ "first_target": "2026318",
+ "rule": "best development AUC among all base models and ensembles",
+ "dev_auc_z": 1.4363044334431843
+}
