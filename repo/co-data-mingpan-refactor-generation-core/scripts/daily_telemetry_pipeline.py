@@ -209,19 +209,34 @@ def fast_bocpd_scores(mat: np.ndarray, hazard: float = 1.0 / 45.0, max_run: int 
     return scores, exp_run
 
 
-def pure_data_momentum_scores(mat: np.ndarray) -> np.ndarray:
-    """Replicate native data_line (120-draw frequency + 0.5 * 24-draw linear momentum) causally in pure NumPy."""
+def adaptive_freq_hedge_scores(mat: np.ndarray) -> np.ndarray:
+    """Strictly causal online NLL-hedged bidirectional multi-horizon frequency expert (24/60/120/365).
+    Replaces static positive-only momentum so the engine automatically adapts between hot-streak and mean-reversion regimes."""
     T = len(mat)
     cs = np.vstack([np.zeros((1, 80)), np.cumsum(mat, axis=0)])
+    raw_exps = []
+    for L in (24, 60, 120, 365):
+        f = np.full((T + 1, 80), 0.25, dtype=np.float64)
+        f[L:] = (cs[L:] - cs[:-L]) / float(L)
+        z = f - f.mean(axis=-1, keepdims=True)
+        z = 0.30 * z / np.maximum(z.std(axis=-1, keepdims=True), 1e-4)
+        raw_exps.extend([z, -z])
+    E_freq = np.stack(raw_exps, axis=0)
+    E = len(E_freq)
+    w_f = np.full(E, 1.0 / E, dtype=np.float64)
     out = np.zeros((T + 1, 80), dtype=np.float64)
-    w24 = np.arange(1, 25, dtype=np.float64)
-    w24 = w24 / w24.sum()
-    for t in range(25, T + 1):
-        f120 = (cs[t] - cs[max(0, t - 120)]) / min(t, 120)
-        m24 = w24 @ mat[t - 24:t]
-        s = f120 + 0.5 * m24
-        out[t] = s - s.mean()
+    for t in range(min(365, T), T + 1):
+        out[t] = w_f @ E_freq[:, t]
+        if t < T:
+            nlls = log_partition_20(E_freq[:, t]) - (E_freq[:, t] @ mat[t])
+            ww = w_f * np.exp(-(nlls - nlls.min()))
+            w_f = 0.97 * ww / ww.sum() + 0.03 / E
     return out
+
+
+def pure_data_momentum_scores(mat: np.ndarray) -> np.ndarray:
+    """Backward-compatible alias now backed by adaptive bidirectional multi-horizon frequency hedge."""
+    return adaptive_freq_hedge_scores(mat)
 
 
 def causal_ridge_multiscale(mat: np.ndarray, pos: np.ndarray, start: int = 820) -> np.ndarray:
@@ -375,7 +390,7 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
     s_ridge = causal_ridge_multiscale(mat, pos, start=start)
     tie = np.random.default_rng(18001).random((T + 1, 80)) * 1e-9
 
-    w_core = np.array([0.30, 0.45, 0.25], dtype=np.float64)  # Data, BOCPD, MultiScaleRidge
+    w_core = np.array([0.20, 0.45, 0.35], dtype=np.float64)  # AdaptiveFreq, BOCPD, MultiScaleRidge
     w_cold = np.array([1 / 3, 1 / 3, 1 / 3], dtype=np.float64)  # Cold80, Cold50, Cold365
 
     records: list[dict[str, Any]] = []
@@ -434,10 +449,11 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
         used.add(slot_res1)
 
         wheel6 = np.array(five + [slot_res1], dtype=np.int64)
-        uni = 0.50 * core_sc + 0.30 * cold_sc + 0.20 * rank_norm(res_sc)
+        res_rn = rank_norm(res_sc)
+        uni = 0.50 * core_sc + 0.30 * cold_sc + 0.20 * res_rn
         internal = wheel6[np.argsort(-(uni[wheel6] + 0.10 * J_cur[np.ix_(wheel6, wheel6)].sum(axis=1)))]
 
-        # Directional ±1 Neighbor Hedge selection
+        # Directional ±1 Neighbor Hedge selection (Residual-Diffusion Empowered)
         nb_cands = []
         seen_nb = set(internal.tolist())
         for b in internal:
@@ -445,7 +461,13 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
                 nb = int(b) + delta
                 if 0 <= nb < 80 and nb not in seen_nb:
                     seen_nb.add(nb)
-                    nb_val = float(0.45 * core_sc[nb] + 0.35 * cold_sc[nb] + 0.20 * J_cur[nb, internal].mean())
+                    nb_val = float(
+                        0.38 * b_rn[nb]
+                        + 0.28 * r_rn[nb]
+                        + 0.18 * res_rn[nb]
+                        + 0.16 * cold_sc[nb]
+                        + 0.10 * J_cur[nb, internal].mean()
+                    )
                     nb_cands.append((nb_val, nb, int(b), delta))
         nb_cands.sort(key=lambda x: -x[0])
         nb_list = [x[1] for x in nb_cands]
@@ -531,33 +553,38 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
 
             source_lines = {
                 "core_fusion": {
-                    "label": "核心融合线",
-                    "formula": f"纯数据三源融合 ({w_core[0]*100:.0f}% 动量 + {w_core[1]*100:.0f}% BOCPD + {w_core[2]*100:.0f}% 多尺度Ridge)",
+                    "label": "核心融合线（三大主力引擎合议）",
+                    "plain_desc": "综合自适应频次、变点侦测与多尺度回归三大纯数据模型，挑出当期综合确定性最高的主力球（前3名进入核心槽）。",
+                    "formula": f"自适应双向频次({w_core[0]*100:.0f}%) + BOCPD变点({w_core[1]*100:.0f}%) + 多尺度Ridge({w_core[2]*100:.0f}%)",
                     "pick5": [int(v + 1) for v in core_ord[:5]],
                     "pool12": [int(v + 1) for v in core_ord[:12]],
                 },
                 "data_momentum": {
-                    "label": "纯数据动量线",
-                    "formula": "120期基准频率 + 0.5×24期线性动量",
+                    "label": "自适应双向频次线（自动识别追热/回补）",
+                    "plain_desc": "同时监控 24/60/120/365 期冷热两端，根据近期真实开奖似然自动切换「顺势追热」或「均值回归」，替代旧版单向死追热号。",
+                    "formula": "24/60/120/365期正反双向频率专家 · 全80球精确NLL在线权重对冲",
                     "pick5": [int(v + 1) for v in data_ord[:5]],
                     "pool12": [int(v + 1) for v in data_ord[:12]],
                 },
                 "bocpd_regime": {
-                    "label": "BOCPD变点线",
-                    "formula": f"Adams-MacKay在线变点后验均值 (E[r]={exp_run[t]:.1f}期)",
+                    "label": "BOCPD 变点侦测线（捕捉摇奖风格切换）",
+                    "plain_desc": f"用贝叶斯在线变点算法推算当前这波号码风格已持续约 {exp_run[t]:.0f} 期，一旦盘面突变会自动重置记忆，不被过时老规律误导。",
+                    "formula": f"Adams-MacKay在线变点后验均值 (当前风格持续期 E[r]={exp_run[t]:.1f}期)",
                     "pick5": [int(v + 1) for v in bocpd_ord[:5]],
                     "pool12": [int(v + 1) for v in bocpd_ord[:12]],
                 },
                 "residual_line": {
-                    "label": "残差线（邻号扩散+共现协同）",
+                    "label": "残差协同线（夹心邻球传导 + 同出默契）",
+                    "plain_desc": "专门抓「左右两边都是强号、且过去一年经常和前5码一起开出」的夹心潜力球，补齐单球打分看不到的连带关系（选1码进残差槽）。",
                     "formula": "0.35×本球 + 1.10×(±1邻球) + 0.45×(±2邻球) + 365期对数共现协同 J_ij",
                     "pick5": [int(v + 1) for v in res_ord[:5]],
                     "pool12": [int(v + 1) for v in res_ord[:12]],
                     "candidates_top8": [_res_detail(rb) for rb in res_cands],
                 },
                 "cold_line": {
-                    "label": "三源冷号线（Cold80/50/365）",
-                    "formula": f"Cold80遗漏({w_cold[0]*100:.0f}%) + Cold50低频({w_cold[1]*100:.0f}%) + Cold365年线冷号({w_cold[2]*100:.0f}%) + 0.25×BOCPD回补",
+                    "label": "三源冷号线（短中长三周期极值回补）",
+                    "plain_desc": "把「近期连漏最久(Cold80)」「近50期出现最少(Cold50)」「全年欠账最多(Cold365)」三榜合一，抓高赔率冷门回补（去重后选2码进冷号槽）。",
+                    "formula": f"Cold80连漏({w_cold[0]*100:.0f}%) + Cold50低频({w_cold[1]*100:.0f}%) + Cold365年冷({w_cold[2]*100:.0f}%) + 0.25×BOCPD",
                     "pick5": [int(v + 1) for v in cold_ord[:5]],
                     "pool12": [int(v + 1) for v in cold_ord[:12]],
                     "combined_top10": [_cold_item(int(v)) for v in cold_ord[:10]],
@@ -700,19 +727,18 @@ def build_pure_onemaster_series(kl8_rows: list[dict[str, Any]]) -> dict[str, Any
                 }
             records.append(rec)
 
-        # Causal online weight update after draw t
+        # Causal online weight update after draw t using full 80-ball exact log-partition NLL
         if t < T:
-            g_cold = np.array([mat[t, c80[:6]].mean(), mat[t, c50[:6]].mean(), mat[t, c365[:6]].mean()])
-            wc = w_cold * np.exp(0.25 * (g_cold - g_cold.max()))
-            w_cold = 0.98 * wc / wc.sum() + 0.02 / 3.0
-
-            g_core = np.array([
-                mat[t, np.argsort(-s_data[t])[:6]].mean(),
-                mat[t, np.argsort(-s_bocpd[t])[:6]].mean(),
-                mat[t, np.argsort(-s_ridge[t])[:6]].mean(),
-            ])
-            wcr = w_core * np.exp(0.25 * (g_core - g_core.max()))
+            s_stack = np.stack([s_data[t], s_bocpd[t], s_ridge[t]], axis=0)
+            s_norm = 0.30 * (s_stack - s_stack.mean(axis=-1, keepdims=True)) / np.maximum(s_stack.std(axis=-1, keepdims=True), 1e-4)
+            nlls = log_partition_20(s_norm) - (s_norm @ mat[t])
+            wcr = w_core * np.exp(-0.5 * (nlls - nlls.min()))
             w_core = 0.98 * wcr / wcr.sum() + 0.02 / 3.0
+
+            c_stack = np.stack([c80_sc, c50_sc, c365_sc], axis=0) * 0.6
+            cnlls = log_partition_20(c_stack) - (c_stack @ mat[t])
+            wc = w_cold * np.exp(-0.5 * (cnlls - cnlls.min()))
+            w_cold = 0.98 * wc / wc.sum() + 0.02 / 3.0
 
     return {"records": records}
 
@@ -735,6 +761,11 @@ def merge_and_settle_ledger(computed_records: list[dict[str, Any]], kl8_rows: li
             for meta_key in ("source_lines", "selection_basis"):
                 if meta_key not in existing[p] and meta_key in rec:
                     existing[p][meta_key] = rec[meta_key]
+            # Enrich plain-Chinese explanations on existing source_lines without mutating frozen ball pools
+            if "source_lines" in existing[p] and "source_lines" in rec:
+                for lk, lobj in rec["source_lines"].items():
+                    if lk in existing[p]["source_lines"] and "plain_desc" in lobj:
+                        existing[p]["source_lines"][lk]["plain_desc"] = lobj["plain_desc"]
             # Never overwrite a frozen prospective forecast's tickets; only settle it once draw lands!
             if existing[p]["status"] == "pending" and p in actual_by_p:
                 row = actual_by_p[p]
@@ -1259,7 +1290,7 @@ def main() -> None:
 
     dashboard = {
         "updated_at_beijing": dt.datetime.now(TZ).isoformat(timespec="seconds"),
-        "engine_version": "OneMaster-PureData-v4.2 (Zero-Mingpan + BOCPD + Dipole9-Hedge + Morphology)",
+        "engine_version": "OneMaster-PureData-v5.0 (AdaptiveFreq + BOCPD + MultiScaleRidge + ResidualDipole9)",
         "latest_settled_kl8": kl8_rows[-1],
         "live_target": live_target,
         "recent_8": recent_8,
