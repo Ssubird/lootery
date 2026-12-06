@@ -36,6 +36,15 @@ def test_dashboard_json_contains_recent8_and_selection_basis() -> None:
         assert len(row["tagged_neighbor3"]) == 3
         assert "line_hits" in row
 
+    # Draw morphology & 5-draw trend patterns
+    dp = data.get("draw_patterns")
+    assert isinstance(dp, dict)
+    assert len(dp["trend5_rows"]) == 5
+    for tr in dp["trend5_rows"]:
+        morph = tr["morphology"]
+        assert len(morph["tagged_actual"]) == 20
+        assert "repeat_count" in morph and "consec_groups" in morph
+
     # Selection basis, residual line, and cold line preservation
     lt = data["live_target"]
     assert "selection_basis" in lt
@@ -63,6 +72,13 @@ def test_telemetry_index_html_has_recent8_and_basis_sections() -> None:
     assert 'data-theme="light"' in html
     assert "backdrop-filter" in html
     assert "function toggleTheme(" in html
+    assert 'id="patterns-meta"' in html
+    assert 'id="active-streaks-panel"' in html
+    assert 'id="latest-consec-panel"' in html
+    assert 'id="hot-balls-panel"' in html
+    assert 'id="trend5-panel"' in html
+    assert "renderDrawPatterns(" in html
+    assert "renderTaggedActualBalls(" in html
     assert 'id="recent8-kpis"' in html
     assert 'id="recent8-tbody"' in html
     assert 'id="basis-cards"' in html

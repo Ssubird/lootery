@@ -9,83 +9,88 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f6fb;
-      --bg-mesh-1: rgba(59, 130, 246, 0.14);
-      --bg-mesh-2: rgba(16, 185, 129, 0.11);
-      --bg-mesh-3: rgba(245, 158, 11, 0.10);
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
-      --glass-sub: rgba(248, 250, 252, 0.78);
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.85);
-      --ring: rgba(15, 23, 42, 0.12);
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --muted: #64748b;
-      --dim: #94a3b8;
-      --amber: #d97706;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-ink: #92400e;
-      --emerald: #059669;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --emerald-ink: #065f46;
-      --cobalt: #2563eb;
-      --cobalt-soft: rgba(37, 99, 235, 0.12);
-      --cobalt-ink: #1e40af;
-      --vermilion: #e11d48;
-      --vermilion-soft: rgba(225, 29, 72, 0.11);
-      --vermilion-ink: #9f1239;
-      --violet: #7c3aed;
-      --violet-soft: rgba(124, 58, 237, 0.11);
-      --violet-ink: #5b21b6;
-      --thead-bg: rgba(241, 245, 249, 0.82);
-      --row-hover: rgba(37, 99, 235, 0.035);
-      --chart-bg: rgba(248, 250, 252, 0.72);
+      --bg: #f5f5f7;
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-sub: rgba(247, 248, 250, 0.88);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.90);
+      --ring: rgba(0, 0, 0, 0.12);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04), 0 10px 28px -8px rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
+      --text: #1d1d1f;
+      --text-secondary: #424245;
+      --muted: #6e6e73;
+      --dim: #86868b;
+      --amber: #c26a00;
+      --amber-soft: rgba(255, 159, 10, 0.14);
+      --amber-ink: #8a4b00;
+      --emerald: #1b8a4b;
+      --emerald-soft: rgba(40, 167, 69, 0.14);
+      --emerald-ink: #115e32;
+      --cobalt: #0066cc;
+      --cobalt-soft: rgba(0, 113, 227, 0.12);
+      --cobalt-ink: #004999;
+      --vermilion: #d7003a;
+      --vermilion-soft: rgba(255, 45, 85, 0.12);
+      --vermilion-ink: #9e002b;
+      --violet: #5e5ce6;
+      --violet-soft: rgba(94, 92, 230, 0.12);
+      --violet-ink: #3c3aa8;
+      --thead-bg: rgba(242, 242, 247, 0.92);
+      --row-hover: rgba(0, 113, 227, 0.035);
+      --chart-bg: rgba(255, 255, 255, 0.72);
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
+      --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      /* Specular high-contrast ball gradients (visionOS style) */
+      --ball-core-bg: linear-gradient(145deg, #ffb340 0%, #e07b00 100%);
+      --ball-cold-bg: linear-gradient(145deg, #3898ff 0%, #0055cc 100%);
+      --ball-res-bg:  linear-gradient(145deg, #8b89ff 0%, #504dd6 100%);
+      --ball-nb-bg:   linear-gradient(145deg, #ff5e7e 0%, #d7003a 100%);
+      --ball-hit-bg:  linear-gradient(145deg, #34c759 0%, #16803c 100%);
+      --ball-near-bg: linear-gradient(145deg, #fff4d6 0%, #ffe08a 100%);
+      --ball-actual-bg: linear-gradient(145deg, #eef0f4 0%, #d8dce4 100%);
+      --ball-repeat-bg: linear-gradient(145deg, #ff6961 0%, #c92a2a 100%);
     }
 
     html[data-theme="dark"] {
-      --bg: #0b101b;
-      --bg-mesh-1: rgba(56, 189, 248, 0.13);
-      --bg-mesh-2: rgba(16, 185, 129, 0.10);
-      --bg-mesh-3: rgba(245, 158, 11, 0.09);
-      --glass: rgba(19, 27, 43, 0.72);
-      --glass-strong: rgba(24, 34, 54, 0.86);
-      --glass-sub: rgba(15, 22, 36, 0.72);
-      --border: rgba(226, 232, 240, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.10);
-      --ring: rgba(226, 232, 240, 0.16);
-      --shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.48);
-      --shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.32);
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.18);
-      --amber-ink: #fde68a;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.18);
-      --emerald-ink: #a7f3d0;
-      --cobalt: #60a5fa;
-      --cobalt-soft: rgba(96, 165, 250, 0.18);
-      --cobalt-ink: #bfdbfe;
-      --vermilion: #fb7185;
-      --vermilion-soft: rgba(251, 113, 133, 0.17);
-      --vermilion-ink: #fecdd3;
-      --violet: #a78bfa;
-      --violet-soft: rgba(167, 139, 250, 0.18);
-      --violet-ink: #ddd6fe;
-      --thead-bg: rgba(15, 23, 42, 0.72);
-      --row-hover: rgba(255, 255, 255, 0.03);
-      --chart-bg: rgba(11, 16, 27, 0.6);
+      --bg: #0c0d10;
+      --glass: rgba(28, 28, 30, 0.78);
+      --glass-strong: rgba(36, 36, 40, 0.90);
+      --glass-sub: rgba(22, 22, 25, 0.84);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.12);
+      --ring: rgba(255, 255, 255, 0.16);
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.52);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --text: #f5f5f7;
+      --text-secondary: #d1d1d6;
+      --muted: #98989d;
+      --dim: #6e6e73;
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --amber-ink: #ffd699;
+      --emerald: #30d158;
+      --emerald-soft: rgba(48, 209, 88, 0.18);
+      --emerald-ink: #a7f3c1;
+      --cobalt: #409cff;
+      --cobalt-soft: rgba(64, 156, 255, 0.18);
+      --cobalt-ink: #b8dcff;
+      --vermilion: #ff456b;
+      --vermilion-soft: rgba(255, 69, 107, 0.18);
+      --vermilion-ink: #ffc2cf;
+      --violet: #8b89ff;
+      --violet-soft: rgba(139, 137, 255, 0.18);
+      --violet-ink: #d4d3ff;
+      --thead-bg: rgba(28, 28, 30, 0.85);
+      --row-hover: rgba(255, 255, 255, 0.04);
+      --chart-bg: rgba(18, 18, 22, 0.72);
+      --ball-actual-bg: linear-gradient(145deg, #3a3a40 0%, #26262a 100%);
+      --ball-near-bg: linear-gradient(145deg, #523b08 0%, #3a2904 100%);
     }
 
     * { box-sizing: border-box; }
@@ -97,17 +102,14 @@
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(circle at 12% 8%, var(--bg-mesh-1) 0%, transparent 42%),
-        radial-gradient(circle at 88% 14%, var(--bg-mesh-2) 0%, transparent 38%),
-        radial-gradient(circle at 52% 85%, var(--bg-mesh-3) 0%, transparent 45%);
+      background: linear-gradient(180deg, rgba(0, 102, 204, 0.035) 0%, transparent 32%);
       pointer-events: none;
       z-index: 0;
     }
@@ -280,32 +282,88 @@
     .c-vermilion { color: var(--vermilion); }
     .c-violet { color: var(--violet); }
 
-    /* Tactile Glass Ball Tokens */
+    /* Tactile High-Contrast Specular Ball Tokens */
     .ball-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .ball {
-      width: 35px;
-      height: 35px;
+      position: relative;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: inline-grid;
       place-items: center;
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      border: 1px solid var(--ring);
-      background: var(--glass-strong);
+      font-variant-numeric: tabular-nums;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--ball-actual-bg);
       color: var(--text);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 3px rgba(0, 0, 0, 0.14);
       transition: transform 0.14s ease;
     }
-    .ball:hover { transform: translateY(-1px); }
-    .ball-sm { width: 28px; height: 28px; font-size: 11.5px; }
-    .ball-core { border-color: rgba(217, 119, 6, 0.45); background: var(--amber-soft); color: var(--amber-ink); }
-    .ball-cold { border-color: rgba(37, 99, 235, 0.45); background: var(--cobalt-soft); color: var(--cobalt-ink); }
-    .ball-res  { border-color: rgba(124, 58, 237, 0.42); background: var(--violet-soft); color: var(--violet-ink); }
-    .ball-nb   { border: 1.5px dashed var(--vermilion); background: var(--vermilion-soft); color: var(--vermilion-ink); }
-    .ball-hit  { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-ink); box-shadow: 0 0 0 2px var(--emerald-soft); }
-    .ball-near { border: 1.5px dashed var(--amber); background: var(--amber-soft); color: var(--amber-ink); }
-    .ball-blue { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt-ink); }
+    .ball:hover { transform: translateY(-1.5px) scale(1.04); }
+    .ball-sm { width: 29px; height: 29px; font-size: 12px; }
+    .ball-xs { width: 25px; height: 25px; font-size: 11px; }
+    .ball-core { border-color: rgba(168, 85, 0, 0.35); background: var(--ball-core-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
+    .ball-cold { border-color: rgba(0, 72, 168, 0.35); background: var(--ball-cold-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
+    .ball-res  { border-color: rgba(65, 62, 180, 0.35); background: var(--ball-res-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
+    .ball-nb   { border: 1.5px solid rgba(180, 0, 48, 0.45); background: var(--ball-nb-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
+    .ball-hit  { border-color: rgba(17, 102, 46, 0.45); background: var(--ball-hit-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.3); box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.30), 0 3px 8px rgba(22, 128, 60, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.45); }
+    .ball-near { border: 1.5px dashed var(--amber); background: var(--ball-near-bg); color: var(--amber-ink); box-shadow: 0 1px 4px rgba(194, 106, 0, 0.16); }
+    .ball-blue { border-color: rgba(0, 72, 168, 0.35); background: var(--ball-cold-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
+    .ball-actual { background: var(--ball-actual-bg); color: var(--text); border-color: var(--ring); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); }
+    .ball-repeat { background: var(--ball-repeat-bg); color: #fff; border-color: rgba(168, 28, 28, 0.45); text-shadow: 0 1px 1.5px rgba(0,0,0,0.28); }
+    .ball-consec { box-shadow: 0 0 0 2px rgba(94, 92, 230, 0.55), 0 2px 5px rgba(0, 0, 0, 0.12); }
+    .ball-sup {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 14px;
+      height: 14px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: #1d1d1f;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+    html[data-theme="dark"] .ball-sup { background: #f5f5f7; color: #1d1d1f; border-color: #1d1d1f; }
+    .actual-ball-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 5px;
+      max-width: 320px;
+      padding-top: 3px;
+    }
+    .trend-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 190px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .trend-row:last-child { border-bottom: none; }
+    @media (max-width: 960px) { .trend-row { grid-template-columns: 1fr; } }
+    .pattern-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pattern-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .pattern-chip.hot { border-color: rgba(215, 0, 58, 0.32); background: var(--vermilion-soft); color: var(--vermilion-ink); font-weight: 600; }
+    .pattern-chip.consec { border-color: rgba(94, 92, 230, 0.35); background: var(--violet-soft); color: var(--violet-ink); font-weight: 600; }
 
     /* Sub-Blocks & Buttons */
     .ticket-block, .rationale-card, .line-box {
@@ -594,8 +652,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-kicker">PRIMARY DIRECTIVE · 唯一主线与邻号对冲</div>
-            <h2 class="panel-title">今日出号与 ±1 偶极子对冲矩阵</h2>
+            <div class="panel-kicker">今日出号与对冲方案</div>
+            <h2 class="panel-title">核心六码与 ±1 偶极子对冲矩阵</h2>
           </div>
           <div class="panel-meta" id="hero-meta">—</div>
         </div>
@@ -633,8 +691,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-kicker">80-BALL SPATIAL RADAR</div>
-            <h2 class="panel-title">80 球空间分布与 ±1 邻号耦合图</h2>
+            <div class="panel-kicker">80 球空间分布</div>
+            <h2 class="panel-title">80 球分布与 ±1 邻号耦合图</h2>
           </div>
           <div class="panel-meta" id="radar-meta">绿角标=上期开奖 · 虚框=±1对冲</div>
         </div>
@@ -654,11 +712,48 @@
       </div>
     </section>
 
+    <!-- Recent 5-Draw Trend, Repeat Streaks & Consecutive Runs -->
+    <section class="panel" style="margin-bottom:18px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">开奖走势与形态标注</div>
+          <h2 class="panel-title">近 5 期开奖走势 · 上期重号（连出角标）、连号组与近 8 期高频热号</h2>
+        </div>
+        <div class="panel-meta" id="patterns-meta">—</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="line-box" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:13px;">上期正在连出的重号（连续 ≥2 期）</strong>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">红球=重号 · 角标=连出期数</span>
+          </div>
+          <div class="pattern-chip-row" id="active-streaks-panel"></div>
+          <div style="margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);">
+            <div style="font-size:12px;font-weight:600;color:var(--text-secondary);">上期连号区间组</div>
+            <div class="pattern-chip-row" id="latest-consec-panel"></div>
+          </div>
+        </div>
+        <div class="line-box" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:13px;">近 8 期高频热号（8 期出现 ≥4 次）</strong>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">近8期次数 / 近5期次数</span>
+          </div>
+          <div class="pattern-chip-row" id="hot-balls-panel"></div>
+        </div>
+      </div>
+      <div class="table-wrap" id="trend5-panel"></div>
+      <div class="legend" style="margin-top:10px;">
+        <span><i class="swatch" style="background:var(--ball-hit-bg);border:none;"></i>命中我方六码/邻号</span>
+        <span><i class="swatch" style="background:var(--ball-repeat-bg);border:none;"></i>上期重号（右上角标为连出期数，如 3连）</span>
+        <span><i class="swatch" style="background:var(--ball-actual-bg);box-shadow:0 0 0 2px rgba(94,92,230,0.55);border:none;"></i>紫圈外框=当期连号成员</span>
+      </div>
+    </section>
+
     <!-- Recent 8 Periods Hit Performance -->
     <section class="panel" style="margin-bottom:18px;">
       <div class="panel-header">
         <div>
-          <div class="panel-kicker">RECENT 8-DRAW PERFORMANCE · 当前方法最近 8 期命中实况</div>
+          <div class="panel-kicker">近期实战表现</div>
           <h2 class="panel-title">最近 8 期逐期命中、四槽贡献与观察线返还对照</h2>
         </div>
         <div class="panel-meta" id="recent8-meta">—</div>
@@ -687,8 +782,8 @@
     <section class="panel" style="margin-bottom:18px;">
       <div class="panel-header">
         <div>
-          <div class="panel-kicker">TRANSPARENT SELECTION BASIS · 选号依据、残差线与三源冷号全景拆解</div>
-          <h2 class="panel-title">本期选号依据 · 多源观察线 · 残差线 Top-8 与三源冷号榜（全部展开）</h2>
+          <div class="panel-kicker">选号依据与多源观察线</div>
+          <h2 class="panel-title">本期选号依据 · 多源观察线 · 残差线 Top-8 与三源冷号榜</h2>
         </div>
         <div class="panel-meta" id="basis-meta">—</div>
       </div>
@@ -714,10 +809,10 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-kicker">SEMI-MONTHLY DIAGNOSTIC · 每 15 期自动复盘</div>
-            <h2 class="panel-title">半月度槽位归因与自动调参建议</h2>
+            <div class="panel-kicker">半月度自动复盘</div>
+            <h2 class="panel-title">15 期槽位归因与自动调参建议</h2>
           </div>
-          <div class="panel-meta">15-DRAW CYCLE ENGINE</div>
+          <div class="panel-meta">每 15 期一周期</div>
         </div>
         <div class="tabs" id="cycle-tabs"></div>
         <div id="cycle-body"></div>
@@ -726,7 +821,7 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <div class="panel-kicker">TELEMETRY CURVE &amp; SSQ ANTI-CROWDING</div>
+            <div class="panel-kicker">返还率轨迹与双色球</div>
             <h2 class="panel-title">近 45 期策略累计返还率轨迹 &amp; 双色球月度守号</h2>
           </div>
           <div class="panel-meta" id="chart-meta">偶极子9码(翠绿) vs 传统六码(琥珀)</div>
@@ -740,10 +835,10 @@
     <section class="panel">
       <div class="panel-header">
         <div>
-          <div class="panel-kicker">IMMUTABLE SETTLEMENT LOG · 每日出号与开奖逐期核对</div>
-          <h2 class="panel-title">历史出号、开奖实况、±1 邻号偏移与各策略逐期结算明细</h2>
+          <div class="panel-kicker">每日开奖对账</div>
+          <h2 class="panel-title">历史出号、开奖 20 球形态（重号/连号/直中）与逐期结算明细</h2>
         </div>
-        <div class="panel-meta">绿圈=直接命中 · 琥珀虚框=差±1命中邻号</div>
+        <div class="panel-meta">绿球=命中 · 红球=重号 · 紫框=连号</div>
       </div>
       <div class="table-wrap">
         <table>
@@ -766,7 +861,7 @@
     </section>
 
     <footer class="footer-note">
-      <span>ONEMASTER PURE-DATA TELEMETRY · ZERO-MINGPAN ARCHITECTURE · LIQUID GLASS EDITION</span>
+      <span>OneMaster 纯数据遥测控制台 · 零命盘架构</span>
       <span>客观统计边界：单注固定赔率彩票长期期望为负；本控制台用于多源纯数据融合、±1 对冲结构、半月度复盘与 3D 硬上限阶段控仓研究。</span>
     </footer>
   </div>
@@ -900,6 +995,70 @@
           <text x="${padL}" y="${H-5}" fill="${labelColor}" font-size="9.5" font-family="JetBrains Mono">${rows[0].period}</text>
           <text x="${W-58}" y="${H-5}" fill="${labelColor}" font-size="9.5" font-family="JetBrains Mono">${rows[rows.length-1].period}</text>
         </svg>`;
+    }
+
+    function renderTaggedActualBalls(morph, fallbackNums) {
+      const tagged = (morph && morph.tagged_actual && morph.tagged_actual.length) ? morph.tagged_actual : null;
+      if (!tagged) {
+        return `<div class="actual-ball-grid">${(fallbackNums || []).map(n => `<span class="ball ball-xs ball-actual">${pad(n)}</span>`).join('')}</div>`;
+      }
+      const balls = tagged.map(item => {
+        const cls = ['ball', 'ball-xs'];
+        if (item.hit_w6 || item.hit_nb3) cls.push('ball-hit');
+        else if (item.is_repeat) cls.push('ball-repeat');
+        else cls.push('ball-actual');
+        if (item.consec_len >= 2) cls.push('ball-consec');
+        const sup = item.repeat_streak >= 2 ? `<sup class="ball-sup">${item.repeat_streak}</sup>` : '';
+        const tags = [];
+        if (item.hit_w6) tags.push('命中六码');
+        if (item.hit_nb3) tags.push('命中±1邻号');
+        if (item.is_repeat) tags.push(`连出${item.repeat_streak}期`);
+        if (item.consec_len >= 2) tags.push(`${item.consec_len}连号`);
+        tags.push(`近5期${item.cnt5}次 / 近10期${item.cnt10}次`);
+        return `<span class="${cls.join(' ')}" title="${pad(item.ball)} · ${tags.join(' · ')}">${pad(item.ball)}${sup}</span>`;
+      }).join('');
+      return `<div class="actual-ball-grid">${balls}</div>`;
+    }
+
+    function renderDrawPatterns(dp) {
+      if (!dp) return;
+      document.getElementById('patterns-meta').textContent =
+        `截至 ${dp.latest_period} (${dp.latest_date}) · 上期连出重号 ${(dp.active_repeat_streaks || []).length} 球 · 连号组 ${(dp.latest_consec_groups || []).length} 组`;
+
+      const streaks = dp.active_repeat_streaks || [];
+      document.getElementById('active-streaks-panel').innerHTML = streaks.length
+        ? streaks.map(s => `<span class="pattern-chip hot"><span class="ball ball-xs ball-repeat" style="width:22px;height:22px;font-size:10.5px;">${pad(s.ball)}</span> <strong>${s.streak}连出</strong> · 近8期${s.cnt8}次</span>`).join('')
+        : '<span style="font-size:12px;color:var(--muted);">上期无连出重号</span>';
+
+      const runs = dp.latest_consec_groups || [];
+      document.getElementById('latest-consec-panel').innerHTML = runs.length
+        ? runs.map(g => `<span class="pattern-chip consec">${g.map(pad).join(' - ')} (${g.length}连)</span>`).join('')
+        : '<span style="font-size:12px;color:var(--muted);">上期无连号组</span>';
+
+      const hot8 = dp.hot_balls_8d || [];
+      document.getElementById('hot-balls-panel').innerHTML = hot8.length
+        ? hot8.map(h => `<span class="pattern-chip ${h.cnt8 >= 5 ? 'hot' : ''}"><strong>${pad(h.ball)}</strong> · 8期${h.cnt8}次 / 5期${h.cnt5}次${h.active_streak >= 2 ? ` · ${h.active_streak}连` : ''}</span>`).join('')
+        : '<span style="font-size:12px;color:var(--muted);">近8期暂无≥4次高频号</span>';
+
+      const rows = dp.trend5_rows || [];
+      document.getElementById('trend5-panel').innerHTML = rows.map(row => {
+        const m = row.morphology || {};
+        const runTxt = (m.consec_groups || []).length
+          ? m.consec_groups.map(g => g.map(pad).join('-')).join(' / ')
+          : '无连号';
+        return `<div class="trend-row">
+          <div>
+            <strong style="font-family:var(--mono);font-size:13px;">${row.period}</strong>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--mono);">${row.date}</div>
+          </div>
+          <div>${renderTaggedActualBalls(m, row.numbers)}</div>
+          <div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.6;">
+            <div>重号 <strong class="c-vermilion">${m.repeat_count ?? 0}</strong> 球 · 连号 <strong class="c-violet">${m.consec_ball_count ?? 0}</strong> 球</div>
+            <div>奇偶 ${m.odd_even || '—'} · 大小 ${m.small_big || '—'}</div>
+            <div style="font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${runTxt}">连号组: ${runTxt}</div>
+          </div>
+        </div>`;
+      }).join('');
     }
 
     function renderRecent8(r8) {
@@ -1232,6 +1391,7 @@
         </span>
       `).join('');
 
+      renderDrawPatterns(STATE.draw_patterns);
       renderRecent8(STATE.recent_8);
       renderSelectionBasis(lt, STATE.recent_8);
 
@@ -1270,6 +1430,10 @@
           const cls = aset.has(n) ? 'ball-hit' : 'ball-nb';
           return `<span class="ball ball-sm ${cls}">${pad(n)}</span>`;
         }).join('');
+        const m = r.draw_morphology || {};
+        const morphMeta = m.repeat_count !== undefined
+          ? `<div style="margin-top:5px;font-size:11px;color:var(--muted);">重号 <strong class="c-vermilion">${m.repeat_count}</strong> · 连号 <strong class="c-violet">${m.consec_ball_count || 0}</strong> · 奇偶 ${m.odd_even || '—'}</div>`
+          : '';
         return `<tr>
           <td><strong>${r.period}</strong><br/><span style="color:var(--muted);font-size:11px;">${r.date}</span></td>
           <td><div class="ball-strip" style="gap:4px;">${w6Html}</div></td>
@@ -1282,7 +1446,7 @@
           <td class="${pay.dipole9_12y>=12?'c-emerald':''}"><strong>¥${pay.dipole9_12y}</strong></td>
           <td class="${pay.dipole9_plus_nb3_16y>=16?'c-emerald':''}">¥${pay.dipole9_plus_nb3_16y}</td>
           <td>¥${pay.pick3_2y} / ¥${pay.pick4_2y}</td>
-          <td style="color:var(--muted);max-width:260px;line-height:1.5;">${(r.actual_numbers||[]).map(pad).join(' ')}</td>
+          <td>${renderTaggedActualBalls(m, r.actual_numbers)}${morphMeta}</td>
         </tr>`;
       }).join('');
     }

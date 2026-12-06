@@ -893,6 +893,188 @@ def build_semi_monthly_reviews(settled: list[dict[str, Any]], cycle_len: int = 1
     return list(reversed(reviews))  # newest cycle first
 
 
+def _group_consecutive_runs(nums: list[int]) -> list[list[int]]:
+    """Group sorted integers into contiguous runs of length >= 2 (连号组)."""
+    s = sorted(nums)
+    if not s:
+        return []
+    groups: list[list[int]] = []
+    cur = [s[0]]
+    for x in s[1:]:
+        if x == cur[-1] + 1:
+            cur.append(x)
+        else:
+            if len(cur) >= 2:
+                groups.append(cur)
+            cur = [x]
+    if len(cur) >= 2:
+        groups.append(cur)
+    return groups
+
+
+def enrich_draw_morphology_and_trend(
+    settled: list[dict[str, Any]],
+    kl8_rows: list[dict[str, Any]],
+    recent_window: int = 8,
+) -> dict[str, Any]:
+    """Annotate settled records with per-ball repeat streaks (重号连出期数), consecutive runs (连号组),
+    rolling 5/10-draw frequency counts, and build a 5-draw trend + 8-draw hot/repeat summary."""
+    idx_by_period = {str(r["period"]): i for i, r in enumerate(kl8_rows)}
+
+    def _streak_at(row_idx: int, ball: int) -> int:
+        k = 0
+        j = row_idx
+        while j >= 0 and ball in kl8_rows[j]["numbers"]:
+            k += 1
+            j -= 1
+        return k
+
+    def _freq_in_window(end_idx_inclusive: int, window: int, ball: int) -> int:
+        lo = max(0, end_idx_inclusive - window + 1)
+        return sum(1 for j in range(lo, end_idx_inclusive + 1) if ball in kl8_rows[j]["numbers"])
+
+    for rec in settled:
+        p = str(rec["period"])
+        actual = sorted(rec.get("actual_numbers", []))
+        if not actual or p not in idx_by_period:
+            continue
+        ridx = idx_by_period[p]
+        prev_set = set(kl8_rows[ridx - 1]["numbers"]) if ridx > 0 else set()
+        w6_set = set(rec["tickets"]["wheel6"])
+        nb_set = set(rec["slots"]["neighbor_hedge3"])
+        runs = _group_consecutive_runs(actual)
+        run_id_by_ball: dict[int, int] = {}
+        run_len_by_ball: dict[int, int] = {}
+        for gid, grp in enumerate(runs, start=1):
+            for b in grp:
+                run_id_by_ball[b] = gid
+                run_len_by_ball[b] = len(grp)
+
+        tagged_actual = []
+        repeat_balls = []
+        for b in actual:
+            st = _streak_at(ridx, b)
+            is_rep = b in prev_set
+            if is_rep:
+                repeat_balls.append(b)
+            tagged_actual.append({
+                "ball": b,
+                "hit_w6": b in w6_set,
+                "hit_nb3": b in nb_set,
+                "is_repeat": is_rep,
+                "repeat_streak": st,
+                "consec_group": run_id_by_ball.get(b, 0),
+                "consec_len": run_len_by_ball.get(b, 1),
+                "cnt5": _freq_in_window(ridx, 5, b),
+                "cnt10": _freq_in_window(ridx, 10, b),
+            })
+
+        odd_cnt = sum(1 for b in actual if b % 2 == 1)
+        small_cnt = sum(1 for b in actual if b <= 40)
+        rec["draw_morphology"] = {
+            "repeat_count": len(repeat_balls),
+            "repeat_balls": repeat_balls,
+            "max_streak": max((x["repeat_streak"] for x in tagged_actual), default=1),
+            "consec_groups": runs,
+            "consec_group_count": len(runs),
+            "consec_ball_count": sum(len(g) for g in runs),
+            "max_consec_len": max((len(g) for g in runs), default=1),
+            "odd_even": f"{odd_cnt}:{20 - odd_cnt}",
+            "small_big": f"{small_cnt}:{20 - small_cnt}",
+            "tagged_actual": tagged_actual,
+        }
+
+    # Build recent 5-draw & 8-draw global pattern summary from kl8_rows tail
+    tail8 = kl8_rows[-min(len(kl8_rows), recent_window):]
+    tail5 = kl8_rows[-min(len(kl8_rows), 5):]
+    cnt8 = np.zeros(81, dtype=np.int64)
+    cnt5 = np.zeros(81, dtype=np.int64)
+    for r in tail8:
+        for b in r["numbers"]:
+            cnt8[b] += 1
+    for r in tail5:
+        for b in r["numbers"]:
+            cnt5[b] += 1
+
+    last_idx = len(kl8_rows) - 1
+    active_streaks = []
+    for b in sorted(kl8_rows[last_idx]["numbers"]):
+        st = _streak_at(last_idx, b)
+        if st >= 2:
+            active_streaks.append({
+                "ball": int(b),
+                "streak": int(st),
+                "cnt8": int(cnt8[b]),
+                "cnt5": int(cnt5[b]),
+            })
+    active_streaks.sort(key=lambda x: (-x["streak"], -x["cnt8"], x["ball"]))
+
+    hot8 = []
+    for b in range(1, 81):
+        if cnt8[b] >= 4:
+            hot8.append({
+                "ball": int(b),
+                "cnt8": int(cnt8[b]),
+                "cnt5": int(cnt5[b]),
+                "active_streak": int(_streak_at(last_idx, b)) if b in kl8_rows[last_idx]["numbers"] else 0,
+            })
+    hot8.sort(key=lambda x: (-x["cnt8"], -x["cnt5"], -x["active_streak"], x["ball"]))
+
+    trend5_rows = []
+    start5 = max(0, len(kl8_rows) - 5)
+    settled_by_p = {str(r["period"]): r for r in settled}
+    for idx in range(len(kl8_rows) - 1, start5 - 1, -1):
+        row = kl8_rows[idx]
+        p = str(row["period"])
+        srec = settled_by_p.get(p)
+        morph = srec.get("draw_morphology") if srec else None
+        if morph is None:
+            prev_s = set(kl8_rows[idx - 1]["numbers"]) if idx > 0 else set()
+            runs = _group_consecutive_runs(row["numbers"])
+            reps = [b for b in sorted(row["numbers"]) if b in prev_s]
+            odd_c = sum(1 for b in row["numbers"] if b % 2 == 1)
+            sm_c = sum(1 for b in row["numbers"] if b <= 40)
+            morph = {
+                "repeat_count": len(reps),
+                "repeat_balls": reps,
+                "consec_groups": runs,
+                "consec_group_count": len(runs),
+                "consec_ball_count": sum(len(g) for g in runs),
+                "odd_even": f"{odd_c}:{20 - odd_c}",
+                "small_big": f"{sm_c}:{20 - sm_c}",
+                "tagged_actual": [
+                    {
+                        "ball": b,
+                        "hit_w6": False,
+                        "hit_nb3": False,
+                        "is_repeat": b in prev_s,
+                        "repeat_streak": _streak_at(idx, b),
+                        "consec_group": 0,
+                        "consec_len": 1,
+                        "cnt5": _freq_in_window(idx, 5, b),
+                        "cnt10": _freq_in_window(idx, 10, b),
+                    }
+                    for b in sorted(row["numbers"])
+                ],
+            }
+        trend5_rows.append({
+            "period": p,
+            "date": row["date"],
+            "numbers": sorted(row["numbers"]),
+            "morphology": morph,
+        })
+
+    latest_runs = _group_consecutive_runs(kl8_rows[last_idx]["numbers"])
+    return {
+        "latest_period": str(kl8_rows[last_idx]["period"]),
+        "latest_date": kl8_rows[last_idx]["date"],
+        "active_repeat_streaks": active_streaks,
+        "hot_balls_8d": hot8[:16],
+        "latest_consec_groups": latest_runs,
+        "trend5_rows": trend5_rows,
+    }
+
+
 def build_recent_n_summary(settled: list[dict[str, Any]], window: int = 8) -> dict[str, Any]:
     """Summarize the most recent N settled periods (default 8) with per-draw slot & line breakdown."""
     grp = settled[-min(len(settled), window):]
@@ -982,6 +1164,7 @@ def build_recent_n_summary(settled: list[dict[str, Any]], window: int = 8) -> di
                 "cold_5": lh.get("cold_5", 0),
                 "cold_12": lh.get("cold_12", 0),
             },
+            "draw_morphology": r.get("draw_morphology", {}),
             "payouts": r["settlement"]["payouts"],
         })
 
@@ -1062,6 +1245,7 @@ def main() -> None:
     settled = [r for r in ledger if r["status"] == "settled"]
     pending = [r for r in ledger if r["status"] == "pending"]
     live_target = pending[-1] if pending else ledger[-1]
+    draw_patterns = enrich_draw_morphology_and_trend(settled, kl8_rows, recent_window=8)
     reviews = build_semi_monthly_reviews(settled, cycle_len=15)
     recent_8 = build_recent_n_summary(settled, window=8)
 
@@ -1075,10 +1259,11 @@ def main() -> None:
 
     dashboard = {
         "updated_at_beijing": dt.datetime.now(TZ).isoformat(timespec="seconds"),
-        "engine_version": "OneMaster-PureData-v4.1 (Zero-Mingpan + BOCPD + Dipole9-Hedge + TransparentLines)",
+        "engine_version": "OneMaster-PureData-v4.2 (Zero-Mingpan + BOCPD + Dipole9-Hedge + Morphology)",
         "latest_settled_kl8": kl8_rows[-1],
         "live_target": live_target,
         "recent_8": recent_8,
+        "draw_patterns": draw_patterns,
         "kpi_recent": {
             "n_settled": m,
             "mean_wheel6_hits": round(float(np.mean([r["settlement"]["hits"]["wheel6"] for r in settled])), 3) if m else 0.0,
