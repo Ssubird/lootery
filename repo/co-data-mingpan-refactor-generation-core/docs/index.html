@@ -122,18 +122,17 @@
       padding: 20px 24px 68px;
     }
 
-    /* Sticky Liquid Glass Topbar */
+    /* Clean Header + Sticky Segmented Switcher */
     .topbar {
-      position: sticky;
-      top: 12px;
-      z-index: 30;
+      position: relative;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
       padding: 13px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       background: var(--glass-strong);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
@@ -284,6 +283,7 @@
 
     /* Tactile High-Contrast Specular Ball Tokens */
     .ball-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .ball-strip.nowrap { flex-wrap: nowrap; }
     .ball {
       position: relative;
       width: 36px;
@@ -308,6 +308,7 @@
     .ball-cold { border-color: rgba(0, 72, 168, 0.35); background: var(--ball-cold-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
     .ball-res  { border-color: rgba(65, 62, 180, 0.35); background: var(--ball-res-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
     .ball-nb   { border: 1.5px solid rgba(180, 0, 48, 0.45); background: var(--ball-nb-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
+    .ball-nb-muted { border: 1.5px dashed rgba(215, 0, 58, 0.42); background: var(--vermilion-soft); color: var(--vermilion-ink); box-shadow: none; }
     .ball-hit  { border-color: rgba(17, 102, 46, 0.45); background: var(--ball-hit-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.3); box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.30), 0 3px 8px rgba(22, 128, 60, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.45); }
     .ball-near { border: 1.5px dashed var(--amber); background: var(--ball-near-bg); color: var(--amber-ink); box-shadow: 0 1px 4px rgba(194, 106, 0, 0.16); }
     .ball-blue { border-color: rgba(0, 72, 168, 0.35); background: var(--ball-cold-bg); color: #fff; text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28); }
@@ -333,18 +334,17 @@
     }
     html[data-theme="dark"] .ball-sup { background: #f5f5f7; color: #1d1d1f; border-color: #1d1d1f; }
     .actual-ball-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 5px;
-      max-width: 320px;
-      padding-top: 3px;
+      display: grid;
+      grid-template-columns: repeat(10, 26px);
+      gap: 7px 6px;
+      padding-top: 4px;
     }
     .trend-row {
       display: grid;
-      grid-template-columns: 118px 1fr 190px;
-      gap: 12px;
+      grid-template-columns: 108px 1fr 310px;
+      gap: 16px;
       align-items: center;
-      padding: 11px 14px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
     }
     .trend-row:last-child { border-bottom: none; }
@@ -487,9 +487,9 @@
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      padding: 6px 13px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--glass-sub);
       border: 1px solid var(--border);
@@ -611,6 +611,71 @@
       transition: all 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+    .segmented-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      margin-bottom: 18px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--glass-strong);
+      color: var(--cobalt);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .view-pane { display: none; }
+    .view-pane.active { display: block; }
+    .plain-explain {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 4px 0 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-strong);
+      border-left: 3px solid var(--cobalt);
+    }
+    .slot-guide {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .slot-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .slot-guide { grid-template-columns: 1fr; } }
+    .slot-guide-card {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--glass-sub);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .slot-guide-card strong { display: block; font-size: 12.5px; margin-bottom: 3px; color: var(--text); }
     .footer-note {
       margin-top: 28px;
       padding-top: 16px;
@@ -644,11 +709,21 @@
       </div>
     </header>
 
-    <!-- KPI Bento Strip -->
-    <section class="grid-4" id="kpi-strip"></section>
+    <!-- Apple Segmented View Switcher (Eliminates Homepage Clutter) -->
+    <nav class="segmented-nav" aria-label="主视图切换">
+      <button class="seg-btn active" data-view="today" onclick="switchView('today')">① 今日方案与分布</button>
+      <button class="seg-btn" data-view="basis" onclick="switchView('basis')">② 选号依据与白话解读</button>
+      <button class="seg-btn" data-view="recent" onclick="switchView('recent')">③ 近5期走势与近8期实测</button>
+      <button class="seg-btn" data-view="ledger" onclick="switchView('ledger')">④ 半月复盘与历史账本</button>
+    </nav>
 
-    <!-- Hero Command Matrix + 80-Ball Spatial Radar -->
-    <section class="grid-hero">
+    <!-- VIEW 1: Today's Core Picks & Spatial Radar -->
+    <div class="view-pane active" id="view-today">
+      <!-- KPI Bento Strip -->
+      <section class="grid-4" id="kpi-strip"></section>
+
+      <!-- Hero Command Matrix + 80-Ball Spatial Radar -->
+      <section class="grid-hero">
       <div class="panel">
         <div class="panel-header">
           <div>
@@ -710,8 +785,11 @@
           <div id="neighbor-map" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
 
+    <!-- VIEW 3: Recent 5-Draw Trend & Recent 8-Draw Performance -->
+    <div class="view-pane" id="view-recent">
     <!-- Recent 5-Draw Trend, Repeat Streaks & Consecutive Runs -->
     <section class="panel" style="margin-bottom:18px;">
       <div class="panel-header">
@@ -777,22 +855,47 @@
         </table>
       </div>
     </section>
+    </div>
 
-    <!-- Selection Basis + Source Lines + Residual Top-8 + Three Cold Boards (All Expanded) -->
+    <!-- VIEW 2: Selection Basis & Plain-Language Explanation -->
+    <div class="view-pane" id="view-basis">
+    <!-- Selection Basis + Source Lines + Residual Top-8 + Three Cold Boards -->
     <section class="panel" style="margin-bottom:18px;">
       <div class="panel-header">
         <div>
-          <div class="panel-kicker">选号依据与多源观察线</div>
-          <h2 class="panel-title">本期选号依据 · 多源观察线 · 残差线 Top-8 与三源冷号榜</h2>
+          <div class="panel-kicker">选号依据与白话解读</div>
+          <h2 class="panel-title">这 6 个主力球 + 3 个邻号是怎么选出来的？</h2>
         </div>
         <div class="panel-meta" id="basis-meta">—</div>
+      </div>
+
+      <div class="slot-guide">
+        <div class="slot-guide-card">
+          <strong class="c-amber">① 核心3码（顺势主力）</strong>
+          由「自适应双向频次 + BOCPD变点 + 多尺度Ridge」三引擎合议打分，取总排名前 3 名，负责稳住主力命中。
+        </div>
+        <div class="slot-guide-card">
+          <strong class="c-cobalt">② 冷号2码（极值回补）</strong>
+          把「近期连漏最久 / 近50期最少 / 全年最冷」三榜合一，避开核心3码后取前 2 名，专抓冷号回补。
+        </div>
+        <div class="slot-guide-card">
+          <strong class="c-violet">③ 残差1码（夹心协同）</strong>
+          看左右相邻球强不强、过去一年是不是常和前 5 码一起开出，补齐单球打分看不到的连带号码。
+        </div>
+        <div class="slot-guide-card">
+          <strong class="c-vermilion">④ ±1对冲3码（防擦肩）</strong>
+          在核心 6 码左右 ±1 格里，用 BOCPD + Ridge + 残差扩散分挑出最容易偏移开出的 3 个邻号，组成 9 码偶极子池。
+        </div>
       </div>
 
       <div class="grid-3" id="basis-cards" style="margin-bottom:18px;"></div>
 
       <div class="grid-2" style="margin-bottom:0;">
         <div>
-          <div class="panel-kicker" style="margin-bottom:10px;">五条观察线完整对照（前5精选 / 12球扩展池 / 近8期均中）</div>
+          <div class="panel-kicker" style="margin-bottom:6px;">多源观察线白话对照（主线3条直接参与出票 · 子信号2条辅助参考）</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+            球色含义：<strong class="c-amber">琥珀球</strong>=已入母票6码 · <strong class="c-vermilion">红球</strong>=已入偶极子±1邻号 · <strong class="c-violet">紫球</strong>=该线前5强候选 · 浅灰=第6-12名扩展池
+          </div>
           <div id="source-lines-panel"></div>
         </div>
         <div>
@@ -803,7 +906,10 @@
         </div>
       </div>
     </section>
+    </div>
 
+    <!-- VIEW 4: Semi-Monthly Review & Full Ledger -->
+    <div class="view-pane" id="view-ledger">
     <!-- Semi-Monthly 15-Day Review + Cumulative Equity Curve -->
     <section class="grid-2">
       <div class="panel">
@@ -859,6 +965,7 @@
         </table>
       </div>
     </section>
+    </div>
 
     <footer class="footer-note">
       <span>OneMaster 纯数据遥测控制台 · 零命盘架构</span>
@@ -880,6 +987,15 @@
         if (btn) btn.textContent = saved === 'dark' ? '☀️ 浅色玻璃' : '🌙 深色玻璃';
       });
     })();
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-pane').forEach(el => {
+        el.classList.toggle('active', el.id === 'view-' + viewId);
+      });
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
+      });
+    }
 
     function toggleTheme() {
       const cur = document.documentElement.getAttribute('data-theme') || 'light';
@@ -1053,9 +1169,8 @@
           </div>
           <div>${renderTaggedActualBalls(m, row.numbers)}</div>
           <div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.6;">
-            <div>重号 <strong class="c-vermilion">${m.repeat_count ?? 0}</strong> 球 · 连号 <strong class="c-violet">${m.consec_ball_count ?? 0}</strong> 球</div>
-            <div>奇偶 ${m.odd_even || '—'} · 大小 ${m.small_big || '—'}</div>
-            <div style="font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${runTxt}">连号组: ${runTxt}</div>
+            <div>重号 <strong class="c-vermilion">${m.repeat_count ?? 0}</strong> 球 · 连号 <strong class="c-violet">${m.consec_ball_count ?? 0}</strong> 球 · 奇偶 ${m.odd_even || '—'} · 大小 ${m.small_big || '—'}</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">连号组: ${runTxt}</div>
           </div>
         </div>`;
       }).join('');
@@ -1103,18 +1218,18 @@
           return `<span class="ball ball-sm ${stCls}" title="${roleTag}${item.hit?' · 直中':item.near_pm1?' · 差±1邻中':''}">${pad(item.ball)}</span>`;
         }).join('');
         const nbHtml = (r.tagged_neighbor3 || []).map(item => {
-          return `<span class="ball ball-sm ${item.hit ? 'ball-hit' : 'ball-nb'}">${pad(item.ball)}</span>`;
+          return `<span class="ball ball-sm ${item.hit ? 'ball-hit' : 'ball-nb-muted'}">${pad(item.ball)}</span>`;
         }).join('');
         const h = r.hits, lh = r.line_hits || {}, pay = r.payouts;
         return `<tr>
-          <td>
+          <td style="white-space:nowrap;">
             <strong>${r.period}</strong>
             ${r.record_type === 'live_forecast' ? '<span class="badge badge-pos" style="margin-left:4px;font-size:10px;">事前冻结</span>' : ''}
             <br/><span style="color:var(--muted);font-size:11px;">${r.date}</span>
           </td>
-          <td><div class="ball-strip" style="gap:5px;">${w6Html}</div></td>
-          <td><div class="ball-strip" style="gap:5px;">${nbHtml}</div></td>
-          <td>
+          <td><div class="ball-strip nowrap" style="gap:5px;">${w6Html}</div></td>
+          <td><div class="ball-strip nowrap" style="gap:5px;">${nbHtml}</div></td>
+          <td style="white-space:nowrap;">
             <span class="badge ${h.wheel6 >= 3 ? 'badge-pos' : h.wheel6 >= 2 ? 'badge-amber' : ''}">6码中 ${h.wheel6}</span>
             <span class="badge ${h.dipole9_pool >= 3 ? 'badge-cold' : ''}" style="margin-left:4px;">9池中 ${h.dipole9_pool}</span>
             ${h.pm1_near_miss > 0 ? `<span class="badge badge-near" style="margin-left:4px;">±1邻 ${h.pm1_near_miss}</span>` : ''}
@@ -1234,7 +1349,8 @@
               近8期均中：5球 <strong>${(ld.mean5 ?? 0).toFixed(2)}</strong> / 12球 <strong>${(ld.mean12 ?? 0).toFixed(2)}</strong>
             </span>
           </div>
-          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">${obj.formula} · 前5球 [${obj.pick5.map(pad).join(' ')}]</div>
+          ${obj.plain_desc ? `<div class="plain-explain">${obj.plain_desc}</div>` : ''}
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">公式：${obj.formula} · 前5球 [${obj.pick5.map(pad).join(' ')}]</div>
           <div class="ball-strip" style="gap:5px;">${ballsHtml}</div>
         </div>`;
       }).join('');
@@ -1427,7 +1543,7 @@
           return `<span class="ball ball-sm ${cls}">${pad(n)}</span>`;
         }).join('');
         const nbHtml = r.slots.neighbor_hedge3.map(n => {
-          const cls = aset.has(n) ? 'ball-hit' : 'ball-nb';
+          const cls = aset.has(n) ? 'ball-hit' : 'ball-nb-muted';
           return `<span class="ball ball-sm ${cls}">${pad(n)}</span>`;
         }).join('');
         const m = r.draw_morphology || {};
@@ -1435,17 +1551,17 @@
           ? `<div style="margin-top:5px;font-size:11px;color:var(--muted);">重号 <strong class="c-vermilion">${m.repeat_count}</strong> · 连号 <strong class="c-violet">${m.consec_ball_count || 0}</strong> · 奇偶 ${m.odd_even || '—'}</div>`
           : '';
         return `<tr>
-          <td><strong>${r.period}</strong><br/><span style="color:var(--muted);font-size:11px;">${r.date}</span></td>
-          <td><div class="ball-strip" style="gap:4px;">${w6Html}</div></td>
-          <td><div class="ball-strip" style="gap:4px;">${nbHtml}</div></td>
-          <td>
+          <td style="white-space:nowrap;"><strong>${r.period}</strong><br/><span style="color:var(--muted);font-size:11px;">${r.date}</span></td>
+          <td><div class="ball-strip nowrap" style="gap:4px;">${w6Html}</div></td>
+          <td><div class="ball-strip nowrap" style="gap:4px;">${nbHtml}</div></td>
+          <td style="white-space:nowrap;">
             <span class="badge ${r.settlement.hits.wheel6>=3?'badge-pos':''}">直中 ${r.settlement.hits.wheel6}/6</span>
             <span class="badge badge-near" style="margin-left:4px;">±1邻 ${r.settlement.hits.wheel6_pm1_near_miss_count}</span>
           </td>
-          <td class="${pay.wheel6_12y>=12?'c-emerald':''}">¥${pay.wheel6_12y}</td>
-          <td class="${pay.dipole9_12y>=12?'c-emerald':''}"><strong>¥${pay.dipole9_12y}</strong></td>
-          <td class="${pay.dipole9_plus_nb3_16y>=16?'c-emerald':''}">¥${pay.dipole9_plus_nb3_16y}</td>
-          <td>¥${pay.pick3_2y} / ¥${pay.pick4_2y}</td>
+          <td style="white-space:nowrap;" class="${pay.wheel6_12y>=12?'c-emerald':''}">¥${pay.wheel6_12y}</td>
+          <td style="white-space:nowrap;" class="${pay.dipole9_12y>=12?'c-emerald':''}"><strong>¥${pay.dipole9_12y}</strong></td>
+          <td style="white-space:nowrap;" class="${pay.dipole9_plus_nb3_16y>=16?'c-emerald':''}">¥${pay.dipole9_plus_nb3_16y}</td>
+          <td style="white-space:nowrap;">¥${pay.pick3_2y} / ¥${pay.pick4_2y}</td>
           <td>${renderTaggedActualBalls(m, r.actual_numbers)}${morphMeta}</td>
         </tr>`;
       }).join('');
