@@ -1,5 +1,5 @@
 {
-  "updated_at_beijing": "2026-12-07T01:32:44+08:00",
+  "updated_at_beijing": "2026-12-07T05:49:29+08:00",
   "engine_version": "OneMaster-PureData-v5.0 (AdaptiveFreq + BOCPD + MultiScaleRidge + ResidualDipole9)",
   "latest_settled_kl8": {
     "period": "2026326",
@@ -67868,11 +67868,11 @@
       15,
       16
     ],
-    "latest_official_period": "2026140",
-    "latest_official_date": "2026-12-06",
-    "pool_yuan": 1202681238.0,
-    "pool_billion": 12.03,
+    "latest_official_period": "2026139",
+    "latest_official_date": "2026-12-03",
+    "pool_yuan": 1174551972.0,
+    "pool_billion": 11.75,
     "special_fuyun_active": false,
-    "promo_note": "当前奖池 12.03 亿；2026派奖窗口单票≥20元享加奖，推荐 6红+10蓝 复式（正好20元）"
+    "promo_note": "当前奖池 11.75 亿；2026派奖窗口单票≥20元享加奖，推荐 6红+10蓝 复式（正好20元）"
   }
 }
