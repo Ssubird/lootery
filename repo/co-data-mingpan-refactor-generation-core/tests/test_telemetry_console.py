@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -56,6 +60,9 @@ def test_dashboard_json_contains_recent8_and_selection_basis() -> None:
 
 def test_telemetry_index_html_has_recent8_and_basis_sections() -> None:
     html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert 'data-theme="light"' in html
+    assert "backdrop-filter" in html
+    assert "function toggleTheme(" in html
     assert 'id="recent8-kpis"' in html
     assert 'id="recent8-tbody"' in html
     assert 'id="basis-cards"' in html
@@ -64,6 +71,23 @@ def test_telemetry_index_html_has_recent8_and_basis_sections() -> None:
     assert 'id="cold-boards-panel"' in html
     assert "renderRecent8(" in html
     assert "renderSelectionBasis(" in html
+
+    html_ids = set(re.findall(r'id="([^"]+)"', html))
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S)
+    assert len(scripts) == 1
+    js = scripts[0]
+    ref_ids = set(re.findall(r"getElementById\(['\"]([^'\"]+)['\"]\)", js))
+    assert not (ref_ids - html_ids), f"Missing HTML IDs referenced by JS: {sorted(ref_ids - html_ids)}"
+
+    if shutil.which("node"):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+            tf.write(js)
+            tmp_js = Path(tf.name)
+        try:
+            proc = subprocess.run(["node", "--check", str(tmp_js)], capture_output=True, text=True, check=False)
+            assert proc.returncode == 0, f"JS syntax error: {proc.stderr}"
+        finally:
+            tmp_js.unlink(missing_ok=True)
 
 
 def test_launcher_batch_is_pure_ascii_crlf() -> None:
